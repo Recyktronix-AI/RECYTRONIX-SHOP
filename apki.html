@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050a12">
-<title>APK i Boty AI | RECYKTRONIX</title>
-<meta name="description" content="Pobierz aplikacje RECYKTRONIX AI na Androida i korzystaj z botów Telegram.">
+<title>APK | RECYKTRONIX</title>
+<meta name="description" content="Pobierz aplikacje RECYKTRONIX AI na Androida.">
 <style>
 :root{--bg:#050a12;--panel:#0b1421;--blue:#00c8ff;--blue2:#087cff;--text:#eef6ff;--muted:#91a4b9;--border:#17476a}
 *{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
@@ -48,8 +48,8 @@ footer a{margin:0 8px}
 <body>
 
 <header>
-  <h1>RECYKTRONIX AI — Aplikacje i Boty</h1>
-  <p>Aplikacje na Androida i boty Telegram</p>
+  <h1>RECYKTRONIX AI — Aplikacje</h1>
+  <p>Aplikacje na Androida</p>
 </header>
 
 <main>
@@ -58,11 +58,6 @@ footer a{margin:0 8px}
   <h2>📱 Aplikacje Android (APK)</h2>
   <p class="note">Pobierz plik APK i zainstaluj na telefonie (zezwól na instalację z nieznanych źródeł). Kod QR otworzysz aparatem telefonu — przeniesie Cię prosto do pobierania.</p>
   <div class="grid" id="apkGrid"></div>
-</section>
-
-<section>
-  <h2>🤖 Boty Telegram</h2>
-  <div class="grid" id="botGrid"></div>
 </section>
 
 </main>
@@ -96,10 +91,6 @@ const APKS=[
  {file:"Recyktronix-Firmware-Unlock-AI.apk",name:"Firmware Unlock AI",desc:"Narzędzie do odblokowywania firmware urządzeń.",size:"18 MB",icon:"🔓"}
 ];
 
-const BOTS=[
- {user:"BetaTester91",name:"@BetaTester91",desc:"Shadow AI i wsparcie — kontakt w sprawie APK i zamówień.",icon:"🤖"}
-];
-
 const apkGrid=document.getElementById("apkGrid");
 APKS.forEach(a=>{
   const url=BASE+'apks/'+encodeURIComponent(a.file);
@@ -111,19 +102,6 @@ APKS.forEach(a=>{
       <button class="btn qr" data-qr="${url}" data-title="${a.name} — pobierz APK">⌗ Kod QR</button>
     </div>`;
   apkGrid.appendChild(el);
-});
-
-const botGrid=document.getElementById("botGrid");
-BOTS.forEach(b=>{
-  const url="https://t.me/"+b.user;
-  const el=document.createElement("div");el.className="card";
-  el.innerHTML=`<div class="icon">${b.icon}</div><h3>${b.name}</h3><p>${b.desc}</p>
-    <div class="meta">@${b.user}</div>
-    <div class="btns">
-      <a class="btn primary" href="${url}" target="_blank">Otwórz w Telegramie</a>
-      <button class="btn qr" data-qr="${url}" data-title="${b.name} — Telegram">⌗ Kod QR</button>
-    </div>`;
-  botGrid.appendChild(el);
 });
 
 // --- QR modal ---
