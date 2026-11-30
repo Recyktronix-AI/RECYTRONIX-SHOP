@@ -52,7 +52,7 @@ const translations = {
     priceAsc: "Cena rosnąco",
     priceDesc: "Cena malejąco",
     nameAZ: "Nazwa A–Z",
-    noProducts: "Nie znaleziono produktów.", condAll: "Wszystkie", navAbout: "O nas", navTerms: "Regulamin", navPrivacy: "Polityka prywatności", navShipping: "Dostawa i zwroty", navApk: "APK i boty", payTitle: "Metody płatności", payPalDesc: "Szybka i bezpieczna płatność", payBankTitle: "Przelew bankowy", payBankDesc: "Dostępny przelew SEPA", payBlikDesc: "Szybka płatność mobilna", payCryptoDesc: "Akceptujemy USDT TRON", payBtn: "Zapłać przez PayPal", condNew: "Nowe", condUsed: "Używane", badgeUsed: "używany", payViaTelegram: "📩 Dane płatności w Telegramie", payShowBlik: "👁 Pokaż kod BLIK", payHideBlik: "🙈 Ukryj kod BLIK",
+    noProducts: "Nie znaleziono produktów.", condAll: "Wszystkie", navAbout: "O nas", navTerms: "Regulamin", navPrivacy: "Polityka prywatności", navShipping: "Dostawa i zwroty", navApk: "APK", payTitle: "Metody płatności", payPalDesc: "Szybka i bezpieczna płatność", payBankTitle: "Przelew bankowy", payBankDesc: "Dostępny przelew SEPA", payBlikDesc: "Szybka płatność mobilna", payCryptoDesc: "Akceptujemy USDT TRON", payBtn: "Zapłać przez PayPal", condNew: "Nowe", condUsed: "Używane", badgeUsed: "używany", payViaTelegram: "📩 Dane płatności w Telegramie", payShowBlik: "👁 Pokaż kod BLIK", payHideBlik: "🙈 Ukryj kod BLIK",
     navHome:"Start",navProducts:"Produkty",navPromos:"Promocje",navNew:"Nowości",navAi:"RECYKTRONIX AI",navHelp:"Pomoc",navContact:"Kontakt",
     offerEyebrow:"NASZA OFERTA",stripQ1:"✦ Jakość biznesowa",stripQ2:"⚙ Profesjonalna obsługa",stripQ3:"◇ Wyselekcjonowany asortyment",
     helpTitle:"RECYKTRONIX – technologia w jednym miejscu",helpDesc:"Zapoznaj się z naszą ofertą i skontaktuj się z nami, jeśli potrzebujesz pomocy w wyborze produktu.",
@@ -119,7 +119,7 @@ const translations = {
     priceAsc: "Preis aufsteigend",
     priceDesc: "Preis absteigend",
     nameAZ: "Name A–Z",
-    noProducts: "Keine Produkte gefunden.", condAll: "Alle", navAbout: "Über uns", navTerms: "AGB", navPrivacy: "Datenschutzerklärung", navShipping: "Versand & Rückgabe", navApk: "APK & Bots", payTitle: "Zahlungsmethoden", payPalDesc: "Schnelle und sichere Zahlung", payBankTitle: "Banküberweisung", payBankDesc: "SEPA-Überweisung verfügbar", payBlikDesc: "Schnelle mobile Zahlung", payCryptoDesc: "USDT TRON wird akzeptiert", payBtn: "Mit PayPal zahlen", condNew: "Neu", condUsed: "Gebraucht", badgeUsed: "gebraucht", payViaTelegram: "📩 Zahlungsdaten per Telegram", payShowBlik: "👁 BLIK-Code anzeigen", payHideBlik: "🙈 BLIK-Code ausblenden",
+    noProducts: "Keine Produkte gefunden.", condAll: "Alle", navAbout: "Über uns", navTerms: "AGB", navPrivacy: "Datenschutzerklärung", navShipping: "Versand & Rückgabe", navApk: "APK", payTitle: "Zahlungsmethoden", payPalDesc: "Schnelle und sichere Zahlung", payBankTitle: "Banküberweisung", payBankDesc: "SEPA-Überweisung verfügbar", payBlikDesc: "Schnelle mobile Zahlung", payCryptoDesc: "USDT TRON wird akzeptiert", payBtn: "Mit PayPal zahlen", condNew: "Neu", condUsed: "Gebraucht", badgeUsed: "gebraucht", payViaTelegram: "📩 Zahlungsdaten per Telegram", payShowBlik: "👁 BLIK-Code anzeigen", payHideBlik: "🙈 BLIK-Code ausblenden",
     navHome:"Start",navProducts:"Produkte",navPromos:"Angebote",navNew:"Neuheiten",navAi:"RECYKTRONIX AI",navHelp:"Hilfe",navContact:"Kontakt",
     offerEyebrow:"UNSER ANGEBOT",stripQ1:"✦ Business-Qualität",stripQ2:"⚙ Professioneller Service",stripQ3:"◇ Kuratiertes Sortiment",
     helpTitle:"RECYKTRONIX – Technik an einem Ort",helpDesc:"Entdecken Sie unser Sortiment und kontaktieren Sie uns, wenn Sie Hilfe bei der Produktauswahl benötigen.",
@@ -186,7 +186,7 @@ const translations = {
     priceAsc: "Price ascending",
     priceDesc: "Price descending",
     nameAZ: "Name A–Z",
-    noProducts: "No products found.", condAll: "All", navAbout: "About us", navTerms: "Terms", navPrivacy: "Privacy Policy", navShipping: "Shipping & Returns", navApk: "APK & Bots", payTitle: "Payment Methods", payPalDesc: "Fast and secure payment", payBankTitle: "Bank Transfer", payBankDesc: "SEPA transfer available", payBlikDesc: "Quick mobile payment", payCryptoDesc: "USDT TRON accepted", payBtn: "Pay with PayPal", condNew: "New", condUsed: "Used", badgeUsed: "used", payViaTelegram: "📩 Get payment details on Telegram", payShowBlik: "👁 Show BLIK code", payHideBlik: "🙈 Hide BLIK code",
+    noProducts: "No products found.", condAll: "All", navAbout: "About us", navTerms: "Terms", navPrivacy: "Privacy Policy", navShipping: "Shipping & Returns", navApk: "APK", payTitle: "Payment Methods", payPalDesc: "Fast and secure payment", payBankTitle: "Bank Transfer", payBankDesc: "SEPA transfer available", payBlikDesc: "Quick mobile payment", payCryptoDesc: "USDT TRON accepted", payBtn: "Pay with PayPal", condNew: "New", condUsed: "Used", badgeUsed: "used", payViaTelegram: "📩 Get payment details on Telegram", payShowBlik: "👁 Show BLIK code", payHideBlik: "🙈 Hide BLIK code",
     navHome:"Home",navProducts:"Products",navPromos:"Promotions",navNew:"New",navAi:"RECYKTRONIX AI",navHelp:"Help",navContact:"Contact",
     offerEyebrow:"OUR OFFER",stripQ1:"✦ Business quality",stripQ2:"⚙ Professional service",stripQ3:"◇ Curated selection",
     helpTitle:"RECYKTRONIX – technology in one place",helpDesc:"Browse our offer and contact us if you need help choosing a product.",
@@ -253,7 +253,7 @@ const translations = {
     priceAsc: "Prijs oplopend",
     priceDesc: "Prijs aflopend",
     nameAZ: "Naam A–Z",
-    noProducts: "Geen producten gevonden.", condAll: "Alle", condNew: "Nieuw", navAbout: "Over ons", navTerms: "Voorwaarden", navPrivacy: "Privacybeleid", navShipping: "Verzending & Retouren", navApk: "APK & Bots", payTitle: "Betaalmethoden", payPalDesc: "Snelle en veilige betaling", payBankTitle: "Bankoverschrijving", payBankDesc: "SEPA-overboeking beschikbaar", payBlikDesc: "Snelle mobiele betaling", payCryptoDesc: "USDT TRON geaccepteerd", payBtn: "Betalen met PayPal", condUsed: "Gebruikt", badgeUsed: "gebruikt", payViaTelegram: "📩 Betaalgegevens via Telegram", payShowBlik: "👁 BLIK-code tonen", payHideBlik: "🙈 BLIK-code verbergen",
+    noProducts: "Geen producten gevonden.", condAll: "Alle", condNew: "Nieuw", navAbout: "Over ons", navTerms: "Voorwaarden", navPrivacy: "Privacybeleid", navShipping: "Verzending & Retouren", navApk: "APK", payTitle: "Betaalmethoden", payPalDesc: "Snelle en veilige betaling", payBankTitle: "Bankoverschrijving", payBankDesc: "SEPA-overboeking beschikbaar", payBlikDesc: "Snelle mobiele betaling", payCryptoDesc: "USDT TRON geaccepteerd", payBtn: "Betalen met PayPal", condUsed: "Gebruikt", badgeUsed: "gebruikt", payViaTelegram: "📩 Betaalgegevens via Telegram", payShowBlik: "👁 BLIK-code tonen", payHideBlik: "🙈 BLIK-code verbergen",
     navHome:"Start",navProducts:"Producten",navPromos:"Acties",navNew:"Nieuw",navAi:"RECYKTRONIX AI",navHelp:"Help",navContact:"Contact",
     offerEyebrow:"ONS AANBOD",stripQ1:"✦ Zakelijke kwaliteit",stripQ2:"⚙ Professionele service",stripQ3:"◇ Geselecteerd assortiment",
     helpTitle:"RECYKTRONIX – technologie op één plek",helpDesc:"Bekijk ons assortiment en neem contact op als u hulp nodig heeft bij het kiezen van een product.",
@@ -320,7 +320,7 @@ const translations = {
     priceAsc: "Цена по возрастанию",
     priceDesc: "Цена по убыванию",
     nameAZ: "Название А–Я",
-    noProducts: "Товары не найдены.", condAll: "Все", navAbout: "О нас", navTerms: "Условия", navPrivacy: "Политика конфиденциальности", navShipping: "Доставка и возврат", navApk: "APK и боты", payTitle: "Способы оплаты", payPalDesc: "Быстрый и безопасный платёж", payBankTitle: "Банковский перевод", payBankDesc: "Доступен перевод SEPA", payBlikDesc: "Быстрая мобильная оплата", payCryptoDesc: "Принимаем USDT TRON", payBtn: "Оплатить через PayPal", condNew: "Новые", condUsed: "Б/у", badgeUsed: "б/у", payViaTelegram: "📩 Данные для оплаты в Telegram", payShowBlik: "👁 Показать код BLIK", payHideBlik: "🙈 Скрыть код BLIK",
+    noProducts: "Товары не найдены.", condAll: "Все", navAbout: "О нас", navTerms: "Условия", navPrivacy: "Политика конфиденциальности", navShipping: "Доставка и возврат", navApk: "APK", payTitle: "Способы оплаты", payPalDesc: "Быстрый и безопасный платёж", payBankTitle: "Банковский перевод", payBankDesc: "Доступен перевод SEPA", payBlikDesc: "Быстрая мобильная оплата", payCryptoDesc: "Принимаем USDT TRON", payBtn: "Оплатить через PayPal", condNew: "Новые", condUsed: "Б/у", badgeUsed: "б/у", payViaTelegram: "📩 Данные для оплаты в Telegram", payShowBlik: "👁 Показать код BLIK", payHideBlik: "🙈 Скрыть код BLIK",
     navHome:"Главная",navProducts:"Товары",navPromos:"Акции",navNew:"Новинки",navAi:"RECYKTRONIX AI",navHelp:"Помощь",navContact:"Контакты",
     offerEyebrow:"НАШЕ ПРЕДЛОЖЕНИЕ",stripQ1:"✦ Бизнес-качество",stripQ2:"⚙ Профессиональный сервис",stripQ3:"◇ Отборный ассортимент",
     helpTitle:"RECYKTRONIX – технологии в одном месте",helpDesc:"Ознакомьтесь с нашим предложением и свяжитесь с нами, если нужна помощь в выборе товара.",
@@ -460,7 +460,7 @@ function updateLanguage(){
   // benefits tłumaczone przez data-i18n (benefits1, benefits3)
   document.querySelector(".ai-card h3").textContent=t('aiTitle');
   document.querySelector(".ai-card p").textContent=t('aiDesc');
-  document.querySelector(".ai-card a").textContent=t('openAI')+" →";
+  document.querySelector(".ai-card .ai-button").textContent=t('navApk')+" →";
   document.querySelector(".section-heading h2").textContent=t('featured');
   document.getElementById("sortProducts").options[0].textContent=t('recommended');
   document.getElementById("sortProducts").options[1].textContent=t('priceAsc');
@@ -846,31 +846,94 @@ document.getElementById("closeAiChat").addEventListener("click",()=>{
   document.getElementById("aiChatModal").style.display="none";
 });
 
+// --- RECYKTRONIX AI chatbot (na stronie, bez przekierowan) ---
+const aiChatStrings={
+  pl:{
+    greet:"Witaj! Jestem asystentem RECYKTRONIX AI. Pytaj o produkty, ceny, dostawę i płatności.",
+    bye:"Miłego dnia! Jeśli coś jeszcze będzie potrzebne — jestem tu.",
+    products:"Oto nasze kategorie: "+categories.map(c=>c.name).join(", ")+". Kliknij kategorię w menu po lewej, żeby zobaczyć produkty.",
+    payment:"Akceptujemy: PayPal, BLIK, przelew bankowy SEPA i kryptowaluty (USDT). Szczegóły płatności otrzymasz po złożeniu zamówienia.",
+    shipping:"Wysyłamy na terenie całej Unii Europejskiej. Koszt i czas dostawy podajemy przy zamówieniu — szczegóły w sekcji Dostawa i zwroty.",
+    apk:"Aplikacje RECYKTRONIX AI na Androida znajdziesz tutaj: <a href='apki.html'>pobierz APK</a>.",
+    contact:"Kontakt: e-mail recyktronix@gmail.com lub Telegram <a href='https://t.me/BetaTester91' target='_blank'>@BetaTester91</a>.",
+    returns:"Zwroty i reklamacje: zobacz <a href='legal/returns-and-complaints.html'>Dostawa i zwroty</a>.",
+    fallback:"Nie jestem pewien — doprecyzuj pytanie (produkt, cena, dostawa, płatność, APK). A jeśli chcesz, skontaktuję Cię z opiekunem: <a href='https://t.me/BetaTester91' target='_blank'>@BetaTester91</a>."
+  },
+  de:{
+    greet:"Hallo! Ich bin der RECYKTRONIX AI Assistent. Fragen Sie mich zu Produkten, Preisen, Versand und Zahlung.",
+    bye:"Einen schönen Tag! Melden Sie sich, wenn Sie etwas brauchen.",
+    products:"Unsere Kategorien: "+categories.map(c=>c.name).join(", ")+". Klicken Sie links auf eine Kategorie, um Produkte zu sehen.",
+    payment:"Wir akzeptieren: PayPal, BLIK, SEPA-Überweisung und Kryptowährungen (USDT). Zahlungsdetails erhalten Sie nach der Bestellung.",
+    shipping:"Wir liefern in die gesamte Europäische Union. Versandkosten und -dauer nennen wir bei der Bestellung — Details unter Versand & Rückgabe.",
+    apk:"RECYKTRONIX AI Apps für Android: <a href='apki.html'>APK herunterladen</a>.",
+    contact:"Kontakt: E-Mail recyktronix@gmail.com oder Telegram <a href='https://t.me/BetaTester91' target='_blank'>@BetaTester91</a>.",
+    returns:"Rückgabe und Reklamation: siehe <a href='legal/returns-and-complaints.html'>Versand & Rückgabe</a>.",
+    fallback:"Dazu habe ich keine sichere Antwort — fragen Sie nach Produkt, Preis, Versand, Zahlung oder APK. Oder kontaktieren Sie uns: <a href='https://t.me/BetaTester91' target='_blank'>@BetaTester91</a>."
+  },
+  en:{
+    greet:"Hello! I am the RECYKTRONIX AI assistant. Ask me about products, prices, shipping and payment.",
+    bye:"Have a nice day! Come back anytime.",
+    products:"Our categories: "+categories.map(c=>c.name).join(", ")+". Click a category on the left to see products.",
+    payment:"We accept: PayPal, BLIK, SEPA bank transfer and cryptocurrencies (USDT). Payment details are provided after ordering.",
+    shipping:"We ship across the European Union. Shipping cost and time are given at checkout — see Shipping & Returns for details.",
+    apk:"RECYKTRONIX AI apps for Android: <a href='apki.html'>download APK</a>.",
+    contact:"Contact: email recyktronix@gmail.com or Telegram <a href='https://t.me/BetaTester91' target='_blank'>@BetaTester91</a>.",
+    returns:"Returns and complaints: see <a href='legal/returns-and-complaints.html'>Shipping & Returns</a>.",
+    fallback:"I'm not sure about that — ask about a product, price, shipping, payment or APK. Or reach our team: <a href='https://t.me/BetaTester91' target='_blank'>@BetaTester91</a>."
+  }
+};
+function aiStrings(){return aiChatStrings[currentLang]||aiChatStrings.en;}
+function aiReply(raw){
+  const s=aiStrings(), q=raw.toLowerCase();
+  const words=q.split(/[^a-ząćęłńóśźż0-9]+/i).filter(w=>w.length>2);
+  // powitanie / pozdrowienie
+  if(/^(cześć|czesc|hej|hello|hi|hallo|witaj|dzień dobry|dzien dobry|guten tag|good (morning|day|evening))\b/.test(q))return s.greet;
+  if(/(dziękuj|dziekuj|thanks|thank you|danke|bedankt|спасибо)/.test(q))return s.bye;
+  // kontakt
+  if(/(kontakt|contact|telegram|e-?mail|support|wsparcie|hilfe)/.test(q))return s.contact;
+  // dostawa
+  if(/(dostaw|wysył|wysyl|ship|liefer|verzend|отправк)/.test(q))return s.shipping;
+  // płatność
+  if(/(płat|plat|pay|zahlung|betaal|оплат)/.test(q))return s.payment;
+  // zwroty
+  if(/(zwrot|reklamac|return|rückgabe|возврат)/.test(q))return s.returns;
+  // apk / aplikacje
+  if(/(apk|aplikac|android|app\b|bot)/.test(q))return s.apk;
+  // szukaj produktu po słowach kluczowych
+  const hits=products.filter(p=>{
+    const hay=(p.name+" "+(p.description||"")).toLowerCase();
+    return words.some(w=>hay.includes(w));
+  });
+  if(hits.length){
+    const list=hits.slice(0,5).map(p=>`• <strong>${p.name}</strong> — ${formatPrice(p.price)}`).join("<br>");
+    return (currentLang==="pl"?"Znalazłem:":currentLang==="de"?"Ich habe gefunden:":"I found:")+"<br>"+list+"<br><a href='#products'>"+(currentLang==="pl"?"Zobacz w ofercie":"Angebot ansehen" )+"</a>";
+  }
+  // ogólne pytanie o ofertę/kategorie
+  if(/(produkt|ofert|kategor| assortment|produkt|ware|products|товар)/.test(q))return s.products;
+  return s.fallback;
+}
+const aiChatOpenBtn=document.getElementById("openAiChat");
+if(aiChatOpenBtn)aiChatOpenBtn.addEventListener("click",()=>{
+  document.getElementById("aiChatModal").style.display="flex";
+});
 document.getElementById("sendAiMessage").addEventListener("click",()=>{
   const input=document.getElementById("aiChatInput");
   const message=input.value.trim();
   if(!message)return;
-  
   const messages=document.getElementById("aiChatMessages");
   const userMsg=document.createElement("div");
   userMsg.className="user-message";
   userMsg.textContent=message;
   messages.appendChild(userMsg);
-  
   input.value="";
   messages.scrollTop=messages.scrollHeight;
-  
-  // Redirect to Telegram with pre-filled message
-  const telegramMessage = encodeURIComponent(`[Strona WWW] ${message}`);
-  const telegramUrl = `https://t.me/BetaTester91?start=${telegramMessage}`;
-  
   setTimeout(()=>{
     const aiMsg=document.createElement("div");
     aiMsg.className="ai-message";
-    aiMsg.innerHTML=`Twoja wiadomość została wysłana do Shadow AI. <a href="${telegramUrl}" target="_blank" style="color:var(--blue);text-decoration:underline">Kliknij tutaj aby kontynuować rozmowę w Telegram</a>`;
+    aiMsg.innerHTML=aiReply(message);
     messages.appendChild(aiMsg);
     messages.scrollTop=messages.scrollHeight;
-  },1000);
+  },350);
 });
 
 document.getElementById("aiChatInput").addEventListener("keypress",(e)=>{
