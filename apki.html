@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050a12">
 <title>APK i Boty AI | RECYKTRONIX</title>
-<meta name="description" content="Pobierz aplikacje RECYKTRONIX AI na Androida i korzystaj z botów Telegram. Subskrypcje premium.">
+<meta name="description" content="Pobierz aplikacje RECYKTRONIX AI na Androida i korzystaj z botów Telegram.">
 <style>
 :root{--bg:#050a12;--panel:#0b1421;--blue:#00c8ff;--blue2:#087cff;--text:#eef6ff;--muted:#91a4b9;--border:#17476a}
 *{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
@@ -49,7 +49,7 @@ footer a{margin:0 8px}
 
 <header>
   <h1>RECYKTRONIX AI — Aplikacje i Boty</h1>
-  <p>Aplikacje na Androida, boty Telegram i subskrypcje premium</p>
+  <p>Aplikacje na Androida i boty Telegram</p>
 </header>
 
 <main>
@@ -63,12 +63,6 @@ footer a{margin:0 8px}
 <section>
   <h2>🤖 Boty Telegram</h2>
   <div class="grid" id="botGrid"></div>
-</section>
-
-<section>
-  <h2>💎 Subskrypcje premium</h2>
-  <p class="note">Subskrypcja aktywowana po zaksięgowaniu przelewu — wyślij potwierdzenie na <a href="mailto:recyktronix@gmail.com">recyktronix@gmail.com</a> lub Telegram.</p>
-  <div class="grid" id="subGrid"></div>
 </section>
 
 </main>
@@ -103,14 +97,8 @@ const APKS=[
 ];
 
 const BOTS=[
- {user:"ShadowAIHubBot",name:"Shadow AI — główny asystent",desc:"Koordynator: rozmowy, wyceny, porady, link do całego zespołu agentów.",icon:"👑"},
- {user:"BetaTester91",name:"RECYTRONIX Support",desc:"Wsparcie techniczne i kontakt w sprawie zamówień oraz subskrypcji.",icon:"🛟"}
-];
-
-const SUBS=[
- {name:"Shadow AI Pro",price:4.99,period:"/miesiąc",desc:"Pełny dostęp do Shadow: głos, pamięć, agenci, wyceny.",icon:"⭐"},
- {name:"Pakiet Botów",price:9.99,period:"/miesiąc",desc:"Wszystkie boty Telegram + priorytetowa odpowiedź Shadowa.",icon:"🤖"},
- {name:"Wszystko",price:14.99,period:"/miesiąc",desc:"Subskrypcja kompletna: Shadow Pro + boty + wczesny dostęp do nowych funkcji.",icon:"👑"}
+ {user:"ShadowAIHubBot",name:"@ShadowAIHubBot",desc:"Bot RECYKTRONIX — asystent AI, wyceny, porady.",icon:"🤖"},
+ {user:"BetaTester91",name:"@BetaTester91",desc:"Wsparcie i kontakt w sprawie zamówień.",icon:"🛟"}
 ];
 
 const apkGrid=document.getElementById("apkGrid");
@@ -139,15 +127,6 @@ BOTS.forEach(b=>{
   botGrid.appendChild(el);
 });
 
-const subGrid=document.getElementById("subGrid");
-SUBS.forEach(s=>{
-  const el=document.createElement("div");el.className="card";
-  el.innerHTML=`<div class="icon">${s.icon}</div><h3>${s.name}</h3><p>${s.desc}</p>
-    <div class="price">€${s.price.toFixed(2)}<small>${s.period}</small></div>
-    <div class="btns"><button class="btn primary" data-sub="${s.price.toFixed(2)}|${s.name}">Kup subskrypcję</button></div>`;
-  subGrid.appendChild(el);
-});
-
 // --- QR modal ---
 const qrModal=document.getElementById("qrModal");
 const qrBox=document.getElementById("qrBox");
@@ -168,16 +147,6 @@ document.querySelectorAll("[data-qr]").forEach(btn=>btn.addEventListener("click"
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>qrModal.classList.remove("open")));
 qrModal.addEventListener("click",e=>{if(e.target===qrModal)qrModal.classList.remove("open");});
 
-// --- Subskrypcja przez QR = link do Telegrama ---
-document.getElementById("subGrid").addEventListener("click",e=>{
-  const btn=e.target.closest("[data-sub]");if(!btn)return;
-  const [price,name]=btn.dataset.sub.split("|");
-  const orderNo="SUB-"+Date.now().toString(36).toUpperCase();
-  const tgMsg=`Subskrypcja ${name} — €${price}/mies. (${orderNo})`;
-  const qrText=`https://t.me/BetaTester91?start=${encodeURIComponent(tgMsg)}`;
-  showQR(qrText,`Zapłać: ${name} — €${price}/mies.`,
-    `Zeskanuj telefonem — otworzy się Telegram <strong>@BetaTester91</strong> z gotową wiadomością.<br>Kwota: <strong>€${price}/miesiąc</strong> · Tam ustalimy szczegóły płatności.<br>Bezpośrednio: <a href="https://t.me/BetaTester91" target="_blank">t.me/BetaTester91</a>`);
-});
 </script>
 </body>
 </html>
