@@ -60,6 +60,8 @@ footer{background:#080f19;border-top:1px solid var(--border);padding:28px 4%;dis
 .ai-chat-input input:focus{outline:none;border-color:var(--blue)}
 .ai-chat-input button{padding:.75rem 1.5rem;background:var(--blue);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600;font-size:.9rem}
 .ai-chat-input button:hover{background:var(--blue2)}
+.ai-chat-fab{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;border:1px solid var(--blue);background:var(--blue);color:#04121f;font-size:26px;cursor:pointer;z-index:900;box-shadow:0 4px 18px rgba(0,200,255,.35);transition:.2s}
+.ai-chat-fab:hover{transform:scale(1.08);filter:brightness(1.1)}
 
 
 /* Admin Panel */
