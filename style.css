@@ -268,3 +268,7 @@ footer{background:#080f19;border-top:1px solid var(--border);padding:28px 4%;dis
 .lst-approve:hover{background:#4ade80;color:#04121f}
 .lst-reject{border-color:#ff6b6b;color:#ff6b6b}
 .lst-reject:hover{background:#ff6b6b;color:#fff}
+
+.ai-bots{display:flex;gap:8px;margin-bottom:12px}
+.ai-bot-link{flex:1;text-align:center;padding:8px 6px;border:1px solid #8738ff66;border-radius:8px;color:#c48cff;font-size:12px;font-weight:bold;transition:.2s}
+.ai-bot-link:hover{background:rgba(200,140,255,.12);color:#fff}
