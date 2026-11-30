@@ -927,13 +927,24 @@ document.getElementById("sendAiMessage").addEventListener("click",()=>{
   messages.appendChild(userMsg);
   input.value="";
   messages.scrollTop=messages.scrollHeight;
-  setTimeout(()=>{
+  const chatUrl=window.SUPABASE_CONFIG&&window.SUPABASE_CONFIG.chatUrl;
+  const payload={message,products:products.map(p=>({name:p.name,price:p.price,category:p.category,condition:p.condition}))};
+  (async()=>{
+    let html=null;
+    if(chatUrl){
+      try{
+        const resp=await fetch(chatUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+        const data=await resp.json();
+        if(resp.ok&&data.reply)html=data.reply;
+      }catch(_){/* fallback do regułek */}
+    }
+    if(!html)html=aiReply(message);
     const aiMsg=document.createElement("div");
     aiMsg.className="ai-message";
-    aiMsg.innerHTML=aiReply(message);
+    aiMsg.innerHTML=html;
     messages.appendChild(aiMsg);
     messages.scrollTop=messages.scrollHeight;
-  },350);
+  })();
 });
 
 document.getElementById("aiChatInput").addEventListener("keypress",(e)=>{
