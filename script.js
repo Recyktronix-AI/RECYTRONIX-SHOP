@@ -953,3 +953,48 @@ document.querySelectorAll("#conditionTabs .cond-tab").forEach(btn=>{
     msg.style.color="#4ade80";
   });
 })();
+
+// --- Nawigacja: aktywny link przy scrollowaniu + Nowości = filtr "Nowe" ---
+(function(){
+  const navLinks=[...document.querySelectorAll(".navigation a")];
+  const spyMap=[
+    ["#top","#top"],["#products","#products"],["#newArrivals","#newArrivals"],
+    ["#promotions","#promotions"],["#ai","#ai"],["#contact","#contact"]
+  ];
+  function setActive(href){
+    navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")===href));
+  }
+  // Klik: aktywny od razu; link "Nowości" włącza filtr nowych produktów.
+  navLinks.forEach(a=>a.addEventListener("click",()=>{
+    const cond=a.dataset.cond;
+    if(cond){
+      const tab=document.querySelector(`#conditionTabs .cond-tab[data-cond="${cond}"]`);
+      if(tab)tab.click();
+    }
+    setActive(a.getAttribute("href"));
+  }));
+  // Scroll-spy: podświetl link aktualnej sekcji.
+  const sections=spyMap.map(([href,sel])=>({href,el:document.querySelector(sel)})).filter(x=>x.el);
+  if("IntersectionObserver" in window&&sections.length){
+    const visible=new Map();
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{en.isIntersecting?visible.set(en.target,en):visible.delete(en.target);});
+      if(!visible.size)return;
+      let best=null,bestTop=Infinity;
+      visible.forEach(en=>{
+        const r=en.boundingClientRect;
+        if(r.top<bestTop){bestTop=r.top;best=en.target;}
+      });
+      const hit=sections.find(s=>s.el===best);
+      if(hit)setActive(hit.href);
+    },{rootMargin:"-120px 0px -55% 0px",threshold:0});
+    sections.forEach(s=>io.observe(s.el));
+  }else{
+    window.addEventListener("scroll",()=>{
+      let current="#top";
+      sections.forEach(s=>{if(s.el.getBoundingClientRect().top<160)current=s.href;});
+      setActive(current);
+    },{passive:true});
+  }
+  setActive("#top");
+})();
