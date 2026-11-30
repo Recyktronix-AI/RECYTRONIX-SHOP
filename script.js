@@ -862,7 +862,7 @@ document.getElementById("sendAiMessage").addEventListener("click",()=>{
   
   // Redirect to Telegram with pre-filled message
   const telegramMessage = encodeURIComponent(`[Strona WWW] ${message}`);
-  const telegramUrl = `https://t.me/ShadowAIHubBot?start=${telegramMessage}`;
+  const telegramUrl = `https://t.me/BetaTester91?start=${telegramMessage}`;
   
   setTimeout(()=>{
     const aiMsg=document.createElement("div");
