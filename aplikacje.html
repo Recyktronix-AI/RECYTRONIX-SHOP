@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RECYTRONIX — Pobierz aplikacje</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:#070b14;color:#e6edf3;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:50px 20px;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 400px at 20% 0%,rgba(37,99,235,.2),transparent 60%),radial-gradient(600px 400px at 80% 100%,rgba(14,165,233,.15),transparent 60%);pointer-events:none}
+h1{font-family:'Space Grotesk';font-size:clamp(30px,5vw,46px);font-weight:700;letter-spacing:-1px;text-align:center;position:relative}
+h1 b{background:linear-gradient(90deg,#fbbf24,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#8b9bb4;text-align:center;margin:14px 0 44px;font-size:16px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px;max-width:1100px;width:100%;position:relative}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:30px 24px;text-align:center;backdrop-filter:blur(8px);transition:.25s}
+.card:hover{border-color:rgba(251,191,36,.4);transform:translateY(-5px)}
+.card img{width:190px;height:190px;border-radius:16px;background:#fff;padding:10px}
+.card h3{font-family:'Space Grotesk';font-size:18px;margin:18px 0 6px;color:#fff}
+.card .ver{display:inline-block;font-size:11px;font-weight:700;color:#fbbf24;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);padding:3px 10px;border-radius:100px;letter-spacing:.5px}
+.card p{font-size:13px;color:#8b9bb4;line-height:1.5;min-height:40px}
+.card a{display:inline-block;margin-top:18px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1a1206;font-weight:700;padding:11px 26px;border-radius:11px;text-decoration:none;font-size:14px;transition:.15s}
+.card a:hover{transform:translateY(-2px)}
+.banners{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1100px;width:100%;margin-top:34px;position:relative}
+.banner{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,rgba(251,191,36,.14),rgba(245,158,11,.05));border:1px solid rgba(251,191,36,.35);border-radius:14px;padding:16px 18px;text-decoration:none;color:#fde68a;font-weight:600;font-size:14px;transition:.2s;text-align:center}
+.banner:hover{border-color:#fbbf24;transform:translateY(-3px);box-shadow:0 8px 30px rgba(251,191,36,.15)}
+.banner small{display:block;font-weight:400;color:#8b9bb4;font-size:11px}
+.iframes{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;max-width:1100px;width:100%;margin-top:18px;position:relative}
+.foot{margin-top:44px;color:#54637f;font-size:12.5px;text-align:center;position:relative}
+</style>
+</head>
+<body>
+<h1>RECYTRONIX <b>APLIKACJE</b></h1>
+<p class="sub">Zeskanuj kod QR telefonem — pobierze się instalator APK (Android). Aplikacje same się aktualizują.<br>
+Oficjalna strona aplikacji: <a href="https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apki.html" style="color:#fbbf24">recyktronix-ai.github.io/RECYTRONIX-SHOP/apki.html</a></p>
+<div class="grid"><div class="card">
+  <img src="Business_Assistant_AI_v1.3.0.png" alt="QR Business Assistant AI">
+  <h3>Business Assistant AI</h3>
+  <span class="ver">v1.3.0 · APK 13 MB</span>
+  <p>Asystent biznesowy AI — maile, organizacja, ceny, dokumenty, Shadow tools</p>
+  <a href="https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-Business-Assistant-AI-new.apk">Pobierz APK</a>
+</div><div class="card">
+  <img src="Geilenkirchen_Assistant_AI_v0.5.6.png" alt="QR Geilenkirchen Assistant AI">
+  <h3>Geilenkirchen Assistant AI</h3>
+  <span class="ver">v0.5.6 · APK 11 MB</span>
+  <p>Asystent lokalny Geilenkirchen — praca, urząd, organizacja życia</p>
+  <a href="https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-Geilenkirchen-Assistant-AI.apk">Pobierz APK</a>
+</div><div class="card">
+  <img src="Firmware_Unlock_AI_v1.0.3.png" alt="QR Firmware Unlock AI">
+  <h3>Firmware Unlock AI</h3>
+  <span class="ver">v1.0.3 · APK 12 MB</span>
+  <p>Narzędzie do odblokowywania i diagnostyki firmware urządzeń</p>
+  <a href="https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recyktronix-Firmware-Unlock-AI.apk">Pobierz APK</a>
+</div><div class="card">
+  <img src="Live_Translator_AI_v1.2.2.png" alt="QR Live Translator AI">
+  <h3>Live Translator AI</h3>
+  <span class="ver">v1.2.2 · APK 70 MB</span>
+  <p>Tłumacz głosowy i tekstowy na żywo — mówisz, słyszysz tłumaczenie</p>
+  <a href="https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-Live-Translator-AI.apk">Pobierz APK</a>
+</div></div>
+<h2 style="font-family:'Space Grotesk';font-size:20px;margin:40px 0 4px;color:#8b9bb4;letter-spacing:1px">PARTNERZY</h2>
+<div class="iframes"><iframe src="https://bngprm.com/promo.php?c=842424&type=referral_banner&size=300x250&name=bongacash3" width="300" height="250" scrolling="no" frameborder="0" style="border:0;border-radius:14px;background:#111"></iframe></div>
+<div class="banners"><a class="banner" href="https://bongacash.com/model-ref?c=843349" target="_blank" rel="sponsored noopener">BongaCash — zarabiaj na modelach<small>REKLAMA · 18+</small></a><a class="banner" href="https://bongacams4.com/track?c=842421" target="_blank" rel="sponsored noopener">BongaCams — obejrzyj na żywo<small>REKLAMA · 18+</small></a><a class="banner" href="https://bongacash.com/ref?c=842424" target="_blank" rel="sponsored noopener">BongaCash — program partnerski<small>REKLAMA · 18+</small></a><a class="banner" href="https://bongacash.com/model-ref?c=842425" target="_blank" rel="sponsored noopener">BongaCash — poleć znajomych<small>REKLAMA · 18+</small></a></div>
+<p class="foot">Android może zapytać o „instalację z nieznanych źródeł" — zezwól dla przeglądarki.<br>© RECYTRONIX</p>
+<script type="text/javascript" src="https://bngprm.com/promo.php?c=842421&type=embed_chat&top_model=1&model_offline=homepage" id="BC_EC"></script>
+</body>
+</html>
