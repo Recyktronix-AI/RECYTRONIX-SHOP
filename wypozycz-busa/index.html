@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wypożycz-Busa — wypożyczalnia aut i busów | Gdańsk</title>
+<meta name="description" content="Wypożyczalnia aut i busów w Gdańsku i Pruszczu Gdańskim. Dostawcze, osobowe, autolaweta. Rezerwacja online, jasne ceny, pełne ubezpieczenie.">
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#131a24; --card:#1a2332; --line:#2a3a52;
+    --amber:#f5a623; --amber2:#ffcf6b; --txt:#e8edf5; --mut:#9fb0c7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+  a{color:var(--amber);text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-size:22px;font-weight:800;color:var(--txt)}
+  .logo span{color:var(--amber)}
+  .navlinks{display:flex;gap:22px;font-size:14px}
+  .navlinks a{color:var(--mut)}
+  .navlinks a:hover{color:var(--amber)}
+  .btn{display:inline-block;background:var(--amber);color:#111;font-weight:700;padding:12px 26px;border-radius:10px;border:none;cursor:pointer;font-size:15px;transition:.2s}
+  .btn:hover{background:var(--amber2);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--amber);border:1px solid var(--amber)}
+  .btn.ghost:hover{background:rgba(245,166,35,.1)}
+  .btn.small{padding:9px 18px;font-size:14px}
+  section{padding:80px 0}
+  h2{font-size:32px;margin-bottom:14px}
+  h2 .hl{color:var(--amber)}
+  .sub{color:var(--mut);max-width:640px;margin-bottom:40px}
+  /* HERO */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+  .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 20%,rgba(13,17,23,.55) 70%,rgba(13,17,23,.85))}
+  .hero .wrap{position:relative;z-index:2;padding-top:80px;padding-bottom:80px}
+  .badge{display:inline-block;border:1px solid var(--amber);color:var(--amber);padding:5px 14px;border-radius:999px;font-size:13px;margin-bottom:20px}
+  .hero h1{font-size:clamp(34px,5vw,58px);line-height:1.1;margin-bottom:18px}
+  .hero p{font-size:18px;color:var(--mut);max-width:560px;margin-bottom:32px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .stats{display:flex;gap:36px;margin-top:52px;flex-wrap:wrap}
+  .stat b{display:block;font-size:30px;color:var(--amber)}
+  .stat span{font-size:13px;color:var(--mut)}
+  /* FLEET */
+  .cats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+  .cat{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--mut);cursor:pointer;font-size:14px;transition:.2s}
+  .cat.active,.cat:hover{border-color:var(--amber);color:var(--amber)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s}
+  .card:hover{transform:translateY(-4px);border-color:var(--amber)}
+  .card .thumb{height:170px;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#1c2a40,#24344f)}
+  .card .body{padding:20px}
+  .card h3{font-size:19px;margin-bottom:6px}
+  .card .specs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+  .specs span{font-size:12px;background:var(--bg2);border:1px solid var(--line);padding:4px 10px;border-radius:6px;color:var(--mut)}
+  .price{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+  .price b{font-size:26px;color:var(--amber)}
+  .price small{color:var(--mut);font-size:13px}
+  .card .foot{display:flex;justify-content:space-between;align-items:center}
+  .kaucja{font-size:12px;color:var(--mut)}
+  /* BOOKING */
+  .booking{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px;max-width:760px;margin:0 auto}
+  .form h3{margin-bottom:20px;font-size:22px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+  input,select,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font-size:15px;font-family:inherit}
+  input:focus,select:focus{outline:none;border-color:var(--amber)}
+  .est{margin-top:18px;padding:16px;border-radius:12px;background:var(--bg);border:1px dashed var(--amber);display:none}
+  .est.show{display:block}
+  .est b{color:var(--amber);font-size:20px}
+  .msg{margin-top:14px;padding:12px 16px;border-radius:10px;font-size:14px;display:none}
+  .msg.ok{display:block;background:rgba(46,204,113,.12);border:1px solid #2ecc71;color:#7ee2a8}
+  .msg.err{display:block;background:rgba(231,76,60,.12);border:1px solid #e74c3c;color:#ff9c8a}
+  /* INFO */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:20px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .step .n{width:42px;height:42px;border-radius:50%;background:var(--amber);color:#111;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-bottom:14px}
+  .step h4{margin-bottom:8px;font-size:17px}
+  .step p{font-size:14px;color:var(--mut)}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:18px 22px}
+  .faq summary{cursor:pointer;font-weight:600;font-size:16px}
+  .faq p{margin-top:10px;color:var(--mut);font-size:15px}
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  @media(max-width:800px){.about{grid-template-columns:1fr}}
+  .about img{border-radius:18px;width:100%;height:320px;object-fit:cover;border:1px solid var(--line)}
+  .contact-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+  .contact-box h4{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+  .contact-box p,.contact-box a{font-size:17px}
+  footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">Wypożycz<span>-Busa</span></div>
+      <div class="navlinks">
+        <a href="#flota">Flota</a>
+        <a href="#rezerwacja">Rezerwacja</a>
+        <a href="#jak">Jak to działa</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+      <a class="btn small" href="#rezerwacja">Zarezerwuj</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="bg" src="assets/Gdansk-3209566349.jpg" alt="Gdańsk">
+  <div class="wrap">
+    <span class="badge">Gdańsk · Pruszcz Gdański · od 2008</span>
+    <h1>Wynajmij auto lub bus<br>bez dzwonienia i czekania</h1>
+    <p>Rezerwacja online w 3 kliknięcia. Dostawcze, osobowe i autolaweta — z pełnym ubezpieczeniem, kaucją zwrotną i jasnymi cenami za dobę.</p>
+    <div class="cta">
+      <a class="btn" href="#rezerwacja">Zarezerwuj online</a>
+      <a class="btn ghost" href="#flota">Zobacz flotę</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>7</b><span>pojazdów we flocie</span></div>
+      <div class="stat"><b>od 180 zł</b><span>za dobę (auto osobowe)</span></div>
+      <div class="stat"><b>24/7</b><span>infolinia i odbiór</span></div>
+      <div class="stat"><b>100%</b><span>kaucji zwrotnej</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="flota">
+  <div class="wrap">
+    <h2>Nasza <span class="hl">flota</span></h2>
+    <p class="sub">Każdy pojazd po przeglądzie, z OC + AC + Assistance w cenie. Kaucja w 100% zwracana.</p>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="fleet"></div>
+  </div>
+</section>
+
+<section id="rezerwacja" class="booking">
+  <div class="wrap">
+    <h2 style="text-align:center">Rezerwacja <span class="hl">online</span></h2>
+    <p class="sub" style="text-align:center;margin-left:auto;margin-right:auto">Wypełnij formularz — oddzwonimy z potwierdzeniem. Płatność: BLIK, karta, gotówka lub przelew z proformą.</p>
+    <form class="form" id="bookForm">
+      <div class="row">
+        <div>
+          <label>Pojazd</label>
+          <select id="fVehicle" required></select>
+        </div>
+        <div>
+          <label>Imię i nazwisko</label>
+          <input id="fName" required placeholder="Jan Kowalski">
+        </div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <div>
+          <label>Telefon</label>
+          <input id="fPhone" required placeholder="+48 600 000 000">
+        </div>
+        <div>
+          <label>Email</label>
+          <input id="fEmail" type="email" placeholder="jan@mail.pl">
+        </div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <div>
+          <label>Data odbioru</label>
+          <input id="fFrom" type="date" required>
+        </div>
+        <div>
+          <label>Data zwrotu</label>
+          <input id="fTo" type="date" required>
+        </div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <div>
+          <label>Oddział odbioru</label>
+          <select id="fBranch">
+            <option>Gdańsk — ul. Bajana 3</option>
+            <option>Pruszcz Gdański</option>
+            <option>Dostawa pod adres</option>
+          </select>
+        </div>
+        <div>
+          <label>Uwagi (opcjonalnie)</label>
+          <input id="fNote" placeholder="np. transfer lotnisko, dziecko, zwierzę">
+        </div>
+      </div>
+      <div class="est" id="est"></div>
+      <button class="btn" type="submit" style="width:100%;margin-top:22px">Wyślij rezerwację</button>
+      <div class="msg ok" id="msgOk"></div>
+      <div class="msg err" id="msgErr"></div>
+    </form>
+  </div>
+</section>
+
+<section id="jak">
+  <div class="wrap">
+    <h2>Jak to <span class="hl">działa</span></h2>
+    <p class="sub">Trzy kroki i jedziesz.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>Wybierz pojazd i daty</h4><p>Przeglądasz flotę, wybierasz auto lub bus oraz termin odbioru i zwrotu.</p></div>
+      <div class="step"><div class="n">2</div><h4>Wysyłasz rezerwację</h4><p>Formularz trafia do nas od razu — oddzwaniamy z potwierdzeniem i ceną końcową.</p></div>
+      <div class="step"><div class="n">3</div><h4>Odbierasz i jedziesz</h4><p>Kaucja zwrotna, ubezpieczenie w cenie, limity km jasne. Reszta to przyjemność.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="dlaczego" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="about">
+      <img src="assets/lechia-gdansk-1065893278.jpg" alt="Gdańsk — Bursztyn">
+      <div>
+        <h2>Gdańsk i <span class="hl">okolice</span></h2>
+        <p class="sub" style="margin-bottom:18px">Działamy z Gdańska i Pruszcza Gdańskiego — obsługujemy Trójmiasto, Kaszuby i wyjazdy w całej Polsce oraz UE.</p>
+        <ul style="list-style:none;color:var(--mut)">
+          <li style="margin-bottom:10px">✓ OC + AC + Assistance w cenie</li>
+          <li style="margin-bottom:10px">✓ Wyjazd za granicę UE po zgłoszeniu (zielona karta)</li>
+          <li style="margin-bottom:10px">✓ Limit 200 km/doba — pakiet bez limitu +90 zł/doba</li>
+          <li style="margin-bottom:10px">✓ Minimalny wynajem: pół doby</li>
+          <li>✓ Paliwo zwracasz w stanie jak przy odbiorze</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap" style="max-width:760px">
+    <h2 style="text-align:center">Najczęstsze <span class="hl">pytania</span></h2>
+    <details open><summary>Ile kosztuje wynajem?</summary><p>Ceny za dobę: Corolla Hybrid 180 zł, Ducato 10m³ 280 zł, Sprinter 14m³ 310 zł, Daily z windą 340 zł, MAN TGE 390 zł, bus 8+1 420 zł. Autolaweta — wycena indywidualna.</p></details>
+    <details><summary>Jakie są wymagania?</summary><p>21+ lat, kat. B, prawo jazdy min. 3 lata. Międzynarodowe prawo jazdy wystarczy — polskie nie jest wymagane.</p></details>
+    <details><summary>Czy mogę jechać za granicę?</summary><p>Tak, po UE po zgłoszeniu (zielona karta + Assistance w cenie). Poza Unię Europejską — nie.</p></details>
+    <details><summary>Jak działa kaucja?</summary><p>Kaucja od 600 do 2000 zł zależnie od pojazdu — w 100% zwracana po zwrocie w stanie dobrym.</p></details>
+    <details><summary>Jakie są godziny odbioru?</summary><p>Gdańsk (ul. Bajana 3): pn-pt 7:00-19:00, sob 8:00-14:00. Pruszcz: pn-pt 8:00-17:00. Infolinia 24/7: +48 601 66 22 00.</p></details>
+    <details><summary>Czy mogę przedłużyć wynajem?</summary><p>Tak — zadzwoń przed końcem terminu, potwierdzimy dostępność i doliczymy proporcjonalnie.</p></details>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap">
+    <h2 style="text-align:center">Kontakt i <span class="hl">odbiór</span></h2>
+    <p class="sub" style="text-align:center;margin-left:auto;margin-right:auto">Oddziały w Gdańsku i Pruszczu Gdańskim. Możliwa dostawa pod adres po ustaleniu.</p>
+    <div class="contact-box">
+      <div><h4>Gdańsk</h4><p>ul. Bajana 3<br>Pn–Pt 7:00–19:00, Sob 8:00–14:00</p></div>
+      <div><h4>Pruszcz Gdański</h4><p>Pn–Pt 8:00–17:00</p></div>
+      <div><h4>Infolinia 24/7</h4><p><a href="tel:+48601662200">+48 601 66 22 00</a></p></div>
+      <div><h4>Nagłe sprawy</h4><p><a href="https://wa.me/48601662200" target="_blank" rel="noopener">Napisz na WhatsApp</a></p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Wypożycz-Busa · Gdańsk &amp; Pruszcz Gdański · Wszystkie pojazdy z pełnym ubezpieczeniem</div>
+</footer>
+
+<script>
+const FLEET = [
+  {id:1,name:"Fiat Ducato 10m³",cat:"dost",icon:"🚐",specs:["10 m³","do 3,5 t","Euro 6","kat. B"],price:280,kaucja:800},
+  {id:2,name:"Iveco Daily 12m³ z windą",cat:"dostwin",icon:"🚚",specs:["12 m³","winda 500 kg","Euro 6","kat. B"],price:340,kaucja:1000},
+  {id:3,name:"Mercedes Sprinter 14m³",cat:"dost",icon:"🚐",specs:["14 m³","dł. 3,9 m","Tempomat","kat. B"],price:310,kaucja:900},
+  {id:4,name:"MAN TGE kontener 18m³",cat:"dost",icon:"🚚",specs:["18 m³","kontener zamykany","Euro 6","kat. B"],price:390,kaucja:1200},
+  {id:5,name:"Bus osobowy 8+1",cat:"osob",icon:"🚌",specs:["8+1 miejsc","klimatyzacja","bagażnik","kat. B"],price:420,kaucja:1500},
+  {id:6,name:"Toyota Corolla 1.8 Hybrid",cat:"auto",icon:"🚗",specs:["hybryda","5-drzwiowy","CarPlay","kat. B"],price:180,kaucja:600},
+  {id:7,name:"Autolaweta + winda",cat:"laweta",icon:"🚛",specs:["do 3,5 t","winda","zabezpieczenia"],price:null,kaucja:2000},
+];
+const CATS = {"":"Wszystkie",dost:"Dostawcze",dostwin:"Z windą",osob:"Osobowe",auto:"Auta osobowe",laweta:"Autolaweta"};
+let activeCat = "";
+
+const catsEl = document.getElementById('cats');
+Object.entries(CATS).forEach(([k,v])=>{
+  const b=document.createElement('button');b.className='cat'+(k===activeCat?' active':'');b.textContent=v;
+  b.onclick=()=>{activeCat=k;renderCats();renderFleet();};catsEl.appendChild(b);
+});
+function renderCats(){[...catsEl.children].forEach((c,i)=>{const keys=Object.keys(CATS);c.className='cat'+(keys[i]===activeCat?' active':'');});}
+
+const fleetEl=document.getElementById('fleet');
+function renderFleet(){
+  fleetEl.innerHTML='';
+  FLEET.filter(v=>!activeCat||v.cat===activeCat).forEach(v=>{
+    const d=document.createElement('div');d.className='card';
+    d.innerHTML=`<div class="thumb">${v.icon}</div><div class="body">
+      <h3>${v.name}</h3>
+      <div class="specs">${v.specs.map(s=>`<span>${s}</span>`).join('')}</div>
+      <div class="price">${v.price?`<b>${v.price} zł</b><small>/ doba</small>`:`<b>Wycena</b><small>ind. na tel.</small>`}</div>
+      <div class="foot"><span class="kaucja">Kaucja: ${v.kaucja} zł</span>
+      <button class="btn small" onclick="pickVeh(${v.id})">Wybierz</button></div></div>`;
+    fleetEl.appendChild(d);
+  });
+}
+renderFleet();
+
+const sel=document.getElementById('fVehicle');
+FLEET.forEach(v=>{const o=document.createElement('option');o.value=v.id;o.textContent=`${v.name} — ${v.price?v.price+' zł/doba':'wycena indywidualna'}`;sel.appendChild(o);});
+function pickVeh(id){sel.value=id;document.getElementById('rezerwacja').scrollIntoView({behavior:'smooth'});calc();}
+
+const from=document.getElementById('fFrom'),to=document.getElementById('fTo'),est=document.getElementById('est');
+function days(){const a=new Date(from.value),b=new Date(to.value);if(!from.value||!to.value||b<=a)return 0;return Math.round((b-a)/86400000);}
+function calc(){
+  const v=FLEET.find(x=>x.id==sel.value),d=days();
+  if(!v||!d){est.classList.remove('show');return;}
+  if(v.price){est.innerHTML=`Szacunkowy koszt: <b>${v.price*d} zł</b> (${d} ${d===1?'doba':d<5?'doby':'dób'} × ${v.price} zł) + kaucja ${v.kaucja} zł (zwrotna)`;}
+  else est.innerHTML=`Autolaweta — <b>wycena indywidualna</b>. Oddzwonimy z ceną.`;
+  est.classList.add('show');
+}
+sel.onchange=calc;from.onchange=calc;to.onchange=calc;
+const tomorrow=new Date(Date.now()+86400000).toISOString().slice(0,10);
+from.min=to.min=tomorrow;
+
+document.getElementById('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=FLEET.find(x=>x.id==sel.value),d=days();
+  const rec={date:new Date().toISOString(),vehicle:v.name,from:from.value,to:to.value,days:d,name:document.getElementById('fName').value,phone:document.getElementById('fPhone').value,email:document.getElementById('fEmail').value,branch:document.getElementById('fBranch').value,note:document.getElementById('fNote').value};
+  const all=JSON.parse(localStorage.getItem('wb_res')||'[]');all.push(rec);localStorage.setItem('wb_res',JSON.stringify(all));
+  const txt=encodeURIComponent(`Nowa rezerwacja Wypożycz-Busa:\nPojazd: ${rec.vehicle}\nTermin: ${rec.from} → ${rec.to} (${d} dni)\nImię: ${rec.name}\nTel: ${rec.phone}\nEmail: ${rec.email}\nOddział: ${rec.branch}\nUwagi: ${rec.note||'-'}`);
+  document.getElementById('msgOk').textContent=`Rezerwacja przyjęta — ${rec.vehicle}, ${rec.from} → ${rec.to}. Potwierdzenie wyślemy na ${rec.phone}${rec.email?' i '+rec.email:''}. Dziękujemy!`;
+  document.getElementById('msgOk').style.display='block';document.getElementById('msgErr').style.display='none';
+  e.target.reset();est.classList.remove('show');
+});
+</script>
+</body>
+</html>
