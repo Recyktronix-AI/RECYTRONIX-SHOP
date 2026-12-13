@@ -369,7 +369,7 @@ const translations = {
   }
 };
 
-let currentLang = localStorage.getItem('recyktronix-lang') || 'en';
+let currentLang = localStorage.getItem('recyktronix-lang') || 'pl';
 let selectedCategory="all",conditionFilter="all",searchQuery="",favorites=[],cart=[],showFavoritesOnly=false;
 const grid=document.getElementById("productGrid");
 const emptyMessage=document.getElementById("emptyMessage");
@@ -394,7 +394,7 @@ function t(key){
 function renderProducts(){
   let filtered=products.filter(product=>{
     const categoryMatch=selectedCategory==="all"||product.category===selectedCategory;
-    const searchMatch=product.name.toLowerCase().includes(searchQuery.toLowerCase());
+    const q=searchQuery.toLowerCase();const searchMatch=!q||product.name.toLowerCase().includes(q)||(product.description||"").toLowerCase().includes(q)||categoryLabel({id:product.category,name:product.category}).toLowerCase().includes(q);
     const favoritesMatch=!showFavoritesOnly||favorites.includes(product.id);
     const conditionMatch=conditionFilter==="all"||(product.condition||"new")===conditionFilter;
     return categoryMatch&&searchMatch&&favoritesMatch&&conditionMatch;
@@ -445,7 +445,7 @@ function renderCategories(){
     btn.textContent=categoryLabel(cat);
     btn.addEventListener("click",()=>{
       document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
-      btn.classList.add("active");selectedCategory=cat.id;showFavoritesOnly=false;renderProducts();
+      btn.classList.add("active");selectedCategory=cat.id;showFavoritesOnly=false;if(cat.id==="all"){conditionFilter="all";document.querySelectorAll("#conditionTabs .cond-tab").forEach(b=>b.classList.remove("active"));}renderProducts();
     });
     list.appendChild(btn);
   });
@@ -453,32 +453,32 @@ function renderCategories(){
 
 function updateLanguage(){
   document.querySelectorAll("#langNav button").forEach(b=>b.classList.toggle("active",b.dataset.lang===currentLang));
-  document.getElementById("searchInput").placeholder=t('search');
+  (()=>{const si=document.getElementById("searchInput");if(si)si.placeholder=t('search');})();
   const catTitle=document.getElementById("categoriesTitle");
   if (catTitle) catTitle.textContent=t('categories');
   renderCategories();
   // benefits tłumaczone przez data-i18n (benefits1, benefits3)
-  document.querySelector(".ai-card h3").textContent=t('aiTitle');
-  document.querySelector(".ai-card p").textContent=t('aiDesc');
-  document.querySelector(".ai-card .ai-button").textContent=t('navApk')+" →";
-  document.querySelector(".section-heading h2").textContent=t('featured');
-  document.getElementById("sortProducts").options[0].textContent=t('recommended');
-  document.getElementById("sortProducts").options[1].textContent=t('priceAsc');
-  document.getElementById("sortProducts").options[2].textContent=t('priceDesc');
+  document.querySelector(".ai-card h3")?.textContent=t('aiTitle');
+  document.querySelector(".ai-card p")?.textContent=t('aiDesc');
+  document.querySelector(".ai-card .ai-button")?.textContent=t('navApk')+" →";
+  document.querySelector(".section-heading h2")?.textContent=t('featured');
+  (()=>{const so=document.getElementById("sortProducts");if(so&&so.options[0])so.options[0].textContent=t('recommended');})();
+  (()=>{const so=document.getElementById("sortProducts");if(so&&so.options[1])so.options[1].textContent=t('priceAsc');})();
+  (()=>{const so=document.getElementById("sortProducts");if(so&&so.options[2])so.options[2].textContent=t('priceDesc');})();
   const condKeyMap={all:'condAll',new:'condNew',used:'condUsed'};
   document.querySelectorAll("#conditionTabs .cond-tab").forEach(b=>{
     b.textContent=t(condKeyMap[b.dataset.cond]||'condAll');
   });
-  document.getElementById("sortProducts").options[3].textContent=t('nameAZ');
-  document.querySelector(".hero h1").textContent=t('heroTitle');
-  document.querySelector(".hero h2 span").textContent=t('heroSubtitle');
-  document.querySelector(".hero p").textContent=t('heroDesc');
-  document.querySelector(".primary-button").textContent=t('checkOffer')+" →";
-  document.querySelector(".footer-brand span").textContent=t('heroSubtitle');
-  document.querySelector('.footer-links a[href="o-nas.html"]').textContent=t('navAbout');
-  document.querySelector('.footer-links a[href="legal/terms-and-conditions.html"]').textContent=t('navTerms');
-  document.querySelector('.footer-links a[href="legal/privacy-policy.html"]').textContent=t('navPrivacy');
-  document.querySelector('.footer-links a[href="legal/returns-and-complaints.html"]').textContent=t('navShipping');
+  (()=>{const so=document.getElementById("sortProducts");if(so&&so.options[3])so.options[3].textContent=t('nameAZ');})();
+  document.querySelector(".hero h1")?.textContent=t('heroTitle');
+  document.querySelector(".hero h2 span")?.textContent=t('heroSubtitle');
+  document.querySelector(".hero p")?.textContent=t('heroDesc');
+  document.querySelector(".primary-button")?.textContent=t('checkOffer')+" →";
+  document.querySelector(".footer-brand span")?.textContent=t('heroSubtitle');
+  document.querySelector('.footer-links a[href="o-nas.html"]')?.textContent=t('navAbout');
+  document.querySelector('.footer-links a[href="legal/terms-and-conditions.html"]')?.textContent=t('navTerms');
+  document.querySelector('.footer-links a[href="legal/privacy-policy.html"]')?.textContent=t('navPrivacy');
+  document.querySelector('.footer-links a[href="legal/returns-and-complaints.html"]')?.textContent=t('navShipping');
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
   renderProducts();
@@ -495,6 +495,8 @@ document.getElementById("sortProducts").addEventListener("change",renderProducts
 grid.addEventListener("click",event=>{
   const favoriteButton=event.target.closest("[data-favorite]");
   const cartButton=event.target.closest("[data-cart]");
+  const openCard=event.target.closest(".product-card");
+  if(openCard&&!favoriteButton&&!cartButton){const h3=openCard.querySelector("h3");if(h3){try{const v=JSON.parse(localStorage.getItem("recyktronix-viewed")||"[]");v.push(h3.textContent.trim());localStorage.setItem("recyktronix-viewed",JSON.stringify(v.slice(-20)));}catch(_){}}}
   if(favoriteButton){
     const id=Number(favoriteButton.dataset.favorite);
     favorites=favorites.includes(id)?favorites.filter(item=>item!==id):[...favorites,id];
@@ -596,7 +598,7 @@ function openPaymentQR(){
   document.getElementById("payAmount").textContent=formatPrice(total);
   document.getElementById("payTitle").textContent=title;
   document.getElementById("payNote").textContent=t("payNoteTxt");
-  document.querySelector("#payModal .cart-header h3").textContent=t("payModalTitle");
+  document.querySelector("#payModal .cart-header h3")?.textContent=t("payModalTitle");
   cartModal.style.display="none";
   payModal.style.display="flex";
   window.dispatchEvent(new CustomEvent("recytronix:checkout",{detail:{orderNo,total,items:cart.slice()}}));
@@ -631,7 +633,19 @@ const closeAdmin=document.getElementById("closeAdmin");
 const adminTabs=document.querySelectorAll(".admin-tab");
 const adminSections=document.querySelectorAll(".admin-section");
 
-adminButton.addEventListener("click",()=>{
+const ADMIN_SHA256="0bf3b6764b8c7ea2dc6c42074f365ec3e3c31349d245525277068b2badb72848";
+async function adminAuth(){
+  if(sessionStorage.getItem("recyktronix-admin")==="1")return true;
+  const pass=prompt("Panel administratora — haslo:");
+  if(pass===null)return false;
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(pass));
+  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  if(hex===ADMIN_SHA256){sessionStorage.setItem("recyktronix-admin","1");return true;}
+  showToast("Zle haslo");
+  return false;
+}
+adminButton.addEventListener("click",async()=>{
+  if(!(await adminAuth()))return;
   adminModal.style.display="flex";
   loadAdminData();
 });
@@ -836,9 +850,7 @@ if (localStorage.getItem('recyktronix-interface') === 'alt') {
   document.body.classList.add('alt-interface');
 }
 
-updateLanguage();
-renderProducts();
-applySettings();
+// INIT przeniesiony na koniec pliku (wszystkie listenery rejestruja sie pierwsze)
 
 // AI card link prowadzi do apki.html - bez przechwytywania
 
@@ -928,7 +940,7 @@ document.getElementById("sendAiMessage").addEventListener("click",()=>{
   input.value="";
   messages.scrollTop=messages.scrollHeight;
   const chatUrl=window.SUPABASE_CONFIG&&window.SUPABASE_CONFIG.chatUrl;
-  const payload={message,products:products.map(p=>({name:p.name,price:p.price,category:p.category,condition:p.condition}))};
+  let history=[];try{history=JSON.parse(localStorage.getItem("recyktronix-viewed")||"[]").slice(-8);}catch(_){}const payload={message,lang:currentLang,history,products:products.map(p=>({name:p.name,price:p.price,category:p.category,condition:p.condition}))};
   (async()=>{
     let html=null;
     if(chatUrl){
@@ -1000,9 +1012,10 @@ if(blikToggle&&blikCode){
 // --- Condition tabs (Nowe / Używane) ---
 document.querySelectorAll("#conditionTabs .cond-tab").forEach(btn=>{
   btn.addEventListener("click",()=>{
+    const wasActive=btn.classList.contains("active");
     document.querySelectorAll("#conditionTabs .cond-tab").forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");
-    conditionFilter=btn.dataset.cond;
+    conditionFilter=wasActive?"all":btn.dataset.cond;
+    if(!wasActive)btn.classList.add("active");
     renderProducts();
   });
 });
@@ -1072,3 +1085,6 @@ document.querySelectorAll("#conditionTabs .cond-tab").forEach(btn=>{
   }
   setActive("#top");
 })();
+// --- INIT na koncu: render w try/catch, bledy widoczne na ekranie ---
+try{updateLanguage();renderProducts();applySettings();}catch(e){console.error(e);try{showToast("Blad skryptu: "+(e&&e.message?e.message:e));}catch(_){}}
+window.addEventListener("error",ev=>{try{showToast("Blad: "+(ev.message||"nieznany"));}catch(_){}});
