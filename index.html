@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
@@ -304,72 +304,9 @@
         </div>
       </div>
     </div>
-      <style>
-      .recy-live{max-width:980px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#eef6ff}
-      .recy-hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(0,200,255,.3);box-shadow:0 20px 70px rgba(0,0,0,.55),0 0 50px rgba(0,200,255,.1);min-height:380px;display:flex;align-items:stretch}
-      .recy-hero-bg{position:absolute;inset:0;background:url('https://recyktronix-ai.github.io/wypozycz-busa/assets/veh-sprinter.webp') center 65%/cover no-repeat}
-      .recy-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,10,20,.96) 0%,rgba(4,10,20,.88) 42%,rgba(4,10,20,.25) 75%,rgba(4,10,20,.05) 100%),linear-gradient(0deg,rgba(4,10,20,.85) 0%,transparent 40%)}
-      .recy-hero-content{position:relative;padding:44px 40px;max-width:560px;display:flex;flex-direction:column;justify-content:center;gap:14px}
-      .recy-eyebrow{align-self:flex-start;font-size:11px;letter-spacing:3px;color:#00c8ff;border:1px solid rgba(0,200,255,.4);background:rgba(4,10,20,.6);padding:6px 14px;border-radius:999px}
-      .recy-h2{color:#eef6ff;font-size:36px;font-weight:900;line-height:1.15;margin:0;text-shadow:0 2px 20px rgba(0,0,0,.6)}
-      .recy-h2 em{font-style:normal;background:linear-gradient(90deg,#00c8ff,#823eff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-      .recy-sub{color:#c7d3e2;font-size:15px;line-height:1.6;max-width:480px}
-      .recy-chips{display:flex;flex-wrap:wrap;gap:8px}
-      .recy-chip{font-size:12px;color:#cfe9ff;background:rgba(4,10,20,.65);border:1px solid rgba(0,200,255,.35);padding:7px 12px;border-radius:999px}
-      .recy-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-      .recy-btn{display:inline-block;padding:13px 22px;border-radius:12px;font-size:14px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
-      .recy-btn-main{color:#04121f;background:linear-gradient(90deg,#00c8ff,#087cff);box-shadow:0 4px 20px rgba(0,200,255,.4)}
-      .recy-btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,200,255,.55)}
-      .recy-btn-ghost{color:#eef6ff;border:1px solid rgba(255,255,255,.35);background:rgba(4,10,20,.55)}
-      .recy-btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.12)}
-      .recy-live-badge{position:absolute;top:20px;right:20px;font-size:11px;letter-spacing:2px;font-weight:700;color:#7dffb2;border:1px solid rgba(125,255,178,.45);background:rgba(4,10,20,.7);padding:7px 13px;border-radius:999px;animation:recy-pulse 2.2s infinite}
-      @keyframes recy-pulse{0%,100%{box-shadow:0 0 0 0 rgba(125,255,178,.4)}50%{box-shadow:0 0 0 9px rgba(125,255,178,0)}}
-      .recy-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
-      .recy-tile{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(0,200,255,.22);height:150px;transition:transform .2s,border-color .2s,box-shadow .2s;display:block;text-decoration:none}
-      .recy-tile:hover{transform:translateY(-3px);border-color:rgba(0,200,255,.6);box-shadow:0 12px 34px rgba(0,200,255,.16)}
-      .recy-tile img{width:100%;height:100%;object-fit:cover;display:block}
-      .recy-tile span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(0deg,rgba(4,10,20,.92),transparent)}
-      .recy-note{color:#91a4b9;font-size:12px;margin-top:14px;letter-spacing:.5px;text-align:center}
-      @media(max-width:720px){.recy-hero{flex-direction:column;min-height:0}.recy-hero-bg{position:relative;height:180px;background-position:center 60%}.recy-hero-shade{background:linear-gradient(0deg,#040a14 0%,rgba(4,10,20,.35) 55%,rgba(4,10,20,.15) 100%)}.recy-hero-content{padding:0 22px 28px;max-width:none}.recy-h2{font-size:26px}.recy-strip{grid-template-columns:1fr}}
-    </style>
-  <div class="recy-live">
-      <div class="recy-hero">
-        <div class="recy-hero-bg"></div>
-        <div class="recy-hero-shade"></div>
-        <span class="recy-live-badge">● DEMO LIVE</span>
-        <div class="recy-hero-content">
-          <span class="recy-eyebrow">RECYKTRONIX × TRAVERS SP. Z O.O.</span>
-          <h2 class="recy-h2">Wypożycz-Busa<br /><em>system na żywo</em></h2>
-          <p class="recy-sub">Rezerwacja online w 3 kliknięciach, aplikacja mobilna instalowana na telefon i panel floty na żywo — wszystko połączone z asystentem AI.</p>
-          <div class="recy-chips">
-            <span class="recy-chip">⚡ Rezerwacja online</span>
-            <span class="recy-chip">📱 Aplikacja PWA</span>
-            <span class="recy-chip">🗺️ Panel floty</span>
-            <span class="recy-chip">🤖 Czat AI</span>
-          </div>
-          <div class="recy-btns">
-            <a class="recy-btn recy-btn-main" href="https://recyktronix.wixsite.com/wypozycz-busa" target="_blank" rel="noopener">🌐 Zobacz stronę</a>
-            <a class="recy-btn recy-btn-ghost" href="https://recyktronix-ai.github.io/wypozycz-busa/" target="_blank" rel="noopener">📱 Otwórz aplikację</a>
-          </div>
-        </div>
-      </div>
-      <div class="recy-strip">
-        <a class="recy-tile" href="https://recyktronix-ai.github.io/wypozycz-busa/" target="_blank" rel="noopener">
-          <img src="https://recyktronix-ai.github.io/wypozycz-busa/assets/veh-bus.webp" alt="Bus" loading="lazy" />
-          <span>Busy i autobusy</span>
-        </a>
-        <a class="recy-tile" href="https://recyktronix-ai.github.io/wypozycz-busa/" target="_blank" rel="noopener">
-          <img src="https://recyktronix-ai.github.io/wypozycz-busa/assets/veh-minivan.webp" alt="Minivan" loading="lazy" />
-          <span>Minivany</span>
-        </a>
-        <a class="recy-tile" href="https://recyktronix-ai.github.io/wypozycz-busa/" target="_blank" rel="noopener">
-          <img src="https://recyktronix-ai.github.io/wypozycz-busa/assets/veh-ducato.webp" alt="Samochód dostawczy" loading="lazy" />
-          <span>Samochody dostawcze</span>
-        </a>
-      </div>
-      <p class="recy-note">PROJEKT: TRAVERS SP. Z O.O. • GDAŃSK &amp; PRUSZCZ GDAŃSKI • ZBUDOWANE PRZEZ RECYKTRONIX</p>
-    </div>
-  </section>
+
+
+    </section>
 
   
   <section class="info-section" id="partnerzy">
@@ -626,7 +563,7 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="script.js?v=31"></script>
+<script src="script.js?v=32"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="supabase-config.js"></script>
 <script src="auth.js"></script>
