@@ -113,7 +113,7 @@ function showQR(text,title,info){
   document.getElementById("qrInfo").innerHTML=info||"Zeskanuj aparatem telefonu.";
   qrBox.innerHTML="";
   if(typeof QRCode!=="undefined"){
-    new QRCode(qrBox,{text,width:220,height:220,colorDark:"#eef6ff",colorLight:"#ffffff"});
+    new QRCode(qrBox,{text,width:220,height:220,colorDark: "#05070d",colorLight:"#ffffff"});
   }else{
     qrBox.innerHTML='<p style="color:#333;padding:20px">Ładuję kod QR...</p>';
   }
@@ -126,5 +126,25 @@ document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",
 qrModal.addEventListener("click",e=>{if(e.target===qrModal)qrModal.classList.remove("open");});
 
 </script>
+
+<script id="shadow-apk-live-meta">
+document.addEventListener("DOMContentLoaded", () => {
+  fetch("https://recyktronix.duckdns.org/api/apk/version")
+    .then(r => (r.ok ? r.json() : null))
+    .then(data => {
+      if (!data) return;
+      const ver = data.version || data.versionName || "latest";
+      document.querySelectorAll("#apkGrid .card").forEach(card => {
+        const title = card.querySelector("h3");
+        const meta = card.querySelector(".meta");
+        if (title && meta && /SHADOW/i.test(title.textContent)) {
+          meta.textContent = `APK v${ver} • Pobierz bezpośrednio`;
+        }
+      });
+    })
+    .catch(() => {});
+});
+</script>
+
 </body>
 </html>

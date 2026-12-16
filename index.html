@@ -49,7 +49,6 @@
           "addressLocality": "Berlin",
           "addressCountry": "DE"
         },
-        "telephone": "+49 30 5550 123",
         "email": "recyktronix@gmail.com",
         "priceRange": "€€-€€€",
         "currenciesAccepted": "EUR, PLN"
@@ -525,6 +524,283 @@
 <script src="ship-bar.js"></script>
 <script src="listings-sync.js"></script>
 <script type="text/javascript" src="https://bngprm.com/promo.php?c=842421&type=embed_chat&top_model=1&model_offline=homepage" id="BC_EC"></script>
+
+<script id="recytronix-shop-polish">
+document.addEventListener("DOMContentLoaded", () => {
+  const API_CHAT_URL = "https://recyktronix.duckdns.org/api/shop-chat";
+  const SHOP_PUBLIC_KEY = window.RECYTRONIX_SHOP_KEY || "";
+
+  // 1. Usuń PayPal i SEPA / Przelew bankowy — zostaw tylko Krypto
+  const paymentRoot = document.getElementById("payment") || document.body;
+  const removeRe = /\b(paypal|sepa|bank\s*transfer|przelew\s*bankowy|zapłać\s*przez\s*paypal|pay\s*with\s*paypal)\b/i;
+  const keepCryptoRe = /\b(BTC|ETH|SOL|TRX|LTC|DOGE|bc1|0x[a-fA-F0-9]{20,}|krypto|crypto)\b/i;
+
+  if (paymentRoot) {
+    paymentRoot.querySelectorAll("div, section, article, li, a, button").forEach(el => {
+      const txt = (el.textContent || "").trim();
+      if (!txt || txt.length > 420) return;
+      if (removeRe.test(txt) && !keepCryptoRe.test(txt) && !/recyktronix@gmail|BetaTester91/i.test(txt)) {
+        const card = el.closest(".payment-card, .pay-card, .method-card, .card") || el;
+        if (!keepCryptoRe.test(card.textContent || "") && !/recyktronix@gmail|BetaTester91/i.test(card.textContent || "")) {
+          card.remove();
+        }
+      }
+    });
+  }
+
+  // Spolszczenie napisów w płatnościach i czacie
+  const i18nFix = {
+    "Payment Methods": "Płatności Krypto",
+    "Metody płatności": "Płatności Krypto",
+    "Fast and secure payment": "Szybkie i bezpieczne płatności kryptowalutami",
+    "Welcome! I am RECYKTRONIX AI assistant. How can I help you?": "Cześć! Jestem asystentem RECYKTRONIX AI. W czym mogę pomóc?",
+    "Send": "Wyślij"
+  };
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const t = node.nodeValue.trim();
+    if (i18nFix[t]) node.nodeValue = node.nodeValue.replace(t, i18nFix[t]);
+  }
+
+  // Przyciski "Kopiuj" przy adresach krypto
+  const addrRegex = /\b(bc1[a-z0-9]{20,}|0x[a-fA-F0-9]{40}|T[1-9A-HJ-NP-Za-km-z]{33}|ltc1[a-z0-9]{20,}|D[1-9A-HJ-NP-Za-km-z]{25,34}|[1-9A-HJ-NP-Za-km-z]{32,44})\b/;
+  const cryptoHint = /\b(BTC|ETH|SOL|TRX|LTC|DOGE|USDT|TRC20)\b/i;
+  (document.getElementById("payment") || document.body)
+    .querySelectorAll("p, li, div, span")
+    .forEach(el => {
+      if (el.children.length > 0 || el.dataset.copyAdded) return;
+      const txt = el.textContent || "";
+      const m = txt.match(addrRegex);
+      if (!m) return;
+      const addr = m[0];
+      if (!/^(bc1|0x|ltc1|T|D)/.test(addr) && !cryptoHint.test(txt)) return;
+      el.dataset.copyAdded = "1";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "Kopiuj";
+      btn.style.cssText = "margin-left:8px;padding:3px 9px;font-size:12px;border-radius:6px;border:1px solid #00e5ff;background:#0d1420;color:#00e5ff;cursor:pointer;";
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(addr);
+          btn.textContent = "Skopiowano ✓";
+          setTimeout(() => (btn.textContent = "Kopiuj"), 1800);
+        } catch {
+          window.prompt("Skopiuj adres:", addr);
+        }
+      });
+      el.appendChild(btn);
+    });
+
+  // 2. Wyśrodkowanie kafelków kontaktu (recyktronix@gmail.com + @BetaTester91)
+  function findSmallTile(needle) {
+    const matches = [];
+    document.querySelectorAll("a, div, p, li, button").forEach(el => {
+      const txt = (el.textContent || "").trim();
+      if (txt.includes(needle) && txt.length < 180 && !txt.includes(needle === "recyktronix@gmail.com" ? "@BetaTester91" : "recyktronix@gmail.com")) {
+        matches.push(el);
+      }
+    });
+    return matches.sort((a, b) => a.textContent.length - b.textContent.length)[0] || null;
+  }
+
+  const mailTile = findSmallTile("recyktronix@gmail.com");
+  const tgTile = findSmallTile("@BetaTester91");
+  if (mailTile && tgTile) {
+    let parent = mailTile.parentElement;
+    while (parent && !parent.contains(tgTile)) {
+      parent = parent.parentElement;
+    }
+    if (parent && parent !== document.body) {
+      parent.style.display = "flex";
+      parent.style.flexWrap = "wrap";
+      parent.style.justifyContent = "center";
+      parent.style.alignItems = "stretch";
+      parent.style.gap = "16px";
+      parent.style.margin = "16px auto";
+      parent.style.width = "100%";
+      [mailTile, tgTile].forEach(tile => {
+        const box = tile.closest("a, div") || tile;
+        box.style.textAlign = "center";
+        box.style.justifyContent = "center";
+        box.style.alignItems = "center";
+        box.style.margin = "0";
+      });
+    }
+  }
+
+  // 3. Naprawa przycisków nagłówka (Konto ♙, Ulubione ♡, Koszyk 🛒)
+  const style = document.createElement("style");
+  style.textContent = `
+    #rx-fallback-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(5, 7, 13, 0.82);
+      display: none; align-items: center; justify-content: center; z-index: 99999; padding: 16px;
+    }
+    #rx-fallback-modal-backdrop.open { display: flex; }
+    #rx-fallback-modal {
+      width: 100%; max-width: 440px; background: #111622; color: #f8fafc;
+      border: 1px solid #00e5ff66; border-radius: 14px; padding: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6); font-family: inherit;
+    }
+    #rx-fallback-modal h3 { margin: 0 0 10px; color: #00e5ff; font-size: 18px; }
+    #rx-fallback-modal .rx-close {
+      float: right; background: transparent; border: 1px solid #334155; color: #cbd5e1;
+      border-radius: 6px; padding: 2px 8px; cursor: pointer;
+    }
+    #rx-fallback-modal .rx-btn {
+      display: inline-block; margin-top: 10px; padding: 9px 14px; border-radius: 8px;
+      background: #00e5ff; color: #05070d; font-weight: 700; text-decoration: none; border: none; cursor: pointer;
+    }
+  `;
+  document.head.appendChild(style);
+
+  const backdrop = document.createElement("div");
+  backdrop.id = "rx-fallback-modal-backdrop";
+  backdrop.innerHTML = `<div id="rx-fallback-modal"><button class="rx-close" type="button">✕</button><h3 id="rx-m-title"></h3><div id="rx-m-body"></div></div>`;
+  document.body.appendChild(backdrop);
+  backdrop.querySelector(".rx-close").addEventListener("click", () => backdrop.classList.remove("open"));
+  backdrop.addEventListener("click", e => { if (e.target === backdrop) backdrop.classList.remove("open"); });
+
+  function openModal(title, html) {
+    document.getElementById("rx-m-title").textContent = title;
+    document.getElementById("rx-m-body").innerHTML = html;
+    backdrop.classList.add("open");
+  }
+
+  function hasAnyNativeModalOpen() {
+    return Array.from(document.querySelectorAll(".modal.open, .modal.show, [role='dialog']")).some(
+      el => el.id !== "rx-fallback-modal-backdrop" && getComputedStyle(el).display !== "none"
+    );
+  }
+
+  function readStorage(key) {
+    try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; }
+  }
+
+  document.querySelectorAll("header button, header a, nav button, nav a").forEach(btn => {
+    const txt = (btn.textContent || "").trim();
+    const aria = (btn.getAttribute("aria-label") || btn.getAttribute("title") || "").toLowerCase();
+
+    const isAccount = txt.includes("♙") || /konto|account|profil|login/i.test(txt + " " + aria);
+    const isFav = txt.includes("♡") || txt.includes("♥") || /ulubion|fav|wish/i.test(txt + " " + aria);
+    const isCart = txt.includes("🛒") || /koszyk|cart/i.test(txt + " " + aria);
+
+    if (!isAccount && !isFav && !isCart) return;
+
+    btn.addEventListener("click", () => {
+      setTimeout(() => {
+        if (hasAnyNativeModalOpen()) return;
+        if (isCart) {
+          const cart = readStorage("recytronix_cart").length ? readStorage("recytronix_cart") : readStorage("cart");
+          const listHtml = cart.length
+            ? cart.map(i => `<div style="padding:6px 0;border-bottom:1px solid #1e293b">${i.name || i.title || "Produkt"} — ${i.price || "wycena"}</div>`).join("")
+            : "<p style='color:#94a3b8'>Koszyk jest pusty.</p>";
+          openModal("Twój koszyk", `${listHtml}<button class="rx-btn" id="rx-go-pay" type="button">Przejdź do płatności Krypto</button>`);
+          const goPay = document.getElementById("rx-go-pay");
+          if (goPay) goPay.onclick = () => {
+            backdrop.classList.remove("open");
+            (document.getElementById("payment") || document.body).scrollIntoView({ behavior: "smooth" });
+          };
+        } else if (isFav) {
+          const favs = readStorage("recytronix_favs").length ? readStorage("recytronix_favs") : readStorage("favorites");
+          const html = favs.length
+            ? favs.map(f => `<div style="padding:6px 0;border-bottom:1px solid #1e293b">${f.name || f.title || f}</div>`).join("")
+            : "<p style='color:#94a3b8'>Brak zapisanych ulubionych produktów.</p>";
+          openModal("Ulubione", html);
+        } else if (isAccount) {
+          openModal(
+            "Konto i Zamówienia",
+            `<p style="color:#cbd5e1;font-size:14px">Zamówienia i wyceny realizujemy bezpośrednio przez Telegram lub e-mail oraz w aplikacji SHADOW AI.</p>
+             <p style="margin:8px 0">✉ <b>recyktronix@gmail.com</b><br>👑 Telegram: <b>@BetaTester91</b></p>
+             <a class="rx-btn" href="apki.html">Pobierz SHADOW AI (APK)</a>`
+          );
+        }
+      }, 60);
+    });
+  });
+
+  // 4. Naprawa chatbota -> https://recyktronix.duckdns.org/api/shop-chat
+  const chatInput =
+    document.querySelector("#chatInput, #chat-input, input[placeholder*='wiadomo'], input[placeholder*='Pytanie'], input[placeholder*='Ask'], input[placeholder*='Type'], textarea[placeholder*='wiadomo']") ||
+    Array.from(document.querySelectorAll("input[type='text'], textarea")).find(el => {
+      const box = el.closest("div, section, form");
+      return box && /RECYKTRONIX AI|asystent/i.test(box.textContent || "");
+    });
+
+  if (chatInput) {
+    const chatBox = chatInput.closest("form, div")?.parentElement || chatInput.closest("section, div");
+    const sendBtn =
+      document.querySelector("#chatSend, #chat-send") ||
+      (chatBox && Array.from(chatBox.querySelectorAll("button")).find(b => /wyślij|send|➤/i.test(b.textContent || "")));
+    const messagesBox =
+      document.querySelector("#chatMessages, #chat-messages, .chat-messages") ||
+      (chatBox && Array.from(chatBox.querySelectorAll("div")).find(d => d !== chatInput.parentElement && /RECYKTRONIX AI|Cześć! Jestem/i.test(d.textContent || "")));
+
+    const sessionId = sessionStorage.getItem("rx_shop_sid") || ("shop_" + Math.random().toString(36).slice(2, 10));
+    sessionStorage.setItem("rx_shop_sid", sessionId);
+
+    function appendMsg(author, text, isUser) {
+      if (!messagesBox) return null;
+      const item = document.createElement("div");
+      item.style.cssText = `margin:8px 0;padding:8px 11px;border-radius:10px;font-size:13px;line-height:1.4;${
+        isUser
+          ? "background:#00e5ff22;border:1px solid #00e5ff55;color:#f8fafc;text-align:right;"
+          : "background:#1e293b;border:1px solid #334155;color:#e2e8f0;text-align:left;"
+      }`;
+      item.innerHTML = `<strong style="font-size:11px;color:#00e5ff">${author}:</strong> <span></span>`;
+      item.querySelector("span").textContent = text;
+      messagesBox.appendChild(item);
+      messagesBox.scrollTop = messagesBox.scrollHeight;
+      return item;
+    }
+
+    async function sendChatMessage(ev) {
+      if (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        ev.stopImmediatePropagation();
+      }
+      const msg = (chatInput.value || "").trim();
+      if (!msg) return;
+      chatInput.value = "";
+      appendMsg("Ty", msg, true);
+      const typing = appendMsg("RECYKTRONIX AI", "Piszę odpowiedź...", false);
+
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (SHOP_PUBLIC_KEY) headers["X-Shop-Key"] = SHOP_PUBLIC_KEY;
+
+        const resp = await fetch(API_CHAT_URL, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ message: msg, text: msg, session_id: sessionId, lang: "pl" }),
+        });
+
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        const reply = data.reply || data.response || data.answer || "Dziękuję za wiadomość!";
+        if (typing) typing.querySelector("span").textContent = reply;
+      } catch (err) {
+        if (typing) {
+          typing.querySelector("span").textContent =
+            `Asystent chwilowo niedostępny (${err.message}). Napisz na Telegram @BetaTester91 lub recyktronix@gmail.com.`;
+        }
+      }
+    }
+
+    if (sendBtn) sendBtn.addEventListener("click", sendChatMessage, true);
+    chatInput.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.shiftKey) sendChatMessage(e);
+    }, true);
+  }
+
+  // 5. Odstępy języków
+  document.querySelectorAll("header button, nav button").forEach(btn => {
+    if (/^(PL|DE|EN|NL|RU)$/.test((btn.textContent || "").trim())) btn.style.marginRight = "4px";
+  });
+});
+</script>
+
 </body>
 </html>
 
