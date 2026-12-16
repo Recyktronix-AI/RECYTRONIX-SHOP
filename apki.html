@@ -212,8 +212,8 @@ document.addEventListener("DOMContentLoaded", () => {
           .then(r => (r.ok ? r.json() : null))
           .then(data => {
             if (data) {
-              const ver = data.version || data.versionName || "live";
-              metaEl.textContent = `APK v${ver} • Serwer 24/7 `;
+              const ver = data.version_name || data.version || data.versionName || "live";
+              const build = data.version_code ? ` (build ${data.version_code})` : ""; metaEl.textContent = `APK v${ver}${build} • Serwer 24/7 `;
               badge.textContent = "🟢 ONLINE";
               metaEl.appendChild(badge);
             } else {
