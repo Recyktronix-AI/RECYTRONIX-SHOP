@@ -1,4 +1,4 @@
-﻿const DEFAULT_PRODUCTS = [
+const DEFAULT_PRODUCTS = [
   {id:1,name:"Smartfon Pro 256 GB",category:"electronics",price:1299,image:"assets/products/smartphone.jpg",description:"Nowoczesny smartfon z pamięcią 256 GB - przestrzeń na zdjęcia, aplikacje, filmy i dokumenty. Praktyczne urządzenie do komunikacji, pracy, rozrywki i codziennego użytkowania.",stock:5,condition:"new"},
   {id:2,name:"Słuchawki Gaming Pro RGB",category:"audio",price:249,image:"assets/products/headphones.jpg",description:"Słuchawki gamingowe RGB łączące nowoczesny wygląd z funkcjonalnością. Efektowne podświetlenie i konstrukcja gamingowa do gier, rozmów internetowych i multimediów.",stock:12,condition:"new"},
   {id:3,name:"Laptop Business 16",category:"computers",price:1899,image:"assets/products/laptop.jpg",description:"Laptop z ekranem 16 cali - wygodna przestrzeń do pracy z dokumentami, przeglądania internetu i multimediów. Mobilny, do domu, biura i podróży.",stock:3,condition:"new"},
@@ -633,7 +633,7 @@ const closeAdmin=document.getElementById("closeAdmin");
 const adminTabs=document.querySelectorAll(".admin-tab");
 const adminSections=document.querySelectorAll(".admin-section");
 
-const ADMIN_SHA256="0bf3b6764b8c7ea2dc6c42074f365ec3e3c31349d245525277068b2badb72848";
+const ADMIN_SHA256="6c76e72a126b7ccce972955a413fe99a9612bc4cf6458da2e3c00ec1d865eac3";
 async function adminAuth(){
   if(sessionStorage.getItem("recyktronix-admin")==="1")return true;
   const pass=prompt("Panel administratora — haslo:");
