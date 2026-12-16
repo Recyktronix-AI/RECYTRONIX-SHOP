@@ -9,7 +9,7 @@ const AI={
  nl:{login:"Inloggen",register:"Registreren",email:"E-mail",password:"Wachtwoord (min. 6 tekens)",name:"Volledige naam",submitLogin:"Inloggen",submitRegister:"Account aanmaken",logout:"Uitloggen",orders:"Mijn bestellingen",noOrders:"Geen bestellingen",member:"Lid — 5% korting",account:"Account",soon:"Login binnenkort beschikbaar",error:"Fout",checkEmail:"Controleer e-mail en probeer opnieuw",order:"Bestelling",total:"Totaal",date:"Datum",items:"Artikelen",close:"Sluiten"},
  ru:{login:"Вход",register:"Регистрация",email:"Email",password:"Пароль (мин. 6 символов)",name:"Полное имя",submitLogin:"Войти",submitRegister:"Создать аккаунт",logout:"Выйти",orders:"Мои заказы",noOrders:"Нет заказов",member:"Участник — скидка 5%",account:"Аккаунт",soon:"Вход скоро будет доступен",error:"Ошибка",checkEmail:"Проверьте email и повторите",order:"Заказ",total:"Итого",date:"Дата",items:"Позиций",close:"Закрыть"}
 };
-const at=k=>(AI[currentLang]||AI.en)[k]||k;
+const at=k=>(AI[typeof currentLang!=="undefined"?currentLang:"pl"]||AI.en)[k]||k;
 
 const cfg=window.SUPABASE_CONFIG||{};
 const sbReady=!!(window.supabase&&cfg.url&&cfg.anonKey);

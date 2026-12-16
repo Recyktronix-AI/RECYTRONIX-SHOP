@@ -459,9 +459,9 @@ function updateLanguage(){
   renderCategories();
   // benefits tłumaczone przez data-i18n (benefits1, benefits3)
   document.querySelector(".ai-card h3")?.textContent=t('aiTitle');
-  document.querySelector(".ai-card p")?.textContent=t('aiDesc');
-  document.querySelector(".ai-card .ai-button")?.textContent=t('navApk')+" →";
-  document.querySelector(".section-heading h2")?.textContent=t('featured');
+  (()=>{const _e=document.querySelector(".ai-card p");if(_e)_e.textContent=t('aiDesc');})();
+  (()=>{const _e=document.querySelector(".ai-card .ai-button");if(_e)_e.textContent=t('navApk')+" →";})();
+  (()=>{const _e=document.querySelector(".section-heading h2");if(_e)_e.textContent=t('featured');})();
   (()=>{const so=document.getElementById("sortProducts");if(so&&so.options[0])so.options[0].textContent=t('recommended');})();
   (()=>{const so=document.getElementById("sortProducts");if(so&&so.options[1])so.options[1].textContent=t('priceAsc');})();
   (()=>{const so=document.getElementById("sortProducts");if(so&&so.options[2])so.options[2].textContent=t('priceDesc');})();
@@ -470,15 +470,15 @@ function updateLanguage(){
     b.textContent=t(condKeyMap[b.dataset.cond]||'condAll');
   });
   (()=>{const so=document.getElementById("sortProducts");if(so&&so.options[3])so.options[3].textContent=t('nameAZ');})();
-  document.querySelector(".hero h1")?.textContent=t('heroTitle');
-  document.querySelector(".hero h2 span")?.textContent=t('heroSubtitle');
-  document.querySelector(".hero p")?.textContent=t('heroDesc');
-  document.querySelector(".primary-button")?.textContent=t('checkOffer')+" →";
-  document.querySelector(".footer-brand span")?.textContent=t('heroSubtitle');
-  document.querySelector('.footer-links a[href="o-nas.html"]')?.textContent=t('navAbout');
-  document.querySelector('.footer-links a[href="legal/terms-and-conditions.html"]')?.textContent=t('navTerms');
-  document.querySelector('.footer-links a[href="legal/privacy-policy.html"]')?.textContent=t('navPrivacy');
-  document.querySelector('.footer-links a[href="legal/returns-and-complaints.html"]')?.textContent=t('navShipping');
+  (()=>{const _e=document.querySelector(".hero h1");if(_e)_e.textContent=t('heroTitle');})();
+  (()=>{const _e=document.querySelector(".hero h2 span");if(_e)_e.textContent=t('heroSubtitle');})();
+  (()=>{const _e=document.querySelector(".hero p");if(_e)_e.textContent=t('heroDesc');})();
+  (()=>{const _e=document.querySelector(".primary-button");if(_e)_e.textContent=t('checkOffer')+" →";})();
+  (()=>{const _e=document.querySelector(".footer-brand span");if(_e)_e.textContent=t('heroSubtitle');})();
+  (()=>{const _e=document.querySelector('.footer-links a[href="o-nas.html"]');if(_e)_e.textContent=t('navAbout');})();
+  (()=>{const _e=document.querySelector('.footer-links a[href="legal/terms-and-conditions.html"]');if(_e)_e.textContent=t('navTerms');})();
+  (()=>{const _e=document.querySelector('.footer-links a[href="legal/privacy-policy.html"]');if(_e)_e.textContent=t('navPrivacy');})();
+  (()=>{const _e=document.querySelector('.footer-links a[href="legal/returns-and-complaints.html"]');if(_e)_e.textContent=t('navShipping');})();
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
   renderProducts();
@@ -598,7 +598,7 @@ function openPaymentQR(){
   document.getElementById("payAmount").textContent=formatPrice(total);
   document.getElementById("payTitle").textContent=title;
   document.getElementById("payNote").textContent=t("payNoteTxt");
-  document.querySelector("#payModal .cart-header h3")?.textContent=t("payModalTitle");
+  (()=>{const _e=document.querySelector("#payModal .cart-header h3");if(_e)_e.textContent=t("payModalTitle");})();
   cartModal.style.display="none";
   payModal.style.display="flex";
   window.dispatchEvent(new CustomEvent("recytronix:checkout",{detail:{orderNo,total,items:cart.slice()}}));
