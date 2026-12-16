@@ -458,7 +458,7 @@ function updateLanguage(){
   if (catTitle) catTitle.textContent=t('categories');
   renderCategories();
   // benefits tłumaczone przez data-i18n (benefits1, benefits3)
-  document.querySelector(".ai-card h3")?.textContent=t('aiTitle');
+  (()=>{const _e=document.querySelector(".ai-card h3");if(_e)_e.textContent=t('aiTitle');})();
   (()=>{const _e=document.querySelector(".ai-card p");if(_e)_e.textContent=t('aiDesc');})();
   (()=>{const _e=document.querySelector(".ai-card .ai-button");if(_e)_e.textContent=t('navApk')+" →";})();
   (()=>{const _e=document.querySelector(".section-heading h2");if(_e)_e.textContent=t('featured');})();
