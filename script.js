@@ -633,7 +633,7 @@ const closeAdmin=document.getElementById("closeAdmin");
 const adminTabs=document.querySelectorAll(".admin-tab");
 const adminSections=document.querySelectorAll(".admin-section");
 
-const ADMIN_SHA256="6c76e72a126b7ccce972955a413fe99a9612bc4cf6458da2e3c00ec1d865eac3";
+const ADMIN_SHA256="17bb46c505fc378463a6a64491495dd703f7791e69b36a9575ce72b9be70eb95";
 async function adminAuth(){
   if(sessionStorage.getItem("recyktronix-admin")==="1")return true;
   const pass=prompt("Panel administratora — haslo:");
