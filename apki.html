@@ -137,7 +137,7 @@ const APKS=[
  {file:"Recytronix-Business-Assistant-AI-new.apk",name:"Business Assistant AI",desc:"Asystent biznesowy AI — maile, organizacja, ceny, dokumenty.",size:"13 MB",icon:"💼"},
  {file:"Recyktronix-Geilenkirchen-Assistant-AI.apk",name:"Geilenkirchen Assistant AI",desc:"Asystent lokalny Geilenkirchen — praca, urząd, organizacja życia.",size:"11 MB",icon:"📍"},
  {file:"Recyktronix-Firmware-Unlock-AI.apk",name:"Firmware Unlock AI",desc:"Narzędzie do odblokowywania firmware urządzeń.",size:"18 MB",icon:"🔓"},
- {file:"",name:"SHADOW AI",desc:"Asystent AI — czat głosowy, filary biznesowe, decyzje, marketing. Backend 24/7.",size:"~57 MB",icon:"👤",url:"https://recyktronix.duckdns.org/api/apk/download"}
+ {file:"",name:"SHADOW AI",desc:"SHADOW AI 1.4.3 — czat głosowy i tekstowy, 8 filarów (AGORA, AREOPAG, MOUSEION, OIKOS, KENTRON, HADES, ARGOS, ARCHEION), persony z głosami, decyzje, automatyzacje, sejf, tłumacz, ARGOS OSINT + jawny nasłuch otoczenia, auto-aktualizacja OTA. Backend 24/7.",size:"~60 MB",icon:"👤",url:"https://recyktronix.duckdns.org/api/apk/download"}
 ];
 
 const apkGrid=document.getElementById("apkGrid");
@@ -213,7 +213,7 @@ document.addEventListener("DOMContentLoaded", () => {
           .then(data => {
             if (data) {
               const ver = data.version_name || data.version || data.versionName || "live";
-              const build = data.version_code ? ` (build ${data.version_code})` : ""; metaEl.textContent = `APK v${ver}${build} • Serwer 24/7 `;
+              const build = data.version_code ? ` (build ${data.version_code})` : ""; metaEl.textContent = `APK v${ver}${build} • ~60 MB • Serwer 24/7 `;
               badge.textContent = "🟢 ONLINE";
               metaEl.appendChild(badge);
             } else {
