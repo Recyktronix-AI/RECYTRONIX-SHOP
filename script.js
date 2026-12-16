@@ -23,7 +23,7 @@ function loadJSON(key, fallback){
 }
 function saveJSON(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
 
-let products = loadJSON('recyktronix-products-v2', null) || DEFAULT_PRODUCTS.slice();
+let _sp = loadJSON('recyktronix-products-v2', null); let products = (Array.isArray(_sp) && _sp.length) ? _sp : DEFAULT_PRODUCTS.slice();
 let categories = loadJSON('recyktronix-categories', null) || DEFAULT_CATEGORIES.slice();
 if (!localStorage.getItem('recyktronix-products-v2')) saveJSON('recyktronix-products-v2', products);
 if (!localStorage.getItem('recyktronix-categories')) saveJSON('recyktronix-categories', categories);
@@ -864,7 +864,7 @@ const aiChatStrings={
     greet:"Witaj! Jestem asystentem RECYKTRONIX AI. Pytaj o produkty, ceny, dostawę i płatności.",
     bye:"Miłego dnia! Jeśli coś jeszcze będzie potrzebne — jestem tu.",
     products:"Oto nasze kategorie: "+categories.map(c=>c.name).join(", ")+". Kliknij kategorię w menu po lewej, żeby zobaczyć produkty.",
-    payment:"Akceptujemy: PayPal, BLIK, przelew bankowy SEPA i kryptowaluty (USDT). Szczegóły płatności otrzymasz po złożeniu zamówienia.",
+    payment:"Akceptujemy wyłącznie płatności kryptowalutami: BTC, ETH/EVM, SOL, TRX (USDT TRC20), LTC oraz DOGE. Adresy znajdziesz w sekcji Płatności Krypto.",
     shipping:"Wysyłamy na terenie całej Unii Europejskiej. Koszt i czas dostawy podajemy przy zamówieniu — szczegóły w sekcji Dostawa i zwroty.",
     apk:"Aplikacje RECYKTRONIX AI na Androida znajdziesz tutaj: <a href='apki.html'>pobierz APK</a>.",
     contact:"Kontakt: e-mail recyktronix@gmail.com lub Telegram <a href='https://t.me/BetaTester91' target='_blank'>@BetaTester91</a>.",
@@ -875,7 +875,7 @@ const aiChatStrings={
     greet:"Hallo! Ich bin der RECYKTRONIX AI Assistent. Fragen Sie mich zu Produkten, Preisen, Versand und Zahlung.",
     bye:"Einen schönen Tag! Melden Sie sich, wenn Sie etwas brauchen.",
     products:"Unsere Kategorien: "+categories.map(c=>c.name).join(", ")+". Klicken Sie links auf eine Kategorie, um Produkte zu sehen.",
-    payment:"Wir akzeptieren: PayPal, BLIK, SEPA-Überweisung und Kryptowährungen (USDT). Zahlungsdetails erhalten Sie nach der Bestellung.",
+    payment:"Wir akzeptieren ausschließlich Kryptowährungen: BTC, ETH/EVM, SOL, TRX (USDT TRC20), LTC und DOGE.",
     shipping:"Wir liefern in die gesamte Europäische Union. Versandkosten und -dauer nennen wir bei der Bestellung — Details unter Versand & Rückgabe.",
     apk:"RECYKTRONIX AI Apps für Android: <a href='apki.html'>APK herunterladen</a>.",
     contact:"Kontakt: E-Mail recyktronix@gmail.com oder Telegram <a href='https://t.me/BetaTester91' target='_blank'>@BetaTester91</a>.",
@@ -886,7 +886,7 @@ const aiChatStrings={
     greet:"Hello! I am the RECYKTRONIX AI assistant. Ask me about products, prices, shipping and payment.",
     bye:"Have a nice day! Come back anytime.",
     products:"Our categories: "+categories.map(c=>c.name).join(", ")+". Click a category on the left to see products.",
-    payment:"We accept: PayPal, BLIK, SEPA bank transfer and cryptocurrencies (USDT). Payment details are provided after ordering.",
+    payment:"We accept cryptocurrency payments only: BTC, ETH/EVM, SOL, TRX (USDT TRC20), LTC and DOGE.",
     shipping:"We ship across the European Union. Shipping cost and time are given at checkout — see Shipping & Returns for details.",
     apk:"RECYKTRONIX AI apps for Android: <a href='apki.html'>download APK</a>.",
     contact:"Contact: email recyktronix@gmail.com or Telegram <a href='https://t.me/BetaTester91' target='_blank'>@BetaTester91</a>.",
