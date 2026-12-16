@@ -44,6 +44,54 @@ footer{border-top:1px solid var(--border);padding:24px 5%;text-align:center;colo
 footer a{margin:0 8px}
 .note{background:#0d1a2b;border:1px solid var(--border);border-radius:10px;padding:14px 18px;color:var(--muted);font-size:.85rem;margin-bottom:8px}
 </style>
+<style id="apki-live-style">
+.apk-live-badge {
+  display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; background: rgba(0,229,255,.12); color: #00e5ff; border: 1px solid rgba(0,229,255,.35);
+}
+.apk-live-badge.off { background: rgba(255,82,82,.12); color: #ff6b6b; border-color: rgba(255,82,82,.35); }
+.apk-add-card {
+  border: 2px dashed rgba(0,229,255,.45) !important; background: rgba(0,229,255,.04) !important;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; cursor: pointer; min-height: 220px; transition: .2s;
+}
+.apk-add-card:hover { border-color: #00e5ff !important; background: rgba(0,229,255,.09) !important; }
+#apkCommentsWrap {
+  max-width: 1100px; margin: 34px auto 24px; padding: 20px; border-radius: 16px;
+  background: rgba(15, 21, 34, 0.9); border: 1px solid rgba(0,229,255,.25); color: #eef6ff;
+}
+#apkCommentsWrap h2 { margin: 0 0 6px; color: #00e5ff; font-size: 20px; }
+.apk-c-form { display: grid; gap: 10px; margin: 14px 0 18px; }
+.apk-c-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.apk-c-form input, .apk-c-form select, .apk-c-form textarea {
+  background: #0a0f1a; color: #eef6ff; border: 1px solid #263147; border-radius: 10px;
+  padding: 10px 12px; font-size: 14px; font-family: inherit;
+}
+.apk-c-row > * { flex: 1 1 180px; }
+.apk-c-btn {
+  padding: 10px 18px; border-radius: 10px; border: none; background: #00e5ff;
+  color: #05070d; font-weight: 700; cursor: pointer; justify-self: start;
+}
+.apk-c-item {
+  padding: 12px 14px; border-radius: 12px; background: #0b111d; border: 1px solid #1e293b; margin-bottom: 10px;
+}
+.apk-c-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
+.apk-c-head strong { color: #eef6ff; }
+.apk-c-stars { color: #fbbf24; }
+.apk-modal-bg {
+  position: fixed; inset: 0; background: rgba(5,7,13,.82); display: none;
+  align-items: center; justify-content: center; z-index: 9999; padding: 16px;
+}
+.apk-modal-bg.open { display: flex; }
+.apk-modal-box {
+  width: 100%; max-width: 460px; background: #101624; border: 1px solid #00e5ff66;
+  border-radius: 14px; padding: 20px; color: #eef6ff; display: grid; gap: 10px;
+}
+.apk-modal-box input, .apk-modal-box textarea {
+  width: 100%; box-sizing: border-box; background: #090d16; color: #eef6ff;
+  border: 1px solid #263147; border-radius: 8px; padding: 9px 11px;
+}
+</style>
 </head>
 <body>
 
@@ -127,24 +175,268 @@ qrModal.addEventListener("click",e=>{if(e.target===qrModal)qrModal.classList.rem
 
 </script>
 
-<script id="shadow-apk-live-meta">
+<script id="apki-live-features">
 document.addEventListener("DOMContentLoaded", () => {
-  fetch("https://recyktronix.duckdns.org/api/apk/version")
-    .then(r => (r.ok ? r.json() : null))
-    .then(data => {
-      if (!data) return;
-      const ver = data.version || data.versionName || "latest";
-      document.querySelectorAll("#apkGrid .card").forEach(card => {
-        const title = card.querySelector("h3");
-        const meta = card.querySelector(".meta");
-        if (title && meta && /SHADOW/i.test(title.textContent)) {
-          meta.textContent = `APK v${ver} • Pobierz bezpośrednio`;
-        }
-      });
-    })
-    .catch(() => {});
+  const apkGrid = document.getElementById("apkGrid");
+  if (!apkGrid) return;
+
+  const SHADOW_API = "https://recyktronix.duckdns.org";
+  const CUSTOM_KEY = "recytronix-custom-apks-v1";
+  const COMMENTS_KEY = "recytronix-apk-comments-v1";
+
+  function loadJson(key, fb) {
+    try { return JSON.parse(localStorage.getItem(key) || "null") ?? fb; } catch { return fb; }
+  }
+  function saveJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  }
+
+  // 1. Sprawdzenie na żywo dostępności i rozmiaru każdego APK
+  function verifyCardsLive() {
+    apkGrid.querySelectorAll(".card:not(.apk-add-card)").forEach(card => {
+      if (card.dataset.liveChecked) return;
+      card.dataset.liveChecked = "1";
+      const titleEl = card.querySelector("h3");
+      const metaEl = card.querySelector(".meta");
+      const dlLink = card.querySelector("a[href]");
+      if (!titleEl || !metaEl || !dlLink) return;
+
+      const isShadow = /SHADOW/i.test(titleEl.textContent || "");
+      const badge = document.createElement("span");
+      badge.className = "apk-live-badge";
+      badge.textContent = "Sprawdzam...";
+      metaEl.appendChild(badge);
+
+      if (isShadow) {
+        fetch(SHADOW_API + "/api/apk/version")
+          .then(r => (r.ok ? r.json() : null))
+          .then(data => {
+            if (data) {
+              const ver = data.version || data.versionName || "live";
+              metaEl.textContent = `APK v${ver} • Serwer 24/7 `;
+              badge.textContent = "🟢 ONLINE";
+              metaEl.appendChild(badge);
+            } else {
+              badge.className = "apk-live-badge off";
+              badge.textContent = "⚠ Sprawdź serwer";
+            }
+          })
+          .catch(() => {
+            badge.className = "apk-live-badge off";
+            badge.textContent = "⚠ Brak odpowiedzi";
+          });
+      } else {
+        fetch(dlLink.href, { method: "HEAD" })
+          .then(r => {
+            if (r.ok) {
+              const len = Number(r.headers.get("Content-Length") || 0);
+              if (len > 0) {
+                const mb = (len / (1024 * 1024)).toFixed(1);
+                metaEl.textContent = `APK • ${mb} MB `;
+              }
+              badge.textContent = "🟢 LIVE";
+              metaEl.appendChild(badge);
+            } else {
+              badge.className = "apk-live-badge off";
+              badge.textContent = `⚠ HTTP ${r.status}`;
+            }
+          })
+          .catch(() => {
+            badge.className = "apk-live-badge off";
+            badge.textContent = "⚠ Offline";
+          });
+      }
+    });
+  }
+
+  // 2. Własne kafelki APK + kafelek "+ Dodaj"
+  function renderCustomCards() {
+    apkGrid.querySelectorAll(".card.apk-custom-card, .card.apk-add-card").forEach(el => el.remove());
+    const customs = loadJson(CUSTOM_KEY, []);
+
+    customs.forEach((a, idx) => {
+      const card = document.createElement("div");
+      card.className = "card apk-custom-card";
+      const icon = document.createElement("div"); icon.className = "icon"; icon.textContent = a.icon || "📦";
+      const h3 = document.createElement("h3"); h3.textContent = a.name;
+      const p = document.createElement("p"); p.textContent = a.desc || "Aplikacja dodana lokalnie.";
+      const meta = document.createElement("div"); meta.className = "meta"; meta.textContent = "APK • Własny kafelek";
+      const btns = document.createElement("div"); btns.className = "btns";
+
+      const dl = document.createElement("a");
+      dl.className = "btn primary"; dl.href = a.url; dl.textContent = "⬇ Pobierz APK";
+      dl.setAttribute("download", "");
+
+      const del = document.createElement("button");
+      del.className = "btn"; del.type = "button"; del.textContent = "🗑 Usuń";
+      del.onclick = () => {
+        const next = loadJson(CUSTOM_KEY, []).filter((_, i) => i !== idx);
+        saveJson(CUSTOM_KEY, next);
+        renderCustomCards();
+        refreshAppSelect();
+      };
+
+      btns.append(dl, del);
+      card.append(icon, h3, p, meta, btns);
+      apkGrid.appendChild(card);
+    });
+
+    // Kafelek "+ Dodaj"
+    const addTile = document.createElement("div");
+    addTile.className = "card apk-add-card";
+    addTile.innerHTML = `<div class="icon" style="font-size:34px;color:#00e5ff">＋</div><h3>Dodaj aplikację</h3><p style="color:#94a3b8;font-size:13px">Dodaj nowy kafelek APK lub skopiuj gotowy JSON do repozytorium.</p>`;
+    addTile.addEventListener("click", () => addModal.classList.add("open"));
+    apkGrid.appendChild(addTile);
+
+    verifyCardsLive();
+  }
+
+  // Modal dodawania aplikacji
+  const addModal = document.createElement("div");
+  addModal.className = "apk-modal-bg";
+  addModal.innerHTML = `
+    <div class="apk-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong style="color:#00e5ff;font-size:17px">Dodaj kafelek APK</strong>
+        <button type="button" id="apkAddClose" style="background:none;border:1px solid #334155;color:#cbd5e1;border-radius:6px;padding:2px 8px;cursor:pointer">✕</button>
+      </div>
+      <input id="newApkName" placeholder="Nazwa aplikacji (np. SHADOW Wallet)">
+      <input id="newApkIcon" placeholder="Ikona emoji (np. 🚀)" value="📱">
+      <input id="newApkUrl" placeholder="Link do .apk (np. apks/MojaApka.apk lub https://...)">
+      <textarea id="newApkDesc" rows="3" placeholder="Krótki opis aplikacji..."></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" id="apkAddSave" class="apk-c-btn">Dodaj kafelek</button>
+        <button type="button" id="apkAddCopyJson" class="apk-c-btn" style="background:#1e293b;color:#00e5ff;border:1px solid #00e5ff55">Kopiuj JSON do apki.html</button>
+      </div>
+    </div>`;
+  document.body.appendChild(addModal);
+  addModal.querySelector("#apkAddClose").onclick = () => addModal.classList.remove("open");
+  addModal.onclick = e => { if (e.target === addModal) addModal.classList.remove("open"); };
+
+  addModal.querySelector("#apkAddSave").onclick = () => {
+    const name = addModal.querySelector("#newApkName").value.trim();
+    const icon = addModal.querySelector("#newApkIcon").value.trim() || "📱";
+    const url = addModal.querySelector("#newApkUrl").value.trim();
+    const desc = addModal.querySelector("#newApkDesc").value.trim();
+    if (!name || !url) { alert("Podaj nazwę i link do APK."); return; }
+    const list = loadJson(CUSTOM_KEY, []);
+    list.push({ name, icon, url, desc });
+    saveJson(CUSTOM_KEY, list);
+    addModal.classList.remove("open");
+    addModal.querySelector("#newApkName").value = "";
+    addModal.querySelector("#newApkUrl").value = "";
+    addModal.querySelector("#newApkDesc").value = "";
+    renderCustomCards();
+    refreshAppSelect();
+  };
+
+  addModal.querySelector("#apkAddCopyJson").onclick = async () => {
+    const obj = {
+      file: addModal.querySelector("#newApkUrl").value.trim(),
+      name: addModal.querySelector("#newApkName").value.trim() || "Nowa Apka",
+      desc: addModal.querySelector("#newApkDesc").value.trim(),
+      size: "LIVE",
+      icon: addModal.querySelector("#newApkIcon").value.trim() || "📱"
+    };
+    try { await navigator.clipboard.writeText(JSON.stringify(obj)); alert("Skopiowano JSON do wklejenia w APKS!"); }
+    catch { prompt("Skopiuj JSON:", JSON.stringify(obj)); }
+  };
+
+  // 3. Sekcja komentarzy pod aplikacjami
+  const sec = document.createElement("section");
+  sec.id = "apkCommentsWrap";
+  sec.innerHTML = `
+    <h2>Komentarze i opinie o aplikacjach</h2>
+    <p style="margin:0;color:#94a3b8;font-size:13px">Oceń działanie aplikacji lub zgłoś propozycję nowej funkcji.</p>
+    <form class="apk-c-form" id="apkCommentForm">
+      <div class="apk-c-row">
+        <input id="apkCName" placeholder="Twoje imię / nick" required maxlength="40">
+        <select id="apkCApp"></select>
+        <select id="apkCStars">
+          <option value="5">★★★★★ (5/5)</option>
+          <option value="4">★★★★☆ (4/5)</option>
+          <option value="3">★★★☆☆ (3/5)</option>
+          <option value="2">★★☆☆☆ (2/5)</option>
+          <option value="1">★☆☆☆☆ (1/5)</option>
+        </select>
+      </div>
+      <textarea id="apkCText" rows="3" placeholder="Twój komentarz..." required maxlength="500"></textarea>
+      <button type="submit" class="apk-c-btn">Dodaj komentarz</button>
+    </form>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <span style="font-size:13px;color:#94a3b8">Filtruj:</span>
+      <select id="apkCFilter" style="background:#0a0f1a;color:#eef6ff;border:1px solid #263147;border-radius:8px;padding:5px 9px"></select>
+    </div>
+    <div id="apkCommentsList"></div>`;
+  apkGrid.insertAdjacentElement("afterend", sec);
+
+  function getAppNames() {
+    return Array.from(apkGrid.querySelectorAll(".card:not(.apk-add-card) h3")).map(h => h.textContent.trim()).filter(Boolean);
+  }
+
+  function refreshAppSelect() {
+    const names = getAppNames();
+    const sel = document.getElementById("apkCApp");
+    const flt = document.getElementById("apkCFilter");
+    if (sel) sel.innerHTML = names.map(n => `<option value="${n.replace(/"/g, '&quot;')}">${n}</option>`).join("");
+    if (flt) flt.innerHTML = `<option value="all">Wszystkie aplikacje</option>` + names.map(n => `<option value="${n.replace(/"/g, '&quot;')}">${n}</option>`).join("");
+  }
+
+  function renderComments() {
+    const listEl = document.getElementById("apkCommentsList");
+    const filterVal = document.getElementById("apkCFilter")?.value || "all";
+    const all = loadJson(COMMENTS_KEY, []);
+    const shown = filterVal === "all" ? all : all.filter(c => c.app === filterVal);
+    listEl.innerHTML = "";
+    if (!shown.length) {
+      const empty = document.createElement("p");
+      empty.style.color = "#64748b";
+      empty.textContent = "Brak komentarzy — dodaj pierwszą opinię powyżej.";
+      listEl.appendChild(empty);
+      return;
+    }
+    shown.slice().reverse().forEach(c => {
+      const item = document.createElement("div");
+      item.className = "apk-c-item";
+      const head = document.createElement("div");
+      head.className = "apk-c-head";
+      const left = document.createElement("span");
+      const strong = document.createElement("strong"); strong.textContent = c.name;
+      left.append(strong, document.createTextNode(` • ${c.app} • `));
+      const stars = document.createElement("span"); stars.className = "apk-c-stars";
+      stars.textContent = "★".repeat(c.stars) + "☆".repeat(5 - c.stars);
+      left.appendChild(stars);
+      const right = document.createElement("span");
+      right.textContent = new Date(c.ts).toLocaleDateString("pl-PL");
+      head.append(left, right);
+
+      const body = document.createElement("div");
+      body.style.fontSize = "14px";
+      body.textContent = c.text;
+      item.append(head, body);
+      listEl.appendChild(item);
+    });
+  }
+
+  document.getElementById("apkCommentForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("apkCName").value.trim();
+    const app = document.getElementById("apkCApp").value;
+    const stars = Number(document.getElementById("apkCStars").value || 5);
+    const text = document.getElementById("apkCText").value.trim();
+    if (!name || !text) return;
+    const all = loadJson(COMMENTS_KEY, []);
+    all.push({ name, app, stars, text, ts: Date.now() });
+    saveJson(COMMENTS_KEY, all);
+    document.getElementById("apkCText").value = "";
+    renderComments();
+  });
+  document.getElementById("apkCFilter").addEventListener("change", renderComments);
+
+  renderCustomCards();
+  refreshAppSelect();
+  renderComments();
 });
 </script>
-
 </body>
 </html>
