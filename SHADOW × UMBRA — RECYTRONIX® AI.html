@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHADOW × UMBRA — RECYTRONIX® AI Ecosystem</title>
+  <style>
+    :root {
+      /* Obsidian base */
+      --bg-0: #04040a;
+      --obsidian: rgba(8, 9, 18, 0.76);
+      --obsidian-strong: rgba(6, 7, 15, 0.9);
+      /* SHADOW (Greek) palette: violet / crimson / gold */
+      --violet: #a855f7;
+      --crimson: #f43f5e;
+      --gold: #f59e0b;
+      /* UMBRA (Roman) palette: sapphire / silver / ice-cyan */
+      --sapphire: #3b82f6;
+      --ice: #38bdf8;
+      --silver: #cbd5e1;
+      --cyan: #22d3ee;
+      --green: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --overlay-opacity: 0.64;
+      --bg-image: none;
+      --sidebar-w: 268px;
+      --topbar-h: 66px;
+      --radius: 16px;
+      --font: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg-0);
+      color: var(--text);
+      font-family: var(--font);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full-bleed dual-node background layer (UMBRA sapphire left, SHADOW crimson-violet right) */
+    #bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: #04040a;
+      background-image:
+        var(--bg-image),
+        radial-gradient(circle at 16% 30%, rgba(56, 189, 248, 0.24), transparent 44%),
+        radial-gradient(circle at 22% 76%, rgba(59, 130, 246, 0.22), transparent 46%),
+        radial-gradient(circle at 84% 28%, rgba(168, 85, 247, 0.26), transparent 46%),
+        radial-gradient(circle at 78% 76%, rgba(244, 63, 94, 0.22), transparent 46%),
+        linear-gradient(125deg, #04091a 0%, #060612 50%, #140615 100%);
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+    #bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(4, 4, 10, calc(var(--overlay-opacity) * 0.8)) 0%,
+        rgba(4, 4, 10, var(--overlay-opacity)) 52%,
+        rgba(4, 4, 10, min(0.95, calc(var(--overlay-opacity) + 0.16))) 100%
+      );
+      transition: background 0.2s ease;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(4, 4, 10, 0.75); }
+    ::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.5); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--ice); }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Cards: Obsidian Glassmorphism */
+    .card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(16, 13, 30, 0.78) 0%, var(--obsidian) 65%, rgba(6, 9, 20, 0.84) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--radius);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+    .card::before, .card::after {
+      content: ""; position: absolute; width: 13px; height: 13px; pointer-events: none; opacity: 0.75;
+    }
+    .card::before { top: -1px; left: -1px; border-top: 2px solid var(--violet); border-left: 2px solid var(--violet); border-top-left-radius: var(--radius); }
+    .card::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--crimson); border-right: 2px solid var(--crimson); border-bottom-right-radius: var(--radius); }
+    .card:hover { transform: translateY(-2px); border-color: rgba(168, 85, 247, 0.62); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.62), 0 0 22px rgba(168, 85, 247, 0.18); }
+
+    /* UMBRA Roman Card Variant (Sapphire / Silver) */
+    .card-umbra {
+      border-color: rgba(56, 189, 248, 0.38);
+      background: linear-gradient(155deg, rgba(10, 22, 46, 0.8) 0%, rgba(7, 13, 28, 0.82) 65%, rgba(8, 12, 24, 0.88) 100%);
+    }
+    .card-umbra::before { border-color: var(--ice); }
+    .card-umbra::after { border-color: var(--silver); }
+    .card-umbra:hover { border-color: rgba(56, 189, 248, 0.75); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.62), 0 0 22px rgba(56, 189, 248, 0.22); }
+
+    .card-crimson { border-color: rgba(244, 63, 94, 0.42); background: linear-gradient(155deg, rgba(28, 10, 22, 0.8) 0%, var(--obsidian) 68%); }
+    .card-crimson::before { border-color: var(--crimson); }
+    .card-crimson::after { border-color: var(--violet); }
+    .card-gold { border-color: rgba(245, 158, 11, 0.42); background: linear-gradient(155deg, rgba(26, 18, 10, 0.8) 0%, var(--obsidian) 68%); }
+    .card-gold::before { border-color: var(--gold); }
+    .card-gold::after { border-color: var(--crimson); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 15px; border-radius: 11px; font-size: 13px; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--violet), var(--crimson)); color: #fff; box-shadow: 0 0 16px rgba(168, 85, 247, 0.4); }
+    .btn-primary:hover { box-shadow: 0 0 24px rgba(244, 63, 94, 0.6); }
+    .btn-umbra { background: linear-gradient(135deg, var(--sapphire), var(--ice)); color: #030916; font-weight: 700; box-shadow: 0 0 16px rgba(56, 189, 248, 0.36); }
+    .btn-umbra:hover { box-shadow: 0 0 24px rgba(56, 189, 248, 0.62); }
+    .btn-bridge { background: linear-gradient(90deg, var(--sapphire), var(--violet), var(--crimson)); color: #fff; font-weight: 700; box-shadow: 0 0 18px rgba(168, 85, 247, 0.35); }
+    .btn-ghost { background: rgba(12, 14, 28, 0.72); border-color: rgba(148, 163, 184, 0.32); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--ice); background: rgba(56, 189, 248, 0.12); }
+    .btn-gold { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+      border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .b-violet { background: rgba(168, 85, 247, 0.18); color: #e9d5ff; border-color: rgba(168, 85, 247, 0.45); }
+    .b-crimson { background: rgba(244, 63, 94, 0.18); color: #fecdd3; border-color: rgba(244, 63, 94, 0.5); }
+    .b-umbra { background: rgba(56, 189, 248, 0.16); color: #bae6fd; border-color: rgba(56, 189, 248, 0.5); }
+    .b-silver { background: rgba(203, 213, 225, 0.14); color: #e2e8f0; border-color: rgba(203, 213, 225, 0.4); }
+    .b-gold { background: rgba(245, 158, 11, 0.16); color: #fde68a; border-color: rgba(245, 158, 11, 0.48); }
+    .b-green { background: rgba(16, 185, 129, 0.16); color: #a7f3d0; border-color: rgba(16, 185, 129, 0.45); }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 60; height: var(--topbar-h);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 16px;
+      background: var(--obsidian-strong); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.34);
+      box-shadow: 0 6px 26px rgba(0, 0, 0, 0.55);
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.28), rgba(244, 63, 94, 0.28));
+      border: 1px solid rgba(56, 189, 248, 0.55);
+    }
+    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: 0.4px; }
+    .brand-title .x { color: var(--violet); margin: 0 2px; }
+    .brand-title .u { color: var(--ice); }
+    .brand-sub { font-size: 10px; letter-spacing: 0.14em; color: var(--silver); text-transform: uppercase; }
+    .hamburger {
+      display: none; width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(168, 85, 247, 0.16); border: 1px solid var(--violet);
+      color: #fff; font-size: 18px; align-items: center; justify-content: center; cursor: pointer;
+    }
+
+    /* Shell */
+    .shell { display: flex; min-height: calc(100vh - var(--topbar-h)); }
+    .sidebar {
+      width: var(--sidebar-w); flex-shrink: 0; position: sticky; top: var(--topbar-h);
+      height: calc(100vh - var(--topbar-h)); overflow-y: auto; padding: 14px 12px;
+      background: rgba(6, 7, 16, 0.84); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-right: 1px solid rgba(56, 189, 248, 0.2);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px; z-index: 50;
+      transition: transform 0.25s ease;
+    }
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(4px); z-index: 45; }
+    .nav-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); padding: 10px 10px 5px; }
+    .nav-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; margin-bottom: 4px; border-radius: 11px; background: transparent;
+      border: 1px solid transparent; color: #cbd5e1; font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .nav-btn .l { display: flex; align-items: center; gap: 9px; }
+    .nav-btn:hover { background: rgba(168, 85, 247, 0.12); color: #fff; }
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.28) 0%, rgba(244, 63, 94, 0.12) 100%);
+      border-color: rgba(168, 85, 247, 0.55); color: #fff;
+    }
+    .nav-btn.umbra-nav.active {
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.3) 0%, rgba(56, 189, 248, 0.14) 100%);
+      border-color: rgba(56, 189, 248, 0.62); color: #fff;
+    }
+    .nav-btn.admin-btn { background: rgba(244, 63, 94, 0.12); border-color: rgba(244, 63, 94, 0.45); color: #fecdd3; }
+
+    /* Mobile bottom nav */
+    .bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 65;
+      background: rgba(6, 7, 15, 0.96); backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 6px 4px; justify-content: space-around; align-items: center;
+    }
+    .bn-btn {
+      background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 8px;
+      border-radius: 9px; cursor: pointer;
+    }
+    .bn-btn span.ic { font-size: 16px; }
+    .bn-btn.active { color: var(--ice); background: rgba(56, 189, 248, 0.12); }
+
+    /* Background controller */
+    .bg-ctrl {
+      padding: 12px; border-radius: 12px; background: rgba(10, 12, 24, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.28); display: flex; flex-direction: column; gap: 8px; font-size: 11.5px;
+    }
+    .bg-ctrl input[type="range"] { width: 100%; accent-color: var(--ice); cursor: pointer; }
+
+    /* Main */
+    .main { flex: 1; min-width: 0; padding: 22px; max-width: 1480px; margin: 0 auto; width: 100%; }
+    .view { display: none; animation: fadeIn 0.22s ease-out; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .page-title { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .page-title .g { color: var(--crimson); }
+    .page-title .r { color: var(--ice); }
+    .page-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+    /* Grids */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    /* Hero */
+    .hero {
+      padding: 28px; margin-bottom: 18px;
+      background: linear-gradient(125deg, rgba(10, 22, 48, 0.62) 0%, rgba(12, 10, 26, 0.56) 50%, rgba(34, 10, 28, 0.62) 100%);
+      border-color: rgba(168, 85, 247, 0.45);
+    }
+    .hero h1 { font-size: clamp(24px, 3.2vw, 38px); font-weight: 800; line-height: 1.12; margin: 10px 0; }
+    .grad-dual { background: linear-gradient(90deg, var(--ice), var(--silver), var(--violet), var(--crimson)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* A2A Animated Energy Bridge */
+    .a2a-stage {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 20px;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, rgba(24, 10, 32, 0.8) 0%, rgba(8, 10, 22, 0.88) 50%, rgba(10, 24, 48, 0.8) 100%);
+      border-color: rgba(168, 85, 247, 0.45);
+    }
+    .a2a-node-box {
+      padding: 14px; border-radius: 14px; text-align: center;
+      background: rgba(5, 6, 14, 0.72); border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .a2a-node-box.gr { border-color: rgba(244, 63, 94, 0.55); box-shadow: inset 0 0 22px rgba(168, 85, 247, 0.18); }
+    .a2a-node-box.rm { border-color: rgba(56, 189, 248, 0.55); box-shadow: inset 0 0 22px rgba(56, 189, 248, 0.18); }
+    .a2a-track {
+      position: relative; height: 10px; border-radius: 999px;
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0.35), rgba(168, 85, 247, 0.35), rgba(56, 189, 248, 0.35));
+      overflow: hidden; margin: 12px 0;
+    }
+    .a2a-packet {
+      position: absolute; top: 0; bottom: 0; width: 44px; border-radius: 999px;
+      background: linear-gradient(90deg, #fff, var(--ice));
+      box-shadow: 0 0 18px var(--ice), 0 0 28px var(--violet);
+      opacity: 0;
+    }
+    .a2a-packet.go-right { opacity: 1; animation: flyRight 1.1s ease-in-out forwards; }
+    .a2a-packet.go-left { opacity: 1; animation: flyLeft 1.1s ease-in-out forwards; background: linear-gradient(90deg, var(--crimson), #fff); }
+    @keyframes flyRight { 0% { left: -44px; } 100% { left: calc(100% + 4px); } }
+    @keyframes flyLeft { 0% { left: calc(100% + 4px); } 100% { left: -44px; } }
+    .a2a-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+    .step-chip {
+      font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: rgba(15, 18, 34, 0.8); border: 1px solid rgba(148, 163, 184, 0.28); color: var(--dim);
+      transition: all 0.2s ease;
+    }
+    .step-chip.active { color: #fff; border-color: var(--ice); background: rgba(56, 189, 248, 0.22); box-shadow: 0 0 10px rgba(56, 189, 248, 0.35); }
+    .step-chip.done { color: #a7f3d0; border-color: var(--green); background: rgba(16, 185, 129, 0.16); }
+
+    /* KPI / Entity Cards */
+    .kpi { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 26px; font-weight: 800; }
+    .kpi-foot { font-size: 11px; color: var(--dim); }
+    .entity-card { padding: 15px; cursor: pointer; display: flex; flex-direction: column; gap: 7px; }
+    .entity-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .entity-name { font-size: 16px; font-weight: 700; color: #fff; }
+    .entity-sub { font-size: 11.5px; color: #fde68a; font-style: italic; }
+    .entity-sub.rm { color: #bae6fd; font-style: normal; font-weight: 600; }
+    .entity-role { font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
+    .entity-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+
+    /* Inputs / Filters */
+    .filters-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; margin-bottom: 16px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill {
+      padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(12, 14, 28, 0.76); border: 1px solid rgba(168, 85, 247, 0.28); color: var(--muted); cursor: pointer;
+    }
+    .pill.active { background: linear-gradient(135deg, rgba(168, 85, 247, 0.36), rgba(244, 63, 94, 0.24)); border-color: var(--crimson); color: #fff; }
+    .input, select.input, textarea.input {
+      background: rgba(4, 5, 12, 0.88); border: 1px solid rgba(148, 163, 184, 0.34);
+      border-radius: 10px; padding: 9px 12px; color: #fff; font-size: 13px; outline: none;
+    }
+    .input:focus { border-color: var(--ice); }
+
+    /* Tables & Logs */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid rgba(148, 163, 184, 0.14); white-space: nowrap; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    tr:hover td { background: rgba(56, 189, 248, 0.06); }
+    .log-box {
+      font-family: var(--mono); font-size: 11.5px; background: rgba(3, 4, 10, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 12px; padding: 12px;
+      max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+    }
+    .log-entry {
+      padding: 10px 12px; border-radius: 10px; background: rgba(12, 16, 30, 0.85);
+      border-left: 3px solid var(--ice); display: flex; flex-direction: column; gap: 4px;
+    }
+    .log-entry.gr { border-left-color: var(--crimson); }
+    .log-json {
+      background: rgba(2, 3, 8, 0.85); padding: 7px 9px; border-radius: 7px;
+      color: #a5f3fc; overflow-x: auto; white-space: pre-wrap; word-break: break-word; font-size: 11px;
+    }
+
+    /* Chat */
+    .chat-box { display: flex; flex-direction: column; height: calc(100vh - 230px); min-height: 430px; }
+    .chat-msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .msg { max-width: 80%; padding: 11px 15px; border-radius: 14px; font-size: 13.5px; line-height: 1.5; }
+    .msg-u { align-self: flex-end; background: linear-gradient(135deg, rgba(168, 85, 247, 0.72), rgba(59, 130, 246, 0.62)); border: 1px solid rgba(56, 189, 248, 0.45); }
+    .msg-a { align-self: flex-start; background: rgba(10, 12, 26, 0.92); border: 1px solid rgba(168, 85, 247, 0.35); }
+    .msg-a.rm { border-color: rgba(56, 189, 248, 0.5); }
+    .chat-chips { display: flex; gap: 7px; overflow-x: auto; padding: 9px 14px; border-top: 1px solid rgba(168, 85, 247, 0.22); }
+    .chat-form { display: flex; gap: 9px; padding: 12px 14px; border-top: 1px solid rgba(168, 85, 247, 0.26); background: rgba(4, 5, 12, 0.78); }
+
+    /* Translator */
+    .wave { height: 42px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .bar { width: 4px; height: 20%; border-radius: 999px; background: var(--ice); animation: w 1.1s ease-in-out infinite; }
+    .wave.p .bar { background: var(--violet); }
+    .wave.off .bar { animation-play-state: paused; height: 15% !important; opacity: 0.35; }
+    @keyframes w { 0%, 100% { height: 20%; } 50% { height: 95%; } }
+    .mic {
+      width: 74px; height: 74px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, 0.45);
+      background: linear-gradient(135deg, var(--ice), var(--violet), var(--crimson));
+      color: #fff; font-size: 26px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Modals & PIN */
+    .backdrop { position: fixed; inset: 0; z-index: 85; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px); }
+    .backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 470px; padding: 24px; position: relative; }
+    .close-x { position: absolute; top: 12px; right: 16px; background: none; border: none; color: var(--muted); font-size: 24px; cursor: pointer; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 4px; }
+    .pin-card { max-width: 360px; margin: 16px auto; padding: 24px; text-align: center; }
+    .pin-disp { width: 100%; margin: 12px 0; padding: 10px; font-size: 24px; letter-spacing: 0.6em; text-align: center; }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .key { padding: 12px; border-radius: 10px; font-size: 16px; font-weight: 700; background: rgba(255,255,255,0.06); border: 1px solid rgba(56,189,248,0.28); color: #fff; cursor: pointer; }
+
+    #toasts { position: fixed; bottom: 72px; right: 16px; z-index: 95; display: flex; flex-direction: column; gap: 8px; max-width: 330px; }
+    .toast { padding: 10px 14px; border-radius: 11px; font-size: 12.5px; background: rgba(7, 9, 20, 0.96); border: 1px solid var(--ice); color: #e0f2fe; box-shadow: 0 10px 26px rgba(0,0,0,0.6); }
+    .toast.crimson { border-color: var(--crimson); color: #fecdd3; }
+    .toast.green { border-color: var(--green); color: #a7f3d0; }
+    .toast.gold { border-color: var(--gold); color: #fde68a; }
+
+    .hidden { display: none !important; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .muted { color: var(--muted); }
+    .xs { font-size: 11.5px; }
+    .mono { font-family: var(--mono); }
+
+    @media (max-width: 1160px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 960px) {
+      .hamburger { display: flex; }
+      .sidebar { position: fixed; top: var(--topbar-h); left: 0; transform: translateX(-100%); height: calc(100vh - var(--topbar-h)); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .grid-2, .a2a-stage { grid-template-columns: 1fr; }
+      .bottom-nav { display: flex; }
+      .main { padding-bottom: 84px; }
+    }
+    @media (max-width: 640px) {
+      .main { padding: 14px 14px 86px; }
+      .grid-4, .grid-3 { grid-template-columns: 1fr; }
+      .brand-sub, .hide-xs { display: none; }
+      .msg { max-width: 92%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="bg-stage"></div>
+  <div id="bg-overlay"></div>
+  <input id="bg-file-input" type="file" accept="image/*" class="hidden" onchange="handleBgUpload(event)" />
+  <div id="toasts"></div>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+      <div class="brand" onclick="switchView('dashboard')">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <path d="M16 3L5 8V16C5 22.8 9.8 28.5 16 30V3Z" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.8"/>
+            <path d="M16 3L27 8V16C27 22.8 22.2 28.5 16 30V3Z" fill="rgba(244,63,94,0.28)" stroke="#f43f5e" stroke-width="1.8"/>
+            <circle cx="16" cy="16" r="3.8" fill="#a855f7" stroke="#fff" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">SHADOW<span class="x">×</span><span class="u">UMBRA</span></div>
+          <div class="brand-sub">RECYTRONIX® AI • Dual-Node</div>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-ghost btn-sm hide-xs" onclick="triggerBgUpload()">🖼️ Zmień / Załaduj tło</button>
+      <button class="btn btn-ghost btn-sm" onclick="toggleRole()">
+        <span id="role-dot" style="width:8px;height:8px;border-radius:999px;background:var(--ice);"></span>
+        <span id="role-label">Użytkownik</span>
+      </button>
+      <button class="btn btn-gold btn-sm" onclick="handleTopVaultClick()">
+        <span id="vault-icon">🔒</span>
+        <span id="vault-text" class="hide-xs">Sejf</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div>
+        <div class="nav-label">Ekosystem Dual-Node</div>
+        <button class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')"><span class="l"><span>◈</span> Pulpit</span><span class="badge b-silver">2 Węzły</span></button>
+        <button class="nav-btn" data-view="pantheon" onclick="switchView('pantheon')"><span class="l"><span>🏛️</span> Panteon SHADOW</span><span class="badge b-crimson">GR</span></button>
+        <button class="nav-btn umbra-nav" data-view="umbra" onclick="switchView('umbra')"><span class="l"><span>🦅</span> Węzeł UMBRA</span><span class="badge b-umbra">RM</span></button>
+
+        <div class="nav-label">Komunikacja & AI</div>
+        <button class="nav-btn" data-view="bridge" onclick="switchView('bridge')"><span class="l"><span>⇄</span> Mostek A2A</span><span class="badge b-violet">LIVE</span></button>
+        <button class="nav-btn" data-view="chat" onclick="switchView('chat')"><span class="l"><span>◉</span> Czat AI</span></button>
+        <button class="nav-btn" data-view="translator" onclick="switchView('translator')"><span class="l"><span>🎙️</span> Translator LIVE</span></button>
+
+        <div class="nav-label">Bezpieczeństwo</div>
+        <button class="nav-btn" data-view="vault" onclick="switchView('vault')"><span class="l"><span>🔐</span> Sejf Użytkownika</span><span class="badge b-gold">PIN</span></button>
+        <button id="nav-admin" class="nav-btn admin-btn hidden" data-view="admin" onclick="switchView('admin')"><span class="l"><span>🛡️</span> Panel Admina</span><span class="badge b-crimson">ADMIN</span></button>
+      </div>
+
+      <div class="bg-ctrl">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>Tło (SHADOW × UMBRA)</strong>
+          <span id="opacity-val" class="mono" style="color:var(--ice);">64%</span>
+        </div>
+        <input id="opacity-slider" type="range" min="15" max="92" value="64" oninput="setOverlayOpacity(this.value)" />
+        <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="triggerBgUpload()">🖼️ Zmień / Załaduj tło</button>
+        <button class="btn btn-ghost btn-sm" style="width:100%;font-size:11px;opacity:0.85;" onclick="resetBg()">↺ Przywróć domyślne</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- 1. PULPIT -->
+      <section id="view-dashboard" class="view active">
+        <div class="card hero">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="badge b-umbra">🦅 umbra-rm • Węzeł Rzymski</span>
+            <span class="badge b-crimson">⚡ shadow-gr • Węzeł Grecki</span>
+          </div>
+          <h1><span class="grad-dual">SHADOW × UMBRA</span> — Dwa Panteony, Jeden Most</h1>
+          <p class="muted" style="max-width:740px;font-size:14.5px;line-height:1.58;">
+            Sfedrowany ekosystem agentów AI firmy <strong>RECYTRONIX®</strong>. Połączony szyfrowanym mostkiem A2A między
+            greckim węzłem <strong>shadow-gr</strong> (8 filarów, 21 person, 3 moduły) a bliźniaczym rzymskim węzłem
+            <strong>umbra-rm</strong> (8 odpowiedników: Merkury, Janus, Terminus, Fraus, Fama, Moneta, Wulkan, Justitia).
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+            <button class="btn btn-bridge" onclick="switchView('bridge')">⇄ Otwórz Mostek A2A</button>
+            <button class="btn btn-umbra" onclick="switchView('umbra')">🦅 Węzeł UMBRA (Rzym)</button>
+            <button class="btn btn-primary" onclick="switchView('pantheon')">🏛️ Panteon SHADOW (Grecja)</button>
+          </div>
+        </div>
+
+        <div class="grid-4 mb-4">
+          <div class="card kpi">
+            <div class="kpi-top"><span>Węzeł shadow-gr</span><span class="badge b-crimson">ONLINE</span></div>
+            <div class="kpi-val" style="color:var(--crimson);">29</div>
+            <div class="kpi-foot">8 filarów • 21 person • 3 moduły</div>
+          </div>
+          <div class="card card-umbra kpi">
+            <div class="kpi-top"><span>Węzeł umbra-rm</span><span class="badge b-umbra">ONLINE</span></div>
+            <div class="kpi-val" style="color:var(--ice);">8</div>
+            <div class="kpi-foot">Lustrzany panteon rzymski</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-top"><span>Status Mostka A2A</span><span class="badge b-green">SYNC</span></div>
+            <div class="kpi-val" style="color:var(--green);">32 ms</div>
+            <div class="kpi-foot">HMAC-SHA256 • 0 błędów</div>
+          </div>
+          <div class="card card-gold kpi">
+            <div class="kpi-top"><span>Pakiety A2A</span><span class="badge b-gold">Sesja</span></div>
+            <div id="kpi-packets" class="kpi-val">0</div>
+            <div class="kpi-foot">Wysłanych w tej sesji</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="color:#fecdd3;">⚡ SHADOW (shadow-gr)</strong>
+              <span class="badge b-violet">Fiolet / Karmazyn</span>
+            </div>
+            <p class="xs muted mb-3">Główny węzeł produkcyjny z kompletnym rejestrem 8 filarów, Ortosem w EGIDA oraz 3 modułami technicznymi.</p>
+            <div class="pills">
+              <span class="badge b-gold">AGORA</span><span class="badge b-gold">AREOPAG</span>
+              <span class="badge b-gold">ARCHEION</span><span class="badge b-gold">ARGOS</span>
+              <span class="badge b-gold">HADES</span><span class="badge b-gold">KENTRON</span>
+              <span class="badge b-gold">MOUSEION</span><span class="badge b-gold">OIKOS</span>
+            </div>
+          </div>
+          <div class="card card-umbra" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="color:#bae6fd;">🦅 UMBRA (umbra-rm)</strong>
+              <span class="badge b-umbra">Szafir / Srebro</span>
+            </div>
+            <p class="xs muted mb-3">Bliźniaczy rzymski węzeł niezależnego modelu do weryfikacji krzyżowej, arbitrażu i bezpiecznej wymiany A2A.</p>
+            <div class="pills">
+              <span class="badge b-umbra">Merkury</span><span class="badge b-umbra">Janus</span>
+              <span class="badge b-umbra">Terminus</span><span class="badge b-umbra">Fraus</span>
+              <span class="badge b-silver">Fama</span><span class="badge b-silver">Moneta</span>
+              <span class="badge b-silver">Wulkan</span><span class="badge b-silver">Justitia</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PANTEON SHADOW (GRECJA) -->
+      <section id="view-pantheon" class="view">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Panteon <span class="g">SHADOW</span> (shadow-gr)</div>
+            <div class="page-sub">Pełny rejestr bez duplikatów: 8 filarów, 21 person (z Peitho, Temidą, Nemezis, Hestią i Ortosem w EGIDA) oraz 3 moduły techniczne.</div>
+          </div>
+        </div>
+        <div class="card filters-bar">
+          <div class="pills" id="p-filters">
+            <button class="pill active" data-f="all" onclick="setPFilter('all')">Wszystkie</button>
+            <button class="pill" data-f="pillar" onclick="setPFilter('pillar')">Filary (8)</button>
+            <button class="pill" data-f="persona" onclick="setPFilter('persona')">Persony (21)</button>
+            <button class="pill" data-f="module" onclick="setPFilter('module')">Moduły (3)</button>
+          </div>
+          <input id="p-search" class="input" type="text" placeholder="Szukaj nazwy, roli lub filaru..." oninput="renderPantheon()" />
+        </div>
+        <div id="pantheon-grid" class="grid-3"></div>
+      </section>
+
+      <!-- 3. WĘZEŁ UMBRA (RZYM) -->
+      <section id="view-umbra" class="view">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Węzeł <span class="r">UMBRA</span> (umbra-rm)</div>
+            <div class="page-sub">Lustrzany rzymski panteon w szafirowo-srebrnej estetyce — pełne mapowanie 1:1 do greckiego węzła SHADOW.</div>
+          </div>
+          <button class="btn btn-umbra" onclick="syncUmbraAll()">↻ Synchronizuj z SHADOW</button>
+        </div>
+
+        <div id="umbra-grid" class="grid-4 mb-4"></div>
+
+        <div class="card card-umbra" style="padding:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="color:#bae6fd;">Mapa zgodności 1:1 — UMBRA ↔ SHADOW</strong>
+            <span class="badge b-umbra">Federation Protocol v2</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="color:var(--ice);">UMBRA (umbra-rm)</th>
+                  <th style="color:#fde68a;">SHADOW (shadow-gr)</th>
+                  <th>Rola systemowa</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="umbra-map-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MOSTEK A2A (INTERAKTYWNA SYMULACJA) -->
+      <section id="view-bridge" class="view">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Mostek A2A: <span class="g">SHADOW</span> ⇄ <span class="r">UMBRA</span></div>
+            <div class="page-sub">Interaktywna symulacja wymiany pakietów Agent-to-Agent między <code>shadow-gr</code> a <code>umbra-rm</code>.</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="clearA2ALogs()">🗑️ Wyczyść logi</button>
+        </div>
+
+        <!-- Animated Energy Bridge Visualizer -->
+        <div class="card a2a-stage">
+          <div class="a2a-node-box gr">
+            <span class="badge b-crimson">shadow-gr</span>
+            <div id="a2a-gr-label" style="font-size:17px;font-weight:800;margin-top:6px;">Hermes</div>
+            <div class="xs muted">Węzeł Grecki</div>
+          </div>
+
+          <div style="text-align:center;">
+            <div id="a2a-dir-badge" class="badge b-violet">SHADOW → UMBRA</div>
+            <div class="a2a-track">
+              <div id="a2a-packet" class="a2a-packet"></div>
+            </div>
+            <div id="a2a-status-text" class="xs mono muted">Oczekiwanie na pakiet A2A...</div>
+            <div class="a2a-steps" id="a2a-steps">
+              <span class="step-chip" data-step="0">1. Kolejka</span>
+              <span class="step-chip" data-step="1">2. Egida/Terminus</span>
+              <span class="step-chip" data-step="2">3. HermesLitePII</span>
+              <span class="step-chip" data-step="3">4. Przesył A2A</span>
+              <span class="step-chip" data-step="4">5. Przetwarzanie</span>
+              <span class="step-chip" data-step="5">6. ACK 200</span>
+            </div>
+          </div>
+
+          <div class="a2a-node-box rm">
+            <span class="badge b-umbra">umbra-rm</span>
+            <div id="a2a-rm-label" style="font-size:17px;font-weight:800;margin-top:6px;">Merkury</div>
+            <div class="xs muted">Węzeł Rzymski</div>
+          </div>
+        </div>
+
+        <!-- Controls & Scenarios -->
+        <div class="card mb-4" style="padding:18px;">
+          <div class="grid-4 mb-3">
+            <div class="field">
+              <label>Kierunek</label>
+              <button id="a2a-dir-btn" class="btn btn-ghost" style="width:100%;" onclick="toggleA2ADir()">SHADOW → UMBRA</button>
+            </div>
+            <div class="field">
+              <label>Persona SHADOW (GR)</label>
+              <select id="a2a-gr-sel" class="input" style="width:100%;" onchange="syncA2ALabels()"></select>
+            </div>
+            <div class="field">
+              <label>Persona UMBRA (RM)</label>
+              <select id="a2a-rm-sel" class="input" style="width:100%;" onchange="syncA2ALabels()"></select>
+            </div>
+            <div class="field">
+              <label>Typ pakietu</label>
+              <select id="a2a-type-sel" class="input" style="width:100%;">
+                <option value="A2A_SYNC_TASK">A2A_SYNC_TASK</option>
+                <option value="PII_REDACT_CHECK">PII_REDACT_CHECK</option>
+                <option value="CANARY_ALERT">CANARY_ALERT</option>
+                <option value="VERDICT_REQUEST">VERDICT_REQUEST</option>
+                <option value="OSINT_FEED">OSINT_FEED</option>
+                <option value="VAULT_QUERY">VAULT_QUERY</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Payload / polecenie (JSON lub tekst)</label>
+            <input id="a2a-payload" class="input mono" style="width:100%;" value='{"task":"verify_prompt","note":"Synchronizacja węzłów SHADOW i UMBRA"}' />
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div class="pills">
+              <button class="btn btn-ghost btn-sm" onclick="runScenario(0)">⚡ Sync Hermes↔Merkury</button>
+              <button class="btn btn-ghost btn-sm" onclick="runScenario(1)">🛡️ Skan Ortos↔Terminus</button>
+              <button class="btn btn-ghost btn-sm" onclick="runScenario(2)">⚖️ Werdykt Temida↔Justitia</button>
+              <button class="btn btn-ghost btn-sm" onclick="runScenario(3)">🕵️ Canary Apate↔Fraus</button>
+            </div>
+            <button id="a2a-send-btn" class="btn btn-bridge" onclick="sendA2APacket()">⇄ Wyślij pakiet A2A</button>
+          </div>
+        </div>
+
+        <!-- Live Logs -->
+        <div class="card" style="padding:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong>Log pakietów w czasie rzeczywistym</strong>
+            <span class="badge b-green">ACK 200 • HMAC-SHA256</span>
+          </div>
+          <div id="a2a-log" class="log-box">
+            <div class="muted">Gotowy do transmisji. Wybierz nadawcę, odbiorcę lub gotowy scenariusz i kliknij „Wyślij pakiet A2A”.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CZAT AI -->
+      <section id="view-chat" class="view">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Czat AI <span class="g">SHADOW</span> × <span class="r">UMBRA</span></div>
+            <div class="page-sub">Przełączaj aktywną personę między greckim i rzymskim węzłem z widocznymi wywołaniami narzędzi tła.</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="chat-persona" class="input">
+              <optgroup label="SHADOW (shadow-gr)">
+                <option value="shadow-gr:Hermes">SHADOW • Hermes</option>
+                <option value="shadow-gr:Ortos">SHADOW • Ortos (EGIDA)</option>
+                <option value="shadow-gr:Temida">SHADOW • Temida</option>
+                <option value="shadow-gr:Peitho">SHADOW • Peitho</option>
+              </optgroup>
+              <optgroup label="UMBRA (umbra-rm)">
+                <option value="umbra-rm:Merkury">UMBRA • Merkury</option>
+                <option value="umbra-rm:Terminus">UMBRA • Terminus</option>
+                <option value="umbra-rm:Justitia">UMBRA • Justitia</option>
+                <option value="umbra-rm:Janus">UMBRA • Janus</option>
+              </optgroup>
+            </select>
+            <button class="btn btn-ghost btn-sm" onclick="resetChat()">Wyczyść</button>
+          </div>
+        </div>
+        <div class="card chat-box">
+          <div id="chat-msgs" class="chat-msgs"></div>
+          <div class="chat-chips">
+            <button class="btn btn-ghost btn-sm" onclick="quickPrompt('Sprawdź status synchronizacji A2A')">⇄ Status A2A</button>
+            <button class="btn btn-ghost btn-sm" onclick="quickPrompt('Przeskanuj prompt pod jailbreak')">🛡️ Ortos / Terminus</button>
+            <button class="btn btn-ghost btn-sm" onclick="quickPrompt('Usuń PESEL i IBAN z tekstu')">✂️ HermesLitePII</button>
+            <button class="btn btn-ghost btn-sm" onclick="quickPrompt('Wydaj werdykt w sprawie modelu')">⚖️ Temida / Justitia</button>
+          </div>
+          <form class="chat-form" onsubmit="sendChat(event)">
+            <input id="chat-in" class="input" style="flex:1;" placeholder="Napisz polecenie do wybranej persony..." />
+            <button type="submit" class="btn btn-bridge">Wyślij</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 6. TRANSLATOR LIVE -->
+      <section id="view-translator" class="view">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Translator <span>LIVE</span></div>
+            <div class="page-sub">Szybka translacja mowy w czasie rzeczywistym z ochroną EchoVoiceGuard i HermesLitePII.</div>
+          </div>
+          <div class="card" style="padding:8px 14px;display:flex;align-items:center;gap:9px;font-size:12px;">
+            <span id="tr-dot" style="width:8px;height:8px;border-radius:999px;background:var(--dim);"></span>
+            <span id="tr-state">Gotowy</span>
+            <span id="tr-time" class="mono" style="color:var(--ice);">00:00:00</span>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card" style="padding:18px;">
+            <strong class="mb-3" style="display:block;">Języki</strong>
+            <div class="field">
+              <label>Źródłowy</label>
+              <select id="tr-src" class="input" style="width:100%;" onchange="updTrText()">
+                <option value="pl">🇵🇱 Polski (PL)</option>
+                <option value="en">🇬🇧 Angielski (EN)</option>
+                <option value="de">🇩🇪 Niemiecki (DE)</option>
+              </select>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="width:100%;margin-bottom:10px;" onclick="swapTr()">⇄ Zamień</button>
+            <div class="field">
+              <label>Docelowy</label>
+              <select id="tr-dst" class="input" style="width:100%;" onchange="updTrText()">
+                <option value="en" selected>🇬🇧 Angielski (EN)</option>
+                <option value="de">🇩🇪 Niemiecki (DE)</option>
+                <option value="pl">🇵🇱 Polski (PL)</option>
+              </select>
+            </div>
+          </div>
+          <div class="card card-umbra" style="padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <div class="xs" style="color:var(--green);font-weight:700;">● Źródło</div>
+              <div id="tr-src-txt" class="mt-2" style="font-size:14px;">Uruchamiam mostek A2A między SHADOW i UMBRA.</div>
+              <div id="w1" class="wave off mt-2"></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:14px;">
+              <button class="btn btn-ghost btn-sm" onclick="nextTrSample()">▶ Zdanie</button>
+              <button id="mic-btn" class="mic" onclick="toggleTr()">🎙️</button>
+              <button class="btn btn-ghost btn-sm" onclick="stopTr()">⏹ Stop</button>
+            </div>
+            <div>
+              <div class="xs" style="color:var(--ice);font-weight:700;">🔊 Cel (LIVE)</div>
+              <div id="tr-dst-txt" class="mt-2" style="font-size:14px;">Initializing A2A bridge between SHADOW and UMBRA.</div>
+              <div id="w2" class="wave p off mt-2"></div>
+            </div>
+          </div>
+          <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:10px;">
+            <strong>Ochrona audio</strong>
+            <div class="card card-crimson" style="padding:12px;"><strong class="xs" style="color:#fecdd3;">EchoVoiceGuard</strong><div class="xs muted mt-2">Weryfikacja live-check (fail-closed).</div></div>
+            <div class="card card-gold" style="padding:12px;"><strong class="xs" style="color:#fde68a;">HermesLitePII</strong><div class="xs muted mt-2">Automatyczna redakcja danych wrażliwych.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SEJF UŻYTKOWNIKA -->
+      <section id="view-vault" class="view">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Sejf Użytkownika <span>USER_VAULT</span></div>
+            <div class="page-sub">Prywatna przestrzeń chroniona PIN-em (domyślnie: <strong style="color:var(--gold);">1234</strong>) oraz strażnikiem głosu <code>EchoVoiceGuard</code>.</div>
+          </div>
+        </div>
+        <div id="v-locked" class="card card-gold pin-card">
+          <div style="font-size:40px;">🔒</div>
+          <h2 class="mt-2">Sejf zablokowany</h2>
+          <input id="pin-in" class="input pin-disp" type="password" maxlength="4" placeholder="••••" />
+          <div class="keypad">
+            <button class="key" onclick="pinAdd('1')">1</button><button class="key" onclick="pinAdd('2')">2</button><button class="key" onclick="pinAdd('3')">3</button>
+            <button class="key" onclick="pinAdd('4')">4</button><button class="key" onclick="pinAdd('5')">5</button><button class="key" onclick="pinAdd('6')">6</button>
+            <button class="key" onclick="pinAdd('7')">7</button><button class="key" onclick="pinAdd('8')">8</button><button class="key" onclick="pinAdd('9')">9</button>
+            <button class="key" onclick="pinClr()">C</button><button class="key" onclick="pinAdd('0')">0</button><button class="key" onclick="pinOk()">OK</button>
+          </div>
+          <button class="btn btn-gold" style="width:100%;" onclick="pinOk()">Odblokuj</button>
+        </div>
+        <div id="v-open" class="hidden">
+          <div class="card mb-4" style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-color:rgba(16,185,129,0.5);">
+            <span style="color:#6ee7b7;font-weight:700;">🔓 Sejf otwarty • EchoVoiceGuard ACTIVE (fail-closed)</span>
+            <button class="btn btn-ghost btn-sm" onclick="setVault(false)">Zablokuj</button>
+          </div>
+          <div class="grid-3">
+            <div class="card" style="padding:16px;"><span class="badge b-umbra mb-3">Klucze A2A</span><div class="mono xs muted">SHADOW_NODE=shadow-gr<br/>UMBRA_NODE=umbra-rm<br/>HMAC_KEY=rtx-••••8a4f</div></div>
+            <div class="card" style="padding:16px;"><span class="badge b-crimson mb-3">EchoVoiceGuard</span><div class="xs muted">Stan: <strong>LIVE-CHECK OK</strong><br/>Model: AASIST • 0 anomalii.</div></div>
+            <div class="card" style="padding:16px;"><span class="badge b-gold mb-3">Notatki</span><div class="xs muted">Federacja dwóch niezależnych modeli przez mostek JSON z podpisem HMAC.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. PANEL ADMINA -->
+      <section id="view-admin" class="view">
+        <div id="adm-denied" class="card card-crimson hidden" style="padding:36px;text-align:center;">
+          <div style="font-size:38px;">⛔</div>
+          <h2 class="mt-2">Dostęp zabroniony</h2>
+          <p class="xs muted mt-2">Wymagana rola <strong>Admin</strong> oraz odblokowany Sejf (PIN: 1234).</p>
+        </div>
+        <div id="adm-body">
+          <div class="page-header">
+            <div>
+              <span class="badge b-crimson">ADMIN_VAULT</span>
+              <div class="page-title mt-2">Panel <span>Administratora</span></div>
+            </div>
+            <button class="btn btn-umbra btn-sm" onclick="syncUmbraAll()">↻ Wymuś sync obu węzłów</button>
+          </div>
+          <div class="grid-3">
+            <div class="card card-crimson" style="padding:16px;"><code style="color:var(--crimson);">shadow-gr (Grecja)</code><p class="xs muted mt-2">8 filarów • 21 person • 3 moduły. Status: <strong style="color:var(--green);">ONLINE</strong></p></div>
+            <div class="card card-umbra" style="padding:16px;"><code style="color:var(--ice);">umbra-rm (Rzym)</code><p class="xs muted mt-2">8 odpowiedników (Merkury..Justitia). Status: <strong style="color:var(--green);">ONLINE</strong></p></div>
+            <div class="card" style="padding:16px;"><code style="color:var(--gold);">Mostek A2A</code><p class="xs muted mt-2">Przesłane pakiety: <strong id="adm-pkt-count">0</strong> • Szyfrowanie: HMAC-SHA256</p></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM BAR -->
+  <nav class="bottom-nav">
+    <button class="bn-btn active" data-view="dashboard" onclick="switchView('dashboard')"><span class="ic">◈</span><span>Pulpit</span></button>
+    <button class="bn-btn" data-view="pantheon" onclick="switchView('pantheon')"><span class="ic">🏛️</span><span>SHADOW</span></button>
+    <button class="bn-btn" data-view="umbra" onclick="switchView('umbra')"><span class="ic">🦅</span><span>UMBRA</span></button>
+    <button class="bn-btn" data-view="bridge" onclick="switchView('bridge')"><span class="ic">⇄</span><span>A2A</span></button>
+    <button class="bn-btn" data-view="chat" onclick="switchView('chat')"><span class="ic">◉</span><span>Czat</span></button>
+  </nav>
+
+  <!-- DETAIL MODAL -->
+  <div id="det-modal" class="backdrop" onclick="if(event.target===this) closeDet()">
+    <div class="card modal">
+      <button class="close-x" onclick="closeDet()">×</button>
+      <div id="det-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const STATE = {
+      isSystemAdmin: false,
+      isUserVaultUnlocked: false,
+      pFilter: 'all',
+      a2aDir: 'gr2rm', // 'gr2rm' | 'rm2gr'
+      a2aBusy: false,
+      packetCount: 0,
+      trLive: false,
+      trSec: 0,
+      trInt: null,
+      trIdx: 0,
+    };
+
+    const PANTHEON = [
+      // 8 Pillars
+      { name: 'AGORA', greek: 'Ἀγορά', kind: 'pillar', pillar: 'AGORA', role: 'Rozmowa / plac zgromadzeń', surface: 'TILE', scope: 'PUBLIC' },
+      { name: 'AREOPAG', greek: 'Ἄρειος πάγος', kind: 'pillar', pillar: 'AREOPAG', role: 'Decyzje / sąd / strategia', surface: 'TILE', scope: 'PUBLIC' },
+      { name: 'ARCHEION', greek: 'Ἀρχεῖον', kind: 'pillar', pillar: 'ARCHEION', role: 'Ewolucja / archiwum', surface: 'TILE', scope: 'ADMIN_VAULT' },
+      { name: 'ARGOS', greek: 'Ἄργος', kind: 'pillar', pillar: 'ARGOS', role: 'Wywiad / obserwacja', surface: 'TILE', scope: 'PUBLIC' },
+      { name: 'HADES', greek: 'ᾍδης', kind: 'pillar', pillar: 'HADES', role: 'Mining / podziemia', surface: 'TILE', scope: 'USER_VAULT' },
+      { name: 'KENTRON', greek: 'Κέντρον', kind: 'pillar', pillar: 'KENTRON', role: 'Audyt / środek', surface: 'TILE', scope: 'ADMIN_VAULT' },
+      { name: 'MOUSEION', greek: 'Μουσεῖον', kind: 'pillar', pillar: 'MOUSEION', role: 'Media / świątynia Muz', surface: 'TILE', scope: 'PUBLIC' },
+      { name: 'OIKOS', greek: 'Οἶκος', kind: 'pillar', pillar: 'OIKOS', role: 'Dom / gospodarstwo', surface: 'TILE', scope: 'PUBLIC' },
+      // 21 Personas
+      { name: 'Peitho', greek: 'Πειθώ', kind: 'persona', pillar: 'AGORA', role: 'Rozmowa / perswazja / negocjacje', surface: 'TILE', scope: 'PUBLIC' },
+      { name: 'Temida', greek: 'Θέμις', kind: 'persona', pillar: 'AREOPAG', role: 'Decyzje / ocena / werdykt', surface: 'TILE', scope: 'PUBLIC' },
+      { name: 'Nemezis', greek: 'Νέμεσις', kind: 'persona', pillar: 'AREOPAG', role: 'Kontra / adwokat diabła / konsekwencje', surface: 'BACKGROUND', scope: 'PUBLIC' },
+      { name: 'Hermes', greek: 'Ἑρμῆς', kind: 'persona', pillar: 'ARCHEION', role: 'Domyślny / ewolucja / routing A2A', surface: 'BACKGROUND', scope: 'PUBLIC' },
+      { name: 'Hefajstos', greek: 'Ἥφαιστος', kind: 'persona', pillar: 'ARCHEION', role: 'Ewolucja ekosystemu, weryfikacja modułów', surface: 'BACKGROUND', scope: 'ADMIN_VAULT' },
+      { name: 'Argos', greek: 'Ἄργος', kind: 'persona', pillar: 'ARGOS', role: 'Wywiad / OSINT', surface: 'BACKGROUND', scope: 'PUBLIC' },
+      { name: 'Panoptes', greek: 'Πανόπτης', kind: 'persona', pillar: 'ARGOS', role: 'OSINT', surface: 'BACKGROUND', scope: 'PUBLIC' },
+      { name: 'Sybilla', greek: 'Σίβυλλα', kind: 'persona', pillar: 'ARGOS', role: 'Kontrwywiad', surface: 'BACKGROUND', scope: 'ADMIN_VAULT' },
+      { name: 'Metis', greek: 'Μῆτις', kind: 'persona', pillar: 'ARGOS', role: 'Nasłuch', surface: 'BACKGROUND', scope: 'PUBLIC' },
+      { name: 'Ossa', greek: 'Ὄσσα', kind: 'persona', pillar: 'ARGOS', role: 'Nasłuch / pogłoska, wieści', surface: 'BACKGROUND', scope: 'PUBLIC' },
+      { name: 'Ortos', greek: 'Ὄρθος', kind: 'persona', pillar: 'ARGOS (EGIDA)', role: 'Prompt injection / jailbreak (zastąpił duplikat Cerbera)', surface: 'BACKGROUND', scope: 'ADMIN_VAULT' },
+      { name: 'Apate', greek: 'Ἀπάτη', kind: 'persona', pillar: 'ARGOS (EGIDA)', role: 'Canary strikes', surface: 'BACKGROUND', scope: 'ADMIN_VAULT' },
+      { name: 'Pluton', greek: 'Πλούτων', kind: 'persona', pillar: 'HADES', role: 'Zyski', surface: 'TILE', scope: 'USER_VAULT' },
+      { name: 'Charon', greek: 'Χάρων', kind: 'persona', pillar: 'HADES', role: 'Portfel', surface: 'TILE', scope: 'USER_VAULT' },
+      { name: 'Cerberus', greek: 'Κέρβερος', kind: 'persona', pillar: 'HADES', role: 'Bezpieczeństwo', surface: 'BACKGROUND', scope: 'USER_VAULT' },
+      { name: 'Morpheus', greek: 'Μορφεύς', kind: 'persona', pillar: 'HADES', role: 'Hashrate / workery', surface: 'TILE', scope: 'USER_VAULT' },
+      { name: 'Persefona', greek: 'Περσεφόνη', kind: 'persona', pillar: 'HADES', role: 'Staking / nagrody', surface: 'TILE', scope: 'USER_VAULT' },
+      { name: 'Hekate', greek: 'Ἑκάτη', kind: 'persona', pillar: 'HADES', role: 'Rynek / research', surface: 'BACKGROUND', scope: 'PUBLIC' },
+      { name: 'Echo', greek: 'Ἠχώ', kind: 'persona', pillar: 'KENTRON', role: 'Audyt logów / zdarzeń', surface: 'BACKGROUND', scope: 'ADMIN_VAULT' },
+      { name: 'Dedal', greek: 'Δαίδαλος', kind: 'persona', pillar: 'MOUSEION', role: 'Obrazy / wideo / dźwięk', surface: 'TILE', scope: 'PUBLIC' },
+      { name: 'Hestia', greek: 'Ἑστία', kind: 'persona', pillar: 'OIKOS', role: 'Dom / smart home / rutyny', surface: 'TILE', scope: 'PUBLIC' },
+      // 3 Technical Modules
+      { name: 'HermesLitePII', greek: 'Moduł', kind: 'module', pillar: 'ARCHEION', role: 'Redakcja PII: PESEL / IBAN / SECRET', surface: 'BACKGROUND', scope: 'PUBLIC' },
+      { name: 'EchoVoiceGuard', greek: 'Moduł', kind: 'module', pillar: 'KENTRON', role: 'Strażnik głosu w sejfie (AASIST live-check, fail-closed)', surface: 'BACKGROUND', scope: 'USER_VAULT' },
+      { name: 'EgidaShield', greek: 'Αἰγίς', kind: 'module', pillar: 'ARGOS', role: 'Tarcza kontrwywiadu: Ortos + Apate', surface: 'BACKGROUND', scope: 'ADMIN_VAULT' },
+    ];
+
+    const UMBRA_PANTHEON = [
+      { name: 'Merkury', gr: 'Hermes', role: 'Domyślny / komunikacja / routing A2A / ewolucja', status: 'ONLINE' },
+      { name: 'Janus', gr: 'Archeion', role: 'Przejścia, archiwum i kontrola stanów / bramek PII', status: 'ONLINE' },
+      { name: 'Terminus', gr: 'Ortos (EGIDA)', role: 'Granice systemu, ochrona przed prompt injection / jailbreak', status: 'ONLINE' },
+      { name: 'Fraus', gr: 'Apate', role: 'Canary strikes / pułapki weryfikujące uczciwość modelu', status: 'GOTOWY' },
+      { name: 'Fama', gr: 'Ossa', role: 'Nasłuch, wieści, OSINT oraz rejestr zdarzeń sieci', status: 'ONLINE' },
+      { name: 'Moneta', gr: 'Pluton / Charon', role: 'Finanse, zyski, portfel i rozliczenia', status: 'SYNCHRONIZACJA' },
+      { name: 'Wulkan', gr: 'Hefajstos', role: 'Kuźnia modułów, kompilacja i weryfikacja poprawek', status: 'GOTOWY' },
+      { name: 'Justitia', gr: 'Temida', role: 'Ocena, werdykt, sąd i arbitraż między węzłami', status: 'ONLINE' },
+    ];
+
+    const SCENARIOS = [
+      { dir: 'gr2rm', gr: 'Hermes', rm: 'Merkury', type: 'A2A_SYNC_TASK', payload: '{"action":"heartbeat","nodes":["shadow-gr","umbra-rm"]}' },
+      { dir: 'rm2gr', gr: 'Ortos', rm: 'Terminus', type: 'PII_REDACT_CHECK', payload: '{"scan":"prompt_injection_check","risk":"low"}' },
+      { dir: 'gr2rm', gr: 'Temida', rm: 'Justitia', type: 'VERDICT_REQUEST', payload: '{"topic":"model_output_consensus","confidence":0.94}' },
+      { dir: 'rm2gr', gr: 'Apate', rm: 'Fraus', type: 'CANARY_ALERT', payload: '{"canary_id":"CN-204","result":"CLEAN"}' },
+    ];
+
+    const SAMPLES = [
+      { pl: 'Uruchamiam mostek A2A między SHADOW i UMBRA.', en: 'Initializing A2A bridge between SHADOW and UMBRA.', de: 'Starte die A2A-Brücke zwischen SHADOW und UMBRA.' },
+      { pl: 'Terminus i Ortos potwierdzili czystość promptu.', en: 'Terminus and Ortos confirmed the prompt is clean.', de: 'Terminus und Ortos haben bestätigt, dass der Prompt sauber ist.' },
+      { pl: 'Merkury zsynchronizował stan z Hermesem.', en: 'Mercury synchronized state with Hermes.', de: 'Merkur hat den Status mit Hermes synchronisiert.' },
+    ];
+
+    function toast(msg, cls = 'umbra') {
+      const el = document.createElement('div');
+      el.className = `toast ${cls}`;
+      el.textContent = msg;
+      document.getElementById('toasts').appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 3000);
+    }
+
+    /* ========= BACKGROUND ========= */
+    function triggerBgUpload() { document.getElementById('bg-file-input').click(); }
+    function handleBgUpload(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        document.documentElement.style.setProperty('--bg-image', `url('${ev.target.result}')`);
+        try { localStorage.setItem('shadow_umbra_bg', ev.target.result); } catch (_) {}
+        toast(`Załadowano tło: ${f.name}`, 'green');
+      };
+      r.readAsDataURL(f);
+    }
+    function setOverlayOpacity(val) {
+      document.documentElement.style.setProperty('--overlay-opacity', (Number(val) / 100).toFixed(2));
+      document.getElementById('opacity-val').textContent = `${val}%`;
+      try { localStorage.setItem('shadow_umbra_opacity', val); } catch (_) {}
+    }
+    function resetBg() {
+      document.documentElement.style.setProperty('--bg-image', 'none');
+      try { localStorage.removeItem('shadow_umbra_bg'); } catch (_) {}
+      document.getElementById('opacity-slider').value = 64;
+      setOverlayOpacity(64);
+      toast('Przywrócono domyślne tło SHADOW × UMBRA.', 'gold');
+    }
+    function loadSavedBg() {
+      try {
+        const bg = localStorage.getItem('shadow_umbra_bg');
+        if (bg) document.documentElement.style.setProperty('--bg-image', `url('${bg}')`);
+        const op = localStorage.getItem('shadow_umbra_opacity');
+        if (op) { document.getElementById('opacity-slider').value = op; setOverlayOpacity(op); }
+      } catch (_) {}
+    }
+
+    /* ========= NAV & PERMS ========= */
+    function toggleSidebar(force) {
+      const sb = document.getElementById('sidebar'), ov = document.getElementById('sidebar-overlay');
+      const open = force !== undefined ? force : !sb.classList.contains('open');
+      sb.classList.toggle('open', open); ov.classList.toggle('open', open);
+    }
+    function switchView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${id}`).classList.add('active');
+      document.querySelectorAll('.nav-btn, .bn-btn').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+      if (window.innerWidth <= 960) toggleSidebar(false);
+    }
+    function syncPerms() {
+      const adm = STATE.isSystemAdmin && STATE.isUserVaultUnlocked;
+      document.getElementById('role-label').textContent = STATE.isSystemAdmin ? 'Admin' : 'Użytkownik';
+      document.getElementById('role-dot').style.background = STATE.isSystemAdmin ? 'var(--crimson)' : 'var(--ice)';
+      document.getElementById('vault-icon').textContent = STATE.isUserVaultUnlocked ? '🔓' : '🔒';
+      document.getElementById('vault-text').textContent = STATE.isUserVaultUnlocked ? 'Sejf OK' : 'Sejf';
+      document.getElementById('nav-admin').classList.toggle('hidden', !adm);
+      document.getElementById('v-locked').classList.toggle('hidden', STATE.isUserVaultUnlocked);
+      document.getElementById('v-open').classList.toggle('hidden', !STATE.isUserVaultUnlocked);
+      document.getElementById('adm-denied').classList.toggle('hidden', adm);
+      document.getElementById('adm-body').classList.toggle('hidden', !adm);
+    }
+    function toggleRole() {
+      STATE.isSystemAdmin = !STATE.isSystemAdmin; syncPerms();
+      toast(STATE.isSystemAdmin ? 'Rola Admin aktywna (odblokuj Sejf PIN: 1234).' : 'Rola Użytkownik.', STATE.isSystemAdmin ? 'gold' : 'umbra');
+    }
+    function handleTopVaultClick() { STATE.isUserVaultUnlocked ? setVault(false) : switchView('vault'); }
+    function setVault(v) { STATE.isUserVaultUnlocked = v; syncPerms(); toast(v ? 'Sejf otwarty.' : 'Sejf zablokowany.', v ? 'green' : 'gold'); }
+    function pinAdd(d) { const i = document.getElementById('pin-in'); if (i.value.length < 4) i.value += d; }
+    function pinClr() { document.getElementById('pin-in').value = ''; }
+    function pinOk() {
+      const i = document.getElementById('pin-in');
+      if (i.value === '1234') { i.value = ''; setVault(true); }
+      else { i.value = ''; toast('Błędny PIN (domyślny: 1234)', 'crimson'); }
+    }
+
+    /* ========= RENDER SHADOW & UMBRA ========= */
+    function setPFilter(f) {
+      STATE.pFilter = f;
+      document.querySelectorAll('#p-filters .pill').forEach(p => p.classList.toggle('active', p.dataset.f === f));
+      renderPantheon();
+    }
+    function renderPantheon() {
+      const q = (document.getElementById('p-search').value || '').toLowerCase();
+      const list = PANTHEON.filter(i => (STATE.pFilter === 'all' || i.kind === STATE.pFilter) &&
+        (!q || i.name.toLowerCase().includes(q) || i.role.toLowerCase().includes(q) || i.pillar.toLowerCase().includes(q)));
+      document.getElementById('pantheon-grid').innerHTML = list.map(i => {
+        const cls = i.kind === 'pillar' ? 'card-gold' : i.kind === 'module' ? 'card-crimson' : '';
+        const bCls = i.kind === 'pillar' ? 'b-gold' : i.kind === 'module' ? 'b-crimson' : 'b-violet';
+        const lbl = i.kind === 'pillar' ? 'Filar' : i.kind === 'module' ? 'Moduł' : 'Persona';
+        return `<div class="card ${cls} entity-card" onclick="openDet('${i.name}','shadow')">
+          <div class="entity-head"><span class="entity-name">${i.name}</span><span class="entity-sub">${i.greek}</span></div>
+          <div class="entity-role">${i.role}</div>
+          <div class="entity-meta"><span class="badge ${bCls}">${lbl}</span><span class="badge b-silver">${i.pillar}</span></div>
+        </div>`;
+      }).join('');
+    }
+    function statusBadge(s) {
+      if (s === 'ONLINE') return `<span class="badge b-green">● ONLINE</span>`;
+      if (s === 'GOTOWY') return `<span class="badge b-umbra">● GOTOWY</span>`;
+      return `<span class="badge b-gold">↻ ${s}</span>`;
+    }
+    function renderUmbra() {
+      document.getElementById('umbra-grid').innerHTML = UMBRA_PANTHEON.map(u => `
+        <div class="card card-umbra entity-card" onclick="openDet('${u.name}','umbra')">
+          <div class="entity-head"><span class="entity-name">${u.name}</span>${statusBadge(u.status)}</div>
+          <div class="entity-sub rm">odp. SHADOW: ${u.gr}</div>
+          <div class="entity-role">${u.role}</div>
+          <div class="entity-meta"><span class="badge b-umbra">umbra-rm</span><span class="badge b-silver">1:1 ↔ ${u.gr}</span></div>
+        </div>
+      `).join('');
+      document.getElementById('umbra-map-body').innerHTML = UMBRA_PANTHEON.map(u => `
+        <tr>
+          <td style="color:var(--ice);font-weight:700;">${u.name}</td>
+          <td style="color:#fde68a;font-weight:700;">${u.gr}</td>
+          <td class="muted">${u.role}</td>
+          <td>${statusBadge(u.status)}</td>
+        </tr>
+      `).join('');
+    }
+    function syncUmbraAll() {
+      UMBRA_PANTHEON.forEach(u => { u.status = 'ONLINE'; });
+      renderUmbra();
+      toast('Wszystkie 8 agentów umbra-rm zsynchronizowane (ONLINE).', 'green');
+    }
+    function openDet(name, node) {
+      const i = node === 'umbra'
+        ? UMBRA_PANTHEON.find(x => x.name === name)
+        : PANTHEON.find(x => x.name === name);
+      if (!i) return;
+      document.getElementById('det-body').innerHTML = node === 'umbra'
+        ? `<span class="badge b-umbra">UMBRA • umbra-rm</span><h2 style="font-size:26px;margin:8px 0 4px;">${i.name}</h2><div class="xs" style="color:var(--ice);margin-bottom:12px;">Odpowiednik grecki: <strong>${i.gr}</strong></div><p style="font-size:14px;line-height:1.55;color:#e2e8f0;margin-bottom:14px;">${i.role}</p>${statusBadge(i.status)}`
+        : `<span class="badge b-crimson">SHADOW • shadow-gr</span><h2 style="font-size:26px;margin:8px 0 2px;">${i.name}</h2><div style="color:#fde68a;font-style:italic;margin-bottom:12px;">${i.greek}</div><p style="font-size:14px;line-height:1.55;color:#e2e8f0;margin-bottom:14px;">${i.role}</p><span class="badge b-gold">${i.pillar}</span> <span class="badge b-violet">${i.scope}</span>`;
+      document.getElementById('det-modal').classList.add('open');
+    }
+    function closeDet() { document.getElementById('det-modal').classList.remove('open'); }
+
+    /* ========= A2A BRIDGE SIMULATION ========= */
+    function initA2ASelects() {
+      document.getElementById('a2a-gr-sel').innerHTML = PANTHEON.filter(p => p.kind === 'persona')
+        .map(p => `<option value="${p.name}" ${p.name === 'Hermes' ? 'selected' : ''}>${p.name} (${p.pillar})</option>`).join('');
+      document.getElementById('a2a-rm-sel').innerHTML = UMBRA_PANTHEON
+        .map(u => `<option value="${u.name}" ${u.name === 'Merkury' ? 'selected' : ''}>${u.name} (odp. ${u.gr})</option>`).join('');
+      syncA2ALabels();
+    }
+    function syncA2ALabels() {
+      document.getElementById('a2a-gr-label').textContent = document.getElementById('a2a-gr-sel').value;
+      document.getElementById('a2a-rm-label').textContent = document.getElementById('a2a-rm-sel').value;
+      const lbl = STATE.a2aDir === 'gr2rm' ? 'SHADOW → UMBRA' : 'UMBRA → SHADOW';
+      document.getElementById('a2a-dir-btn').textContent = lbl;
+      document.getElementById('a2a-dir-badge').textContent = lbl;
+      document.getElementById('a2a-dir-badge').className = `badge ${STATE.a2aDir === 'gr2rm' ? 'b-crimson' : 'b-umbra'}`;
+    }
+    function toggleA2ADir() { STATE.a2aDir = STATE.a2aDir === 'gr2rm' ? 'rm2gr' : 'gr2rm'; syncA2ALabels(); }
+    function runScenario(idx) {
+      const s = SCENARIOS[idx];
+      STATE.a2aDir = s.dir;
+      document.getElementById('a2a-gr-sel').value = s.gr;
+      document.getElementById('a2a-rm-sel').value = s.rm;
+      document.getElementById('a2a-type-sel').value = s.type;
+      document.getElementById('a2a-payload').value = s.payload;
+      syncA2ALabels();
+      sendA2APacket();
+    }
+    function sendA2APacket() {
+      if (STATE.a2aBusy) return;
+      STATE.a2aBusy = true;
+      const gr = document.getElementById('a2a-gr-sel').value;
+      const rm = document.getElementById('a2a-rm-sel').value;
+      const type = document.getElementById('a2a-type-sel').value;
+      const rawPayload = document.getElementById('a2a-payload').value.trim() || '{}';
+      const from = STATE.a2aDir === 'gr2rm' ? `shadow-gr:${gr}` : `umbra-rm:${rm}`;
+      const to = STATE.a2aDir === 'gr2rm' ? `umbra-rm:${rm}` : `shadow-gr:${gr}`;
+      const pktId = `A2A-${Math.floor(1000 + Math.random() * 9000)}`;
+      const latency = Math.floor(18 + Math.random() * 44);
+      const stepEls = Array.from(document.querySelectorAll('#a2a-steps .step-chip'));
+      stepEls.forEach(el => { el.className = 'step-chip'; });
+
+      const pkt = document.getElementById('a2a-packet');
+      pkt.className = 'a2a-packet';
+      void pkt.offsetWidth;
+
+      const stageMsgs = [
+        'Kolejkowanie pakietu...',
+        'Szyfrowanie (EgidaShield / Terminus)...',
+        'Redakcja PII (HermesLitePII)...',
+        `Przesył ${from} ──► ${to}...`,
+        `Przetwarzanie w węźle ${to.split(':')[0]}...`,
+        `Potwierdzenie ACK 200 (${latency} ms)`
+      ];
+      stageMsgs.forEach((m, i) => {
+        setTimeout(() => {
+          document.getElementById('a2a-status-text').textContent = m;
+          if (i > 0) stepEls[i - 1].className = 'step-chip done';
+          stepEls[i].className = 'step-chip active';
+          if (i === 3) pkt.className = `a2a-packet ${STATE.a2aDir === 'gr2rm' ? 'go-right' : 'go-left'}`;
+          if (i === 5) {
+            stepEls[i].className = 'step-chip done';
+            appendA2ALog(pktId, from, to, type, latency, rawPayload);
+            STATE.packetCount++;
+            document.getElementById('kpi-packets').textContent = STATE.packetCount;
+            document.getElementById('adm-pkt-count').textContent = STATE.packetCount;
+            STATE.a2aBusy = false;
+            toast(`Pakiet ${pktId} dostarczony (ACK 200, ${latency} ms)`, 'green');
+          }
+        }, i * 320);
+      });
+    }
+    function appendA2ALog(id, from, to, type, ms, payload) {
+      const box = document.getElementById('a2a-log');
+      if (STATE.packetCount === 0) box.innerHTML = '';
+      const time = new Date().toTimeString().slice(0, 8);
+      const isGr = from.startsWith('shadow-gr');
+      const resp = JSON.stringify({
+        packet_id: id,
+        route: `${from} -> ${to}`,
+        type,
+        status: 'ACK 200',
+        latency_ms: ms,
+        hmac: 'SHA256:OK',
+        payload_echo: payload.slice(0, 120)
+      }, null, 2);
+      const d = document.createElement('div');
+      d.className = `log-entry ${isGr ? 'gr' : ''}`;
+      d.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;">
+          <span><span class="muted">[${time}]</span> <strong>${id}</strong> • <code>${from} ──► ${to}</code></span>
+          <span class="badge b-green">ACK 200 • ${ms} ms</span>
+        </div>
+        <div class="log-json">${resp}</div>`;
+      box.prepend(d);
+    }
+    function clearA2ALogs() {
+      STATE.packetCount = 0;
+      document.getElementById('kpi-packets').textContent = '0';
+      document.getElementById('adm-pkt-count').textContent = '0';
+      document.getElementById('a2a-log').innerHTML = '<div class="muted">Logi wyczyszczone. Gotowy do nowej transmisji A2A.</div>';
+    }
+
+    /* ========= CHAT ========= */
+    function addMsg(u, html, tools = [], isRm = false) {
+      const b = document.getElementById('chat-msgs');
+      const d = document.createElement('div');
+      d.className = `msg ${u ? 'msg-u' : `msg-a ${isRm ? 'rm' : ''}`}`;
+      d.innerHTML = (tools.length ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">${tools.map(t => `<span class="badge ${isRm ? 'b-umbra' : 'b-crimson'}">⚙ ${t}</span>`).join('')}</div>` : '') + html;
+      b.appendChild(d); b.scrollTop = b.scrollHeight;
+    }
+    function quickPrompt(t) { document.getElementById('chat-in').value = t; sendChat(new Event('submit')); }
+    function sendChat(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chat-in'), q = inp.value.trim(); if (!q) return;
+      const persona = document.getElementById('chat-persona').value;
+      const isRm = persona.startsWith('umbra-rm');
+      addMsg(true, q); inp.value = '';
+      setTimeout(() => {
+        const l = q.toLowerCase();
+        if (l.includes('a2a') || l.includes('sync')) addMsg(false, `<strong>${persona}</strong>: Mostek A2A aktywny. Oba węzły zsynchronizowane (32 ms).`, [persona, 'A2A_SYNC_TASK'], isRm);
+        else if (l.includes('jailbreak') || l.includes('ortos') || l.includes('terminus')) addMsg(false, `<strong>${persona}</strong>: Skan bezpieczeństwa czysty (0 zagrożeń).`, [isRm ? 'Terminus' : 'Ortos', 'EgidaShield'], isRm);
+        else if (l.includes('pesel') || l.includes('iban')) addMsg(false, `<strong>${persona}</strong>: Wrażliwe pola zostały zredagowane przed transmisją.`, ['HermesLitePII', isRm ? 'Janus' : 'Hermes'], isRm);
+        else if (l.includes('werdykt') || l.includes('temida') || l.includes('justitia')) addMsg(false, `<strong>${persona}</strong>: Konsensus osiągnięty (zgodność 94%).`, [isRm ? 'Justitia' : 'Temida'], isRm);
+        else addMsg(false, `<strong>${persona}</strong>: Odebrano i przetworzono w kontekście węzła <code>${isRm ? 'umbra-rm' : 'shadow-gr'}</code>.`, [persona], isRm);
+      }, 280);
+    }
+    function resetChat() {
+      document.getElementById('chat-msgs').innerHTML = '';
+      addMsg(false, 'Witaj w czacie <strong>SHADOW × UMBRA</strong>. Wybierz personę z listy powyżej i wyślij polecenie.');
+    }
+
+    /* ========= TRANSLATOR ========= */
+    function initWaves() {
+      ['w1', 'w2'].forEach(id => {
+        document.getElementById(id).innerHTML = Array.from({ length: 18 }, (_, i) =>
+          `<div class="bar" style="animation-delay:${(i * 0.08).toFixed(2)}s"></div>`).join('');
+      });
+    }
+    function updTrText() {
+      const s = SAMPLES[STATE.trIdx % SAMPLES.length];
+      document.getElementById('tr-src-txt').textContent = s[document.getElementById('tr-src').value];
+      document.getElementById('tr-dst-txt').textContent = s[document.getElementById('tr-dst').value];
+    }
+    function swapTr() { const a = document.getElementById('tr-src'), b = document.getElementById('tr-dst'); [a.value, b.value] = [b.value, a.value]; updTrText(); }
+    function nextTrSample() { STATE.trIdx++; updTrText(); }
+    function toggleTr() {
+      STATE.trLive = !STATE.trLive;
+      document.getElementById('w1').classList.toggle('off', !STATE.trLive);
+      document.getElementById('w2').classList.toggle('off', !STATE.trLive);
+      document.getElementById('tr-dot').style.background = STATE.trLive ? 'var(--green)' : 'var(--gold)';
+      document.getElementById('tr-state').textContent = STATE.trLive ? 'Na żywo' : 'Pauza';
+      if (STATE.trLive) STATE.trInt = setInterval(() => {
+        STATE.trSec++;
+        document.getElementById('tr-time').textContent = [Math.floor(STATE.trSec / 3600), Math.floor((STATE.trSec % 3600) / 60), STATE.trSec % 60].map(v => String(v).padStart(2, '0')).join(':');
+      }, 1000);
+      else clearInterval(STATE.trInt);
+    }
+    function stopTr() {
+      STATE.trLive = false; clearInterval(STATE.trInt); STATE.trSec = 0;
+      document.getElementById('tr-time').textContent = '00:00:00';
+      document.getElementById('w1').classList.add('off'); document.getElementById('w2').classList.add('off');
+      document.getElementById('tr-dot').style.background = 'var(--dim)'; document.getElementById('tr-state').textContent = 'Gotowy';
+    }
+
+    window.onload = function () {
+      loadSavedBg();
+      renderPantheon();
+      renderUmbra();
+      initA2ASelects();
+      initWaves();
+      resetChat();
+      syncPerms();
+    };
+  </script>
+</body>
+</html>
