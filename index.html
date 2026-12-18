@@ -609,6 +609,39 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+<script>
+(function () {
+  function openShadowAI(e) {
+    var aiSection = document.getElementById("shadowAiSection");
+    var mainShop = document.getElementById("top");
+    if (!aiSection) {
+      alert("Brak bloku #shadowAiSection w index.html!");
+      return;
+    }
+    if (e) e.preventDefault();
+    if (mainShop) mainShop.style.display = "none";
+    aiSection.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function closeShadowAI() {
+    var aiSection = document.getElementById("shadowAiSection");
+    var mainShop = document.getElementById("top");
+    if (aiSection) aiSection.style.display = "none";
+    if (mainShop) mainShop.style.display = "";
+  }
+
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest('#navShadowAi, a[href="#shadow-ai"], .ai-button');
+    if (link) openShadowAI(e);
+    if (e.target.closest("#closeShadowAi")) closeShadowAI();
+    var navBack = e.target.closest('.navigation a[href^="#"]');
+    if (navBack && navBack.getAttribute("href") !== "#shadow-ai") closeShadowAI();
+  });
+
+  if (window.location.hash === "#shadow-ai") openShadowAI();
+})();
+</script>
 </body>
 </html>
 
