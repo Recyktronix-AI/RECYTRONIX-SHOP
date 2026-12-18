@@ -126,7 +126,6 @@
   <a href="#shadow-ai" id="navShadowAi" data-i18n="navAi">RECYKTRONIX AI</a><a href="faq.html" data-i18n="navHelp">Pomoc</a><a href="#contact" data-i18n="navContact">Kontakt</a>
 </nav>
 
-
 <div class="ship-bar">
   <span class="ship-ico">📍</span>
   <span class="ship-lbl" data-i18n="shipFromLbl">Wysyłka z</span>
@@ -147,12 +146,11 @@
     src="shadow-ai-app.html"
     title="SHADOW x UMBRA AI"
     style="width:100%; height:calc(100vh - 140px); min-height:680px; border:none; display:block;"
-      allow="clipboard-write"
+    allow="clipboard-write"
   ></iframe>
 </section>
 
 <main class="container" id="top">
-
   <section class="hero">
     <div class="hero-copy">
       <div class="eyebrow" data-i18n="heroEyebrow">TECHNOLOGY • QUALITY • TRUST</div>
@@ -182,7 +180,6 @@
           <a href="https://t.me/BetaTester91" target="_blank" class="ai-bot-link">👑 Shadow AI — @BetaTester91</a>
         </div>
         <a href="#shadow-ai" class="ai-button" id="sidebarShadowAi">Otwórz Shadow AI →</a>
-
       </div>
       <button type="button" id="openListing" class="listing-open-btn" data-i18n="addListing">＋ Dodaj ogłoszenie</button>
     </aside>
@@ -197,10 +194,9 @@
       </div>
       <div id="newArrivals">
       <div class="condition-tabs" id="conditionTabs">
-        
         <button class="cond-tab" data-cond="new">Nowe</button>
         <button class="cond-tab" data-cond="used">Używane / Refurbished</button>
-        <button class="cond-tab add-listing" id="openListing" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1a1206;border-color:transparent">➕ Dodaj ogłoszenie</button>
+        <button class="cond-tab add-listing" id="openListingTab" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1a1206;border-color:transparent">➕ Dodaj ogłoszenie</button>
       </div>
       </div>
       <div class="product-grid" id="productGrid"></div>
@@ -208,7 +204,6 @@
     </section>
   </section>
 
-  
   <section class="info-section" id="help" style="text-align:center">
     <h2 data-i18n="helpTitle">RECYKTRONIX – technologia w jednym miejscu</h2>
     <p data-i18n="helpDesc">Zapoznaj się z naszą ofertą i skontaktuj się z nami, jeśli potrzebujesz pomocy w wyborze produktu.</p>
@@ -256,7 +251,7 @@
           <a href="https://t.me/BetaTester91" target="_blank" class="payment-link" data-i18n="payViaTelegram">📩 Get payment details on Telegram</a>
         </div>
       </div>
-         <div class="payment-method">
+      <div class="payment-method">
         <h3>₿ Crypto</h3>
         <p data-i18n="payCryptoDesc">Kryptowaluty akceptowane — wyślij na dowolny z poniższych adresów</p>
         <p class="payment-info"><span class="pay-label">Bitcoin (BTC):</span> <span class="pay-val">bc1q7z4kfsr2kd4apptktt7vw99wfhc6we2uxvd7hk</span></p>
@@ -282,13 +277,9 @@
     <p id="newsletterMsg" class="newsletter-msg"></p>
   </section>
 
-    
-    <section class="info-section" id="partnerzy">
-    <div style="display:flex;justify-content:center">
-</div>
+  <section class="info-section" id="partnerzy">
+    <div style="display:flex;justify-content:center"></div>
   </section>
-
-  
 </main>
 
 <footer id="contact">
@@ -456,194 +447,4 @@
       <button type="button" id="tabRegister" class="auth-tab" data-i18n="authRegisterTab">Rejestracja</button>
     </div>
     <form id="authForm" class="auth-form">
-      <input id="authName" type="text" placeholder="Imię i nazwisko" autocomplete="name" style="display:none">
-      <input id="authEmail" type="email" placeholder="E-mail" required autocomplete="email">
-      <input id="authPassword" type="password" placeholder="Hasło (min. 6 znaków)" required minlength="6" autocomplete="current-password">
-      <div id="authError" class="auth-error"></div>
-      <button type="submit" id="authSubmit" class="checkout-btn">Zaloguj się</button>
-    </form>
-    <p class="auth-note" data-i18n="authNote">Konto daje rabat −5% i historię zamówień.</p>
-  </div>
-</div>
-
-<!-- Account Modal -->
-<div id="accountModal" class="cart-modal" style="display:none">
-  <div class="cart-content auth-content">
-    <div class="cart-header">
-      <h3 data-i18n="accountTitle">Konto</h3>
-      <button id="closeAccount" class="cart-close">×</button>
-    </div>
-    <div id="accountBody" class="account-body"></div>
-  </div>
-</div>
-
-<!-- User Listing Modal -->
-<div id="listingModal" class="cart-modal" style="display:none">
-  <div class="cart-content auth-content listing-modal-content">
-    <div class="cart-header">
-      <h3 data-i18n="lstTitle">Dodaj ogłoszenie</h3>
-      <button id="closeListing" class="cart-close">×</button>
-    </div>
-    <div class="auth-form">
-      <input type="file" id="userListingPhoto" accept="image/*">
-      <img id="userListingPreview" alt="Podgląd" style="display:none;max-width:160px;border-radius:8px;margin:0 auto">
-      <input type="text" id="userListingName" data-i18n-ph="lstNamePh" placeholder="Nazwa (AI może zaproponować)">
-      <div class="form-row">
-        <select id="userListingCategory"></select>
-        <select id="userListingCondition">
-          <option value="new">New</option>
-          <option value="used">Used / Refurbished</option>
-        </select>
-      </div>
-      <button type="button" id="userListingAiBtn" class="pay-toggle" data-i18n="lstAi">✨ AI: wycena + opis</button>
-      <div id="userListingAiBox" class="listing-ai-result" style="display:none">
-        <p data-i18n="lstAgreeQ">Czy zgadzasz się z wyceną AI?</p>
-        <div class="lst-ai-actions">
-          <button type="button" id="userListingAccept" class="pay-toggle" data-i18n="lstYes">✓ Tak, zgadzam się</button>
-          <button type="button" id="userListingEdit" class="pay-toggle" data-i18n="lstEdit">✎ Edytuj ręcznie</button>
-        </div>
-      </div>
-      <input type="number" id="userListingPrice" data-i18n-ph="lstPricePh" placeholder="Cena EUR" step="0.01" min="0">
-      <textarea id="userListingDesc" data-i18n-ph="lstDescPh" placeholder="Opis" rows="3"></textarea>
-      <button type="button" id="userListingPublish" class="checkout-btn" data-i18n="lstPublish">Opublikuj ogłoszenie</button>
-    </div>
-    <p class="auth-note" id="userListingMsg"></p>
-  </div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<!-- RODO Consent Modal -->
-<div id="rodoModal" class="rodo-modal" style="display:none">
-  <div class="rodo-content">
-    <h3 data-i18n="rodoTitle">RODO - Zgoda na przetwarzanie danych</h3>
-    <p data-i18n="rodoAdmin">Administratorem danych osobowych jest RECYKTRONIX z siedzibą w Polsce.</p>
-    <p data-i18n="rodoPurpose">Przetwarzamy dane w celu realizacji zamówień, obsługi zapytań i marketingu.</p>
-    <p data-i18n="rodoRights">Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz sprzeciwu.</p>
-    <p><span data-i18n="rodoL4a">Szczegóły w</span> <a href="legal/privacy-policy.html" target="_blank"><span data-i18n="rodoPrivacy">Polityce prywatności</span></a>.</p>
-    <div class="rodo-buttons">
-      <button id="acceptRodo" class="rodo-accept" data-i18n="rodoAccept">Akceptuję</button>
-      <button id="declineRodo" class="rodo-decline" data-i18n="rodoDecline">Odrzuć</button>
-    </div>
-  </div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="script.js?v=38"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="supabase-config.js"></script>
-<script src="auth.js"></script>
-<script src="listing-ai.js"></script>
-<script src="comments.js"></script>
-<script src="user-listing.js"></script>
-<script src="ship-bar.js"></script>
-<script src="listings-sync.js"></script>
-<script id="recytronix-shop-polish">
-document.addEventListener("DOMContentLoaded", () => {
-  // Usuń PayPal i SEPA / Bank Transfer — zostaw tylko Krypto
-  const paymentRoot = document.getElementById("payment") || document.body;
-  const removeRe = /\b(paypal|sepa|bank\s*transfer|przelew\s*bankowy|zapłać\s*przez\s*paypal|pay\s*with\s*paypal)\b/i;
-  const keepCryptoRe = /\b(BTC|ETH|SOL|TRX|LTC|DOGE|bc1|0x[a-fA-F0-9]{20,}|krypto|crypto)\b/i;
-
-  if (paymentRoot) {
-    paymentRoot.querySelectorAll("div, section, article, li, a, button").forEach(el => {
-      const t = (el.textContent || "").trim();
-      if (!t || t.length > 420) return;
-      if (removeRe.test(t) && !keepCryptoRe.test(t) && !/recyktronix@gmail|BetaTester91/i.test(t)) {
-        const card = el.closest(".payment-card, .pay-card, .method-card, .card") || el;
-        if (!keepCryptoRe.test(card.textContent || "") && !/recyktronix@gmail|BetaTester91/i.test(card.textContent || "")) {
-          card.remove();
-        }
-      }
-    });
-  }
-
-  // Zawsze działające zamykanie chatboxa przez X lub Escape
-  document.addEventListener("click", e => {
-    const closeBtn = e.target.closest("#closeAiChat, .ai-chat-close, .close-chat, [data-close-chat]");
-    if (closeBtn) {
-      const box = closeBtn.closest(".ai-chat-box, .ai-chat-modal, #aiChatBox, #aiChatModal, [role='dialog']") || closeBtn.parentElement?.parentElement;
-      if (box) {
-        box.classList.remove("open", "active", "show");
-        box.style.display = "none";
-      }
-    }
-  });
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") {
-      document.querySelectorAll(".ai-chat-box.open, #aiChatBox.open, #aiChatModal.open").forEach(b => {
-        b.classList.remove("open", "active", "show");
-        b.style.display = "none";
-      });
-    }
-  });
-});
-</script>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const aiLink = document.getElementById("navShadowAi");
-  const aiSection = document.getElementById("shadowAiSection");
-  const closeBtn = document.getElementById("closeShadowAi");
-  const mainShop = document.getElementById("top");
-
-  function openShadowAI(e) {
-    if (e) e.preventDefault();
-    if (!aiSection || !mainShop) return;
-    mainShop.style.display = "none";
-    aiSection.style.display = "block";
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function closeShadowAI() {
-    if (!aiSection || !mainShop) return;
-    aiSection.style.display = "none";
-    mainShop.style.display = "";
-  }
-
-  if (aiLink) aiLink.addEventListener("click", openShadowAI);
-  if (closeBtn) closeBtn.addEventListener("click", closeShadowAI);
-
-  document.querySelectorAll('.navigation a[href^="#"]').forEach(a => {
-    if (a.id === "navShadowAi") return;
-    a.addEventListener("click", closeShadowAI);
-  });
-
-  if (window.location.hash === "#shadow-ai") openShadowAI();
-});
-<script>
-(function () {
-  function openShadowAI(e) {
-    var aiSection = document.getElementById("shadowAiSection");
-    var mainShop = document.getElementById("top");
-    if (!aiSection) {
-      alert("Brak bloku #shadowAiSection w index.html!");
-      return;
-    }
-    if (e) e.preventDefault();
-    if (mainShop) mainShop.style.display = "none";
-    aiSection.style.display = "block";
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function closeShadowAI() {
-    var aiSection = document.getElementById("shadowAiSection");
-    var mainShop = document.getElementById("top");
-    if (aiSection) aiSection.style.display = "none";
-    if (mainShop) mainShop.style.display = "";
-  }
-
-  document.addEventListener("click", function (e) {
-    var link = e.target.closest('#navShadowAi, a[href="#shadow-ai"], .ai-button');
-    if (link) openShadowAI(e);
-    if (e.target.closest("#closeShadowAi")) closeShadowAI();
-    var navBack = e.target.closest('.navigation a[href^="#"]');
-    if (navBack && navBack.getAttribute("href") !== "#shadow-ai") closeShadowAI();
-  });
-
-  if (window.location.hash === "#shadow-ai") openShadowAI();
-})();
-</script>
-
-</body>
-</html>
-
+      <input id="authName" type="text" placeholder="Imię i nazw
