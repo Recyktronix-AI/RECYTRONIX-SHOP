@@ -120,7 +120,8 @@
   <button class="header-icon" id="interfaceSwitch" title="Zmień interfejs" aria-label="Zmień interfejs">⇄</button>
 </header>
 
-<nav class="navigation" aria-label="Główna nawigacja">
+<nav   <a href="#shadow-ai" id="navShadowAi" data-i18n="navAi">RECYKTRONIX AI</a>
+ aria-label="Główna nawigacja">
   <a href="#top" data-i18n="navHome">Start</a><a href="#products" data-i18n="navProducts">Produkty</a>
   <a href="#newArrivals" data-i18n="navNew" data-cond="new">Nowości</a>
   <a href="apki.html" data-i18n="navAi">RECYKTRONIX AI</a><a href="faq.html" data-i18n="navHelp">Pomoc</a><a href="#contact" data-i18n="navContact">Kontakt</a>
@@ -137,7 +138,19 @@
   <select id="shipCarrier"></select>
 </div>
 
-<main class="container" id="top">
+<section id="shadowAiSection" style="display:none; width:100%; background:#050a12; border-bottom:1px solid rgba(168,85,247,.35);">
+  <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 16px; background:rgba(10,10,20,.95); border-bottom:1px solid rgba(255,255,255,.08);">
+    <strong style="color:#c084fc; font-family:inherit; letter-spacing:.04em;">SHADOW × UMBRA — RECYKTRONIX AI</strong>
+    <button type="button" id="closeShadowAi" style="background:rgba(168,85,247,.18); color:#fff; border:1px solid rgba(168,85,247,.5); border-radius:8px; padding:6px 14px; cursor:pointer; font-weight:700;">← Wróć do sklepu</button>
+  </div>
+  <iframe
+    src="shadow-ai-app.html"
+    title="SHADOW x UMBRA AI"
+    style="width:100%; height:calc(100vh - 140px); min-height:680px; border:none; display:block;"
+    allow="clipboard-write"
+  ></iframe>
+</section>
+
   <section class="hero">
     <div class="hero-copy">
       <div class="eyebrow" data-i18n="heroEyebrow">TECHNOLOGY • QUALITY • TRUST</div>
@@ -561,6 +574,38 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const aiLink = document.getElementById("navShadowAi");
+  const aiSection = document.getElementById("shadowAiSection");
+  const closeBtn = document.getElementById("closeShadowAi");
+  const mainShop = document.getElementById("top");
+
+  function openShadowAI(e) {
+    if (e) e.preventDefault();
+    if (!aiSection || !mainShop) return;
+    mainShop.style.display = "none";
+    aiSection.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function closeShadowAI() {
+    if (!aiSection || !mainShop) return;
+    aiSection.style.display = "none";
+    mainShop.style.display = "";
+  }
+
+  if (aiLink) aiLink.addEventListener("click", openShadowAI);
+  if (closeBtn) closeBtn.addEventListener("click", closeShadowAI);
+
+  document.querySelectorAll('.navigation a[href^="#"]').forEach(a => {
+    if (a.id === "navShadowAi") return;
+    a.addEventListener("click", closeShadowAI);
+  });
+
+  if (window.location.hash === "#shadow-ai") openShadowAI();
 });
 </script>
 
