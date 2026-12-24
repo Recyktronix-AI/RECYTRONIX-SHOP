@@ -1,450 +1,309 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050a12">
-  <meta name="description" content="RECYKTRONIX Business Pro – sklep technologiczny.">
-  <title>RECYKTRONIX | e-Shop Business Pro</title>
-  <link rel="stylesheet" href="style.css?v=28">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/#organization",
-        "name": "RECYKTRONIX",
-        "alternateName": "RECYKTRONIX Technology Store",
-        "url": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/",
-        "description": [
-          {"@value": "RECYKTRONIX – sklep internetowy z elektroniką, smartfonami, laptopami, słuchawkami, kamerami, dronami, akcesoriami i usługami cyfrowymi.", "@language": "pl"},
-          {"@value": "RECYKTRONIX – an online technology store offering smartphones, laptops, headphones, cameras, drones, accessories and digital services.", "@language": "en"}
-        ],
-        "knowsAbout": ["Electronics","Smartphones","Laptops","Headphones","Cameras","Drones","Technology accessories","Digital services","AI tools","Telegram bots"],
-        "logo": {"@type": "ImageObject","url": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/grafika.png"}
-      },
-      {
-        "@type": "OnlineStore",
-        "@id": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/#store",
-        "name": "RECYKTRONIX",
-        "url": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/",
-        "parentOrganization": {"@id": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/#organization"},
-        "currenciesAccepted": "EUR, PLN",
-        "paymentAccepted": ["PayPal","USDT"],
-        "availableLanguage": ["Polish","English","German","Dutch","Russian"]
-      },
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/#localbusiness",
-        "name": "RECYKTRONIX",
-        "url": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/",
-        "description": [
-          {"@value": "Sklep technologiczny RECYKTRONIX oferujący elektronikę i produkty cyfrowe klientom w Polsce i Unii Europejskiej.", "@language": "pl"},
-          {"@value": "RECYKTRONIX technology store offering electronics and digital products to customers in Poland and across the European Union.", "@language": "en"}
-        ],
-        "parentOrganization": {"@id": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/#organization"},
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Berlin",
-          "addressCountry": "DE"
-        },
-        "email": "recyktronix@gmail.com",
-        "priceRange": "€€-€€€",
-        "currenciesAccepted": "EUR, PLN"
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/#website",
-        "url": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/",
-        "name": "RECYKTRONIX",
-        "alternateName": "RECYKTRONIX Online Technology Store",
-        "publisher": {"@id": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/#organization"},
-        "inLanguage": ["pl","en","de","nl","ru"],
-        "description": [
-          {"@value": "Oficjalny sklep internetowy RECYKTRONIX – elektronika, technologie i usługi cyfrowe.", "@language": "pl"},
-          {"@value": "Official RECYKTRONIX online store – electronics, technology and digital services.", "@language": "en"}
-        ],
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": {"@type": "EntryPoint","urlTemplate": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/?q={search_term_string}"},
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "Product",
-        "@id": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/#smartphone-256gb",
-        "name": [
-          {"@value": "Smartfon Pro 256 GB", "@language": "pl"},
-          {"@value": "256 GB Smartphone", "@language": "en"}
-        ],
-        "description": [
-          {"@value": "Nowoczesny smartfon z pamięcią 256 GB — przestrzeń na zdjęcia, aplikacje, filmy i dokumenty.", "@language": "pl"},
-          {"@value": "A modern 256 GB smartphone with room for photos, apps, videos and documents.", "@language": "en"}
-        ],
-        "brand": {"@type": "Brand","name": "RECYKTRONIX"},
-        "category": "Electronics > Mobile Phones > Smartphones",
-        "additionalProperty": {"@type": "PropertyValue","name": "Internal storage","value": "256 GB"},
-        "image": ["https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/grafika.png"],
-        "url": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/#products",
-        "offers": {
-          "@type": "Offer",
-          "url": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/#products",
-          "price": "1299.00",
-          "priceCurrency": "EUR",
-          "availability": "https://schema.org/InStock",
-          "seller": {"@id": "https://recyktronix-ai.github.io/RECYKTRONIX-SHOP/#organization"}
-        }
-      }
-    ]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recyktronix — Wzmacniamy cykl życia przez inteligentne narzędzia AI</title>
+<meta name="description" content="Recyktronix: drugie życie przedmiotów, serwis elektroniki, sprzątanie i odbiór rzeczy oraz rozwiązania AI — Shadow AI, E-Sklep i projekty na żywo.">
+<meta name="theme-color" content="#0d0d11">
+<link rel="icon" type="image/svg+xml" href="assets/wix/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tektur:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="wix.css">
 </head>
-<body>
-<header class="header">
-  <a href="#" class="brand">
-    <span class="brand-mark">R</span>
-    <span><strong>RECYKTRONIX</strong><small>e-Shop <b>Business Pro</b></small></span>
-  </a>
-  <div class="search">
-    <input id="searchInput" type="search" placeholder="Szukaj produktów, kategorii, modelu..." aria-label="Szukaj produktów">
-    <button id="searchButton" aria-label="Szukaj">⌕</button>
+<body class="home">
+<header class="wix-header" id="wixHeader">
+  <div class="header-inner">
+    <div class="header-row1">
+      <a class="brand" href="index.html" aria-label="Recyktronix — strona główna">
+        <img src="assets/wix/logo.svg" alt="Recyktronix" width="115" height="18">
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Nawigacja główna">
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="recyktronix-ai.html">Recyktronix-AI</a>
+        <a href="ogloszenia.html">E-Shop</a>
+        <a href="rezerwuj.html">Rezerwuj</a>
+        <a href="portfolio.html">Podstrona portfolio</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="accountButton" class="account-btn" aria-label="Zaloguj się">
+          <span class="account-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5v1H4v-1z"/></svg>
+          </span>
+          <span id="accountLabel" data-account-label>Zaloguj się</span>
+        </button>
+        <button type="button" class="bag-btn js-cart-open" aria-label="Koszyk">
+          <svg viewBox="0 0 27 30" aria-hidden="true"><path d="M8.5 9V7.4a5 5 0 0 1 10 0V9h3.3c.7 0 1.3.5 1.4 1.2l1.2 15.4a2 2 0 0 1-2 2.1H4.6a2 2 0 0 1-2-2.1L3.8 10.2C3.9 9.5 4.5 9 5.2 9h3.3zm2 0h6V7.4a3 3 0 0 0-6 0V9z"/></svg>
+          <span class="js-cart-count bag-count">0</span>
+        </button>
+      </div>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="header-row2">
+      <form class="search-wrap" id="headerSearchForm" role="search">
+        <input class="search-input" id="searchInput" type="search" name="q" placeholder="Szukaj produktów…" aria-label="Szukaj produktów" autocomplete="off">
+        <button type="button" class="search-toggle" id="searchToggle" aria-label="Szukaj" aria-expanded="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.4 13.4 18 18" stroke-linecap="round"/></svg>
+          <span>Search</span>
+        </button>
+      </form>
+      <div class="lang-menu" id="langMenu">
+        <button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Wybór języka">
+          <span class="flag" id="langFlag" aria-hidden="true"></span>
+          <span id="langLabel">EN</span>
+          <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-list" role="listbox" aria-label="Język">
+          <button type="button" role="option" data-lang="en" class="active"><span class="flag" aria-hidden="true"></span>English (US)</button>
+          <button type="button" role="option" data-lang="pl"><span class="flag pl" aria-hidden="true"></span>Polski</button>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="lang-nav" id="langNav" aria-label="Język">
-    <button type="button" data-lang="pl">PL</button><button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="nl">NL</button><button type="button" data-lang="ru">RU</button>
-  </div>
-  <button class="header-icon" id="accountButton" title="Konto" aria-label="Konto">♙</button>
-  <button class="header-icon" id="favoritesButton" title="Ulubione" aria-label="Ulubione">♡ <span id="favoritesCount">0</span></button>
-  <button class="header-icon" id="cartButton" title="Koszyk" aria-label="Koszyk">🛒 <span id="cartCount">0</span></button>
-  <button class="header-icon" id="adminButton" title="Administrator" aria-label="Administrator">⚙</button>
-  <button class="header-icon" id="interfaceSwitch" title="Zmień interfejs" aria-label="Zmień interfejs">⇄</button>
 </header>
 
-<nav class="navigation" aria-label="Główna nawigacja">
-  <a href="#top" data-i18n="navHome">Start</a><a href="#products" data-i18n="navProducts">Produkty</a>
-  <a href="#newArrivals" data-i18n="navNew" data-cond="new">Nowości</a>
-  <a href="#shadow-ai" id="navShadowAi" data-i18n="navAi">RECYKTRONIX AI</a><a href="faq.html" data-i18n="navHelp">Pomoc</a><a href="#contact" data-i18n="navContact">Kontakt</a>
-</nav>
+<main>
+  <section class="hero" aria-label="Recyktronix AI">
+    <img class="hero-bg" src="assets/wix/hero.jpg" alt="" width="1920" height="1200" fetchpriority="high">
+    <h1 class="hero-title">Recyktronix AI</h1>
+    <p class="hero-tagline">Wzmacniamy cykl życia przez inteligentne narzędzia AI</p>
+  </section>
 
-<div class="ship-bar">
-  <span class="ship-ico">📍</span>
-  <span class="ship-lbl" data-i18n="shipFromLbl">Wysyłka z</span>
-  <select id="shipFrom"></select>
-  <span>→</span>
-  <span class="ship-lbl" data-i18n="shipToLbl">do</span>
-  <select id="shipTo"></select>
-  <span class="ship-lbl" data-i18n="shipCarrierLbl">Przewoźnik:</span>
-  <select id="shipCarrier"></select>
-</div>
-
-<section id="shadowAiSection" style="display:none; width:100%; background:#050a12; border-bottom:1px solid rgba(168,85,247,.35);">
-  <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 16px; background:rgba(10,10,20,.95); border-bottom:1px solid rgba(255,255,255,.08);">
-    <strong style="color:#c084fc; font-family:inherit; letter-spacing:.04em;">SHADOW × UMBRA — RECYKTRONIX AI</strong>
-    <button type="button" id="closeShadowAi" style="background:rgba(168,85,247,.18); color:#fff; border:1px solid rgba(168,85,247,.5); border-radius:8px; padding:6px 14px; cursor:pointer; font-weight:700;">← Wróć do sklepu</button>
-  </div>
-  <iframe
-    src="shadow-ai-app.html"
-    title="SHADOW x UMBRA AI"
-    style="width:100%; height:calc(100vh - 140px); min-height:680px; border:none; display:block;"
-    allow="clipboard-write"
-  ></iframe>
-</section>
-
-<main class="container" id="top">
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow" data-i18n="heroEyebrow">TECHNOLOGY • QUALITY • TRUST</div>
-      <h1>RECYKTRONIX</h1><h2>e-Shop <span>Business Pro</span></h2>
-      <p>Nowoczesna technologia. Sprawdzony sprzęt. Profesjonalna obsługa.</p>
-      <a href="#products" class="primary-button">SPRAWDŹ OFERTĘ →</a>
-    </div>
-    <div class="hero-visual" aria-hidden="true">
-      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-      <div class="hero-symbol">R</div><div class="hero-caption" data-i18n="heroCaption">PREMIUM TECHNOLOGY STORE</div>
+  <section class="services" id="uslugi" aria-labelledby="servicesTitle">
+    <h2 class="section-title" id="servicesTitle">Nasze Usługi</h2>
+    <div class="services-grid">
+      <article class="service-card">
+        <img src="assets/wix/service-1.jpg" alt="" width="96" height="91" loading="lazy">
+        <h3>Drugie życie przedmiotów</h3>
+        <p>Amatorskie przetwarzanie elektroniki i dawanie przedmiotom drugiego życia poprzez ponowne wykorzystanie.</p>
+        <a class="pill pill-solid" href="sklep.html">Zobacz ofertę</a>
+      </article>
+      <article class="service-card">
+        <img src="assets/wix/service-2.jpg" alt="" width="96" height="91" loading="lazy">
+        <h3>Mały serwis elektroniki</h3>
+        <p>Podstawowe naprawy i pomoc przy drobnej elektronice, aby sprzęt mógł dłużej służyć.</p>
+        <a class="pill pill-solid" href="rezerwuj.html">Sprawdź serwis</a>
+      </article>
+      <article class="service-card">
+        <img src="assets/wix/service-3.jpg" alt="" width="96" height="91" loading="lazy">
+        <h3>Sprzątanie i odbiór rzeczy</h3>
+        <p>Usługi sprzątające, porządki wiosenne i pomoc przy przeprowadzkach. Przyjmujemy też zbędne rzeczy, których chcesz się pozbyć.</p>
+        <a class="pill pill-solid" href="rezerwuj.html">Zamów sprzątanie</a>
+      </article>
     </div>
   </section>
 
-  <section class="benefits">
-    <a class="benefit" href="#payment">🛡 <span data-i18n="benefits1">Bezpieczne płatności</span></a>
-    <a class="benefit" href="https://t.me/BetaTester91" target="_blank">✦ <span data-i18n="benefits3">Wsparcie AI Shadow</span></a>
-  </section>
-
-  <section class="shop-layout">
-    <aside class="sidebar">
-      <h3 id="categoriesTitle">KATEGORIE</h3>
-      <div id="categoryList"></div>
-      <div class="ai-card" id="ai">
-        <div class="ai-icon">AI</div><h3>RECYKTRONIX AI</h3>
-        <p>Twój asystent zakupowy. Porady, dobór sprzętu i pomoc technologiczna.</p>
-        <div class="ai-bots">
-          <a href="https://t.me/BetaTester91" target="_blank" class="ai-bot-link">👑 Shadow AI — @BetaTester91</a>
-        </div>
-        <a href="#shadow-ai" class="ai-button" id="sidebarShadowAi">Otwórz Shadow AI →</a>
+  <section class="products" id="sklep" aria-labelledby="productsTitle">
+    <div class="products-head">
+      <h2 id="productsTitle">Wyróżnione Produkty</h2>
+      <a class="pill pill-solid" href="sklep.html">Odwiedź E-Sklep</a>
+    </div>
+    <div class="products-track-wrap">
+      <button type="button" class="carousel-arrow prev" id="prodPrev" aria-label="Poprzednie produkty" disabled>
+        <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5 3 5l3.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="products-track" id="productsTrack" tabindex="0" aria-label="Karuzela wyróżnionych produktów">
+        <article class="p-card">
+          <a class="p-card-img" href="produkt.html?id=1" aria-label="Organizer Kabli Pro"><img src="assets/wix/product-1.jpg" alt="Organizer Kabli Pro" width="288" height="288"></a>
+          <a class="p-card-name" href="produkt.html?id=1">Organizer Kabli Pro</a>
+          <span class="p-card-price">€45.00</span>
+          <button type="button" class="btn btn-cyan p-card-add" data-add-cart="1">+ Add to Cart</button>
+        </article>
+        <article class="p-card">
+          <a class="p-card-img" href="produkt.html?id=2" aria-label="Klawiatura Mechaniczna Slim"><img src="assets/wix/product-2.jpg" alt="Klawiatura Mechaniczna Slim" width="288" height="288"></a>
+          <a class="p-card-name" href="produkt.html?id=2">Klawiatura Mechaniczna Slim</a>
+          <span class="p-card-price">€320.00</span>
+          <button type="button" class="btn btn-cyan p-card-add" data-add-cart="2">+ Add to Cart</button>
+        </article>
+        <article class="p-card">
+          <a class="p-card-img" href="produkt.html?id=3" aria-label="Podkładka Neon Glow"><img src="assets/wix/product-3.jpg" alt="Podkładka Neon Glow" width="288" height="288"></a>
+          <a class="p-card-name" href="produkt.html?id=3">Podkładka Neon Glow</a>
+          <span class="p-card-price">€85.00</span>
+          <button type="button" class="btn btn-cyan p-card-add" data-add-cart="3">+ Add to Cart</button>
+        </article>
+        <article class="p-card">
+          <a class="p-card-img" href="produkt.html?id=4" aria-label="Translator Live Pro"><img src="assets/wix/product-4.jpg" alt="Translator Live Pro" width="288" height="288"></a>
+          <a class="p-card-name" href="produkt.html?id=4">Translator Live Pro</a>
+          <span class="p-card-price">€99.00</span>
+          <button type="button" class="btn btn-cyan p-card-add" data-add-cart="4">+ Add to Cart</button>
+        </article>
+        <article class="p-card">
+          <a class="p-card-img" href="produkt.html?id=5" aria-label="Firmware Unlock Tool"><img src="assets/wix/product-5.jpg" alt="Firmware Unlock Tool" width="288" height="288"></a>
+          <a class="p-card-name" href="produkt.html?id=5">Firmware Unlock Tool</a>
+          <span class="p-card-price">€150.00</span>
+          <button type="button" class="btn btn-cyan p-card-add" data-add-cart="5">+ Add to Cart</button>
+        </article>
+        <article class="p-card">
+          <a class="p-card-img" href="produkt.html?id=6" aria-label="Shadow AI Engine"><img src="assets/wix/product-6.jpg" alt="Shadow AI Engine" width="288" height="288"></a>
+          <a class="p-card-name" href="produkt.html?id=6">Shadow AI Engine</a>
+          <span class="p-card-price">€299.00</span>
+          <button type="button" class="btn btn-cyan p-card-add" data-add-cart="6">+ Add to Cart</button>
+        </article>
+        <article class="p-card">
+          <a class="p-card-img" href="produkt.html?id=7" aria-label="Tablet Graficzny Premium"><img src="assets/wix/product-7.jpg" alt="Tablet Graficzny Premium" width="288" height="288"></a>
+          <a class="p-card-name" href="produkt.html?id=7">Tablet Graficzny Premium</a>
+          <span class="p-card-price">€450.00</span>
+          <button type="button" class="btn btn-cyan p-card-add" data-add-cart="7">+ Add to Cart</button>
+        </article>
+        <article class="p-card">
+          <a class="p-card-img" href="produkt.html?id=8" aria-label="Stacja Robocza Mini"><img src="assets/wix/product-8.jpg" alt="Stacja Robocza Mini" width="288" height="288"></a>
+          <a class="p-card-name" href="produkt.html?id=8">Stacja Robocza Mini</a>
+          <span class="p-card-price">€750.00</span>
+          <button type="button" class="btn btn-cyan p-card-add" data-add-cart="8">+ Add to Cart</button>
+        </article>
+        <article class="p-card">
+          <a class="p-card-img" href="produkt.html?id=9" aria-label="Odświeżony Laptop Biznesowy"><img src="assets/wix/product-9.jpg" alt="Odświeżony Laptop Biznesowy" width="288" height="288"></a>
+          <a class="p-card-name" href="produkt.html?id=9">Odświeżony Laptop Biznesowy</a>
+          <span class="p-card-price">€899.00</span>
+          <button type="button" class="btn btn-cyan p-card-add" data-add-cart="9">+ Add to Cart</button>
+        </article>
       </div>
-      <button type="button" id="openListing" class="listing-open-btn" data-i18n="addListing">＋ Dodaj ogłoszenie</button>
-    </aside>
-
-    <section class="catalog" id="products">
-      <div class="section-heading">
-        <div><span class="eyebrow" data-i18n="offerEyebrow">NASZA OFERTA</span><h2>Wybrane produkty</h2></div>
-        <select id="sortProducts" aria-label="Sortowanie">
-          <option value="default">Polecane</option><option value="priceAsc">Cena rosnąco</option>
-          <option value="priceDesc">Cena malejąco</option><option value="name">Nazwa A–Z</option>
-        </select>
-      </div>
-      <div id="newArrivals">
-      <div class="condition-tabs" id="conditionTabs">
-        <button class="cond-tab" data-cond="new">Nowe</button>
-        <button class="cond-tab" data-cond="used">Używane / Refurbished</button>
-        <button class="cond-tab add-listing" id="openListingTab" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1a1206;border-color:transparent">➕ Dodaj ogłoszenie</button>
-      </div>
-      </div>
-      <div class="product-grid" id="productGrid"></div>
-      <p id="emptyMessage" class="empty-message" hidden>Nie znaleziono produktów.</p>
-    </section>
-  </section>
-
-  <section class="info-section" id="help" style="text-align:center">
-    <h2 data-i18n="helpTitle">RECYKTRONIX – technologia w jednym miejscu</h2>
-    <p data-i18n="helpDesc">Zapoznaj się z naszą ofertą i skontaktuj się z nami, jeśli potrzebujesz pomocy w wyborze produktu.</p>
-    <div class="contact-cta" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px">
-      <a href="mailto:recyktronix@gmail.com" style="display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;background:rgba(0,200,255,.08);border:1px solid rgba(0,200,255,.35);color:#eef6ff;font-weight:700;text-decoration:none">✉ recyktronix@gmail.com</a>
-      <a href="https://t.me/BetaTester91" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;background:rgba(0,200,255,.08);border:1px solid rgba(0,200,255,.35);color:#eef6ff;font-weight:700;text-decoration:none">👑 Telegram @BetaTester91</a>
+      <button type="button" class="carousel-arrow next" id="prodNext" aria-label="Następne produkty">
+        <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 1.5 7 5 3.5 8.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
   </section>
 
-  <section class="info-section" id="opinie">
-    <h2 data-i18n="comTitle">Opinie klientów</h2>
-    <p data-i18n="comDesc">Podziel się swoją opinią o sklepie RECYKTRONIX.</p>
-    <div id="commentsList" class="comments-list"></div>
-    <form id="commentForm" class="comment-form">
-      <div class="form-row">
-        <input type="text" id="commentName" data-i18n-ph="comNamePh" placeholder="Twoje imię" required maxlength="40">
-        <select id="commentRating">
-          <option value="5">★★★★★</option>
-          <option value="4">★★★★☆</option>
-          <option value="3">★★★☆☆</option>
-          <option value="2">★★☆☆☆</option>
-          <option value="1">★☆☆☆☆</option>
-        </select>
-      </div>
-      <textarea id="commentText" data-i18n-ph="comTextPh" placeholder="Twój komentarz..." required maxlength="500" rows="3"></textarea>
-      <button type="submit" data-i18n="comBtn">Dodaj opinię</button>
-    </form>
-    <p id="commentMsg" class="newsletter-msg"></p>
-  </section>
-
-  <section class="payment-section" id="payment">
-    <h2 data-i18n="payTitle">Payment Methods</h2>
-    <div class="payment-methods">
-      <div class="payment-method">
-        <h3>💳 PayPal</h3>
-        <p data-i18n="payPalDesc">Fast and secure payment</p>
-        <div class="pay-actions">
-          <a href="https://paypal.me/RECYKTRONIX" target="_blank" class="payment-link" data-i18n="payBtn">Pay with PayPal</a>
-          <a href="https://t.me/BetaTester91" target="_blank" class="pay-toggle tg-link" data-i18n="payViaTelegram">📩 Get payment details on Telegram</a>
-        </div>
-      </div>
-      <div class="payment-method">
-        <h3>🏦 <span data-i18n="payBankTitle">Bank Transfer</span></h3>
-        <div class="pay-actions">
-          <a href="https://t.me/BetaTester91" target="_blank" class="payment-link" data-i18n="payViaTelegram">📩 Get payment details on Telegram</a>
-        </div>
-      </div>
-      <div class="payment-method">
-        <h3>₿ Crypto</h3>
-        <p data-i18n="payCryptoDesc">Kryptowaluty akceptowane — wyślij na dowolny z poniższych adresów</p>
-        <p class="payment-info"><span class="pay-label">Bitcoin (BTC):</span> <span class="pay-val">bc1q7z4kfsr2kd4apptktt7vw99wfhc6we2uxvd7hk</span></p>
-        <p class="payment-info"><span class="pay-label">Ethereum / EVM:</span> <span class="pay-val">0x037Ec0B7dBC5d441c962bf9A7bc4286eA096Cc7b</span></p>
-        <p class="payment-info"><span class="pay-label">Solana (SOL):</span> <span class="pay-val">4s319EgTMgM6Ry1TdN3ESnZBPTPJRi8QCyebTptpUo9B</span></p>
-        <p class="payment-info"><span class="pay-label">Tron (TRX/USDT):</span> <span class="pay-val">TALvadsZ8v5ynvg4fmhsztH5uBUYAfqDMw</span></p>
-        <p class="payment-info"><span class="pay-label">Litecoin (LTC):</span> <span class="pay-val">ltc1qpn0jpjre7cv7vnv3n8xa5l4v8cqgck48pffrmx</span></p>
-        <p class="payment-info"><span class="pay-label">Dogecoin (DOGE):</span> <span class="pay-val">D88nu2cezGQvddKCM27vFBRnLR8QXeRVGB</span></p>
-        <div class="pay-actions">
-          <a href="https://t.me/BetaTester91" target="_blank" class="pay-toggle tg-link" data-i18n="payViaTelegram">📩 Get payment details on Telegram</a>
-        </div>
-      </div>
+  <section class="tech" aria-labelledby="techTitle">
+    <h2 class="tech-title" id="techTitle">Technologia w służbie człowiekowi</h2>
+    <p class="tech-text">Recyktronix zajmuje się również tworzeniem rozwiązań AI. Naszym głównym modelem jest Shadow AI — zapraszamy do zakładki „Recyktronix-AI”, gdzie można pobrać i testować nasze boty.</p>
+    <div class="chip-card">
+      <img src="assets/wix/chip.jpg" alt="Procesor z neonowymi ścieżkami sztucznej inteligencji" width="364" height="364" loading="lazy">
     </div>
+    <span class="tech-divider" aria-hidden="true"></span>
   </section>
 
-  <section class="info-section" id="newsletter">
-    <h2 data-i18n="newsTitle">Newsletter</h2>
-    <p data-i18n="newsDesc">Zapisz się, aby otrzymywać informacje o nowościach, promocjach i poradach technologicznych.</p>
-    <form id="newsletterForm" class="newsletter-form">
-      <input type="email" id="newsletterEmail" data-i18n-ph="newsPh" placeholder="Twój adres e-mail" required>
-      <button type="submit" data-i18n="newsBtn">Zapisz się</button>
-    </form>
-    <p id="newsletterMsg" class="newsletter-msg"></p>
-  </section>
-
-  <section class="info-section" id="partnerzy">
-    <div style="display:flex;justify-content:center"></div>
+  <section class="projects" id="projekty" aria-labelledby="projectsTitle">
+    <h2 id="projectsTitle">🚌 PROJEKTY NA ŻYWO</h2>
+    <p class="projects-sub">Systemy zbudowane przez RECYKTRONIX — kliknij i sprawdź na żywo.</p>
+    <article class="project-card">
+      <div class="project-emoji" aria-hidden="true">🚐</div>
+      <h3>Wypożycz-Busa</h3>
+      <p>System dla wypożyczalni busów i aut (Travers sp. z o.o., Gdańsk): rezerwacja online, aplikacja mobilna i panel floty z asystentem AI.</p>
+      <a class="pill pill-solid pill-str" href="portfolio.html">🌐 Strona</a>
+      <a class="pill pill-outline pill-pwa" href="aplikacje.html">📱 Aplikacja PWA</a>
+    </article>
   </section>
 </main>
-
-<footer id="contact">
-  <div class="footer-brand">RECYKTRONIX <span>Business Pro</span></div>
-  <div><span data-i18n="footerContact">Kontakt:</span> <a href="mailto:recyktronix@gmail.com">recyktronix@gmail.com</a></div>
-  <div><span data-i18n="footerTg">Telegram:</span> <a href="https://t.me/BetaTester91" target="_blank">@BetaTester91</a> - <span data-i18n="footerInvite">zapraszamy do kontaktu!</span></div>
-  <div>© <span id="year"></span> RECYKTRONIX. <span data-i18n="footerRights">Wszelkie prawa zastrzeżone.</span></div>
-  <div class="footer-links"><a href="o-nas.html" data-i18n="navAbout">O nas</a><a href="apki.html" data-i18n="navApk">APK</a><a href="legal/terms-and-conditions.html" data-i18n="navTerms">Regulamin</a><a href="legal/privacy-policy.html">Polityka prywatności</a><a href="legal/returns-and-complaints.html">Dostawa i zwroty</a><a href="faq.html">FAQ</a></div>
+<footer class="wix-footer">
+  <div class="footer-top">
+    <a class="footer-brand" href="index.html" aria-label="Recyktronix">
+      <img src="assets/wix/logo.svg" alt="Recyktronix" width="115" height="18" loading="lazy">
+    </a>
+    <div class="footer-contact">
+      <p>ul. Technologiczna 12, 00-001 Warszawa</p>
+      <p><a href="tel:+48123456789">+48 123 456 789</a> | <a href="mailto:kontakt@recyktronix.ai">kontakt@recyktronix.ai</a></p>
+    </div>
+    <div class="footer-social" aria-label="Media społecznościowe">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg viewBox="0 0 27 27" aria-hidden="true"><circle cx="13.5" cy="13.5" r="13.5" fill="#1877f2"/><path fill="#fff" d="M15.4 22v-6.7h2.3l.4-2.7h-2.7V10.9c0-.8.2-1.3 1.3-1.3h1.5V7.2c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v1.8h-2.3v2.7h2.3V22h3.1z"/></svg>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 27 27" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><circle cx="13.5" cy="13.5" r="13.5" fill="url(#igGrad)"/><rect x="7" y="7" width="13" height="13" rx="3.6" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="13.5" cy="13.5" r="3.1" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="17.6" cy="9.4" r="1" fill="#fff"/></svg>
+        </a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg viewBox="0 0 27 27" aria-hidden="true"><circle cx="13.5" cy="13.5" r="13.5" fill="#ff0033"/><path fill="#fff" d="M11 8.6l7.4 4.9-7.4 4.9V8.6z"/></svg>
+        </a>
+        <a href="https://www.x.com" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg viewBox="0 0 27 27" aria-hidden="true"><circle cx="13.5" cy="13.5" r="13.5" fill="#0b0b0e"/><path fill="#fff" d="M6.5 6.8h4.1l3.4 4.6 3.7-4.6h2.1l-5.2 6.3 5.8 7.1h-4.1l-3.8-5-4 5H6.4l5.6-6.7-5.5-6.7zm2.7 1.3 7.8 9.3h1.4l-7.8-9.3h-1.4z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 27 27" aria-hidden="true"><circle cx="13.5" cy="13.5" r="13.5" fill="#0a66c2"/><path fill="#fff" d="M8.2 11h2.5v8H8.2v-8zm1.2-3.8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM12 11h2.4v1.1c.4-.7 1.3-1.3 2.6-1.3 2.3 0 3.1 1.4 3.1 3.6V19h-2.5v-4.1c0-1.1-.3-1.8-1.3-1.8s-1.7.7-1.7 1.9V19H12v-8z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <svg viewBox="0 0 27 27" aria-hidden="true"><circle cx="13.5" cy="13.5" r="13.5" fill="#0b0b0e"/><path fill="#fff" d="M17.6 7h-2.2v9.2a2.1 2.1 0 1 1-1.7-2.1v-2.2a4.3 4.3 0 1 0 3.9 4.3V11c.9.7 2 1.1 3.1 1.1V9.9c-1.6 0-2.9-1.2-3.1-2.9z"/></svg>
+        </a>
+      </div>
+  </div>
+  <hr class="footer-divider">
+  <p class="footer-copy">© 2026 Recyktronix. Wszystkie prawa zastrzeżone.</p>
 </footer>
 
-<!-- AI Chat Modal -->
-<div id="aiChatModal" class="ai-chat-modal" style="display:none">
-  <div class="ai-chat-content">
-    <div class="ai-chat-header">
-      <h3>RECYKTRONIX AI</h3>
-      <button id="closeAiChat" class="ai-chat-close">×</button>
-    </div>
-    <div id="aiChatMessages" class="ai-chat-messages">
-      <div class="ai-message" data-i18n="aiWelcome">Welcome! I am RECYKTRONIX AI assistant. How can I help you?</div>
-    </div>
-    <div class="ai-chat-input">
-      <input type="text" id="aiChatInput" placeholder="Type a message..." data-i18n-ph="aiPlaceholder">
-      <button id="sendAiMessage" data-i18n="aiSend">Send</button>
-    </div>
-  </div>
-</div>
-
-<button id="openAiChat" class="ai-chat-fab" title="RECYKTRONIX AI">💬</button>
-
-<!-- Admin Panel Modal -->
-<div id="adminModal" class="admin-modal" style="display:none">
-  <div class="admin-content">
-    <div class="admin-header">
-      <h3>Administrator Panel</h3>
-      <button id="closeAdmin" class="admin-close">×</button>
-    </div>
-    <div class="admin-tabs">
-      <button class="admin-tab active" data-tab="products">Products</button>
-      <button class="admin-tab" data-tab="categories">Categories</button>
-      <button class="admin-tab" data-tab="users">Users</button>
-      <button class="admin-tab" data-tab="listings">Listings</button>
-      <button class="admin-tab" data-tab="settings">Settings</button>
-    </div>
-    <div class="admin-body">
-      <div id="adminProducts" class="admin-section active">
-        <h4>Add New Product</h4>
-        <form id="addProductForm">
-          <input type="text" id="prodName" placeholder="Product name" required>
-          <div class="form-row">
-            <input type="number" id="prodPrice" placeholder="Price (EUR)" required step="0.01">
-            <input type="number" id="prodStock" placeholder="Stock" min="0" value="1">
-          </div>
-          <div class="form-row">
-            <select id="prodCategory"></select>
-            <select id="prodCondition">
-              <option value="new">New</option>
-              <option value="used">Used / Refurbished</option>
-            </select>
-          </div>
-          <textarea id="prodDesc" placeholder="Description" rows="3"></textarea>
-          <input type="url" id="prodImage" placeholder="Image URL">
-          <button type="submit">Add Product</button>
-        </form>
-        <h4>Nowe ogłoszenie — zdjęcie + AI</h4>
-        <div class="listing-ai">
-          <div class="form-row">
-            <input type="file" id="listingPhoto" accept="image/*">
-          </div>
-          <img id="listingPreview" alt="Podgląd" style="display:none;max-width:140px;border-radius:8px;margin:8px auto">
-          <input type="text" id="listingName" placeholder="Nazwa (AI może zaproponować)">
-          <div class="form-row">
-            <select id="listingCategory"></select>
-            <select id="listingCondition">
-              <option value="new">New</option>
-              <option value="used">Used / Refurbished</option>
-            </select>
-          </div>
-          <button type="button" id="listingAiBtn" class="pay-toggle">✨ AI: wycena + opis</button>
-          <div id="listingAiResult" class="listing-ai-result" style="display:none"></div>
-          <input type="number" id="listingPrice" placeholder="Cena EUR (AI lub ręcznie)" step="0.01" min="0">
-          <textarea id="listingDesc" placeholder="Opis (AI lub ręcznie)" rows="3"></textarea>
-          <button type="button" id="listingPublishBtn">Opublikuj ogłoszenie</button>
-        </div>
-        <h4>Existing Products</h4>
-        <div id="adminProductList"></div>
-      </div>
-      <div id="adminCategories" class="admin-section">
-        <h4>Add Category</h4>
-        <form id="addCategoryForm">
-          <input type="text" id="catName" placeholder="Category name" required>
-          <button type="submit">Add Category</button>
-        </form>
-        <h4>Categories</h4>
-        <div id="adminCategoryList"></div>
-      </div>
-      <div id="adminUsers" class="admin-section">
-        <h4>User Management</h4>
-        <div id="adminUserList"></div>
-      </div>
-      <div id="adminListings" class="admin-section">
-        <h4>User Listings (moderation)</h4>
-        <p class="admin-hint">Ogłoszenia dodane przez użytkowników wymagają zatwierdzenia.</p>
-        <div id="adminListingsList"></div>
-      </div>
-      <div id="adminSettings" class="admin-section">
-        <h4>Site Settings</h4>
-        <form id="settingsForm">
-          <input type="text" id="siteName" placeholder="Site name">
-          <input type="email" id="siteEmail" placeholder="Contact email">
-          <input type="tel" id="sitePhone" placeholder="Phone">
-          <textarea id="siteDesc" placeholder="Site description" rows="3"></textarea>
-          <button type="submit">Save Settings</button>
-        </form>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Cart Modal -->
-<div id="cartModal" class="cart-modal" style="display:none">
-  <div class="cart-content">
-    <div class="cart-header">
-      <h3 data-i18n="cartTitle">Koszyk</h3>
-      <button id="closeCart" class="cart-close">×</button>
+<!-- Koszyk -->
+<div id="cartModal" class="wix-modal" hidden>
+  <div class="wix-modal-card cart-card" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cart-head">
+      <h3 id="cartTitle">Koszyk</h3>
+      <button type="button" id="closeCart" class="wix-modal-close" aria-label="Zamknij koszyk">×</button>
     </div>
     <div id="cartItems" class="cart-items"></div>
-    <div class="cart-footer">
-      <div class="cart-discount" id="cartDiscount" style="display:none" data-i18n="cartDiscount">Rabat członkowski −5%</div>
-      <div class="cart-total"><span data-i18n="cartTotalLbl">Razem:</span><strong id="cartTotal">€0.00</strong></div>
-      <button id="checkoutBtn" class="checkout-btn" data-i18n="checkoutBtn">DALEJ DO PŁATNOŚCI</button>
+    <div class="cart-summary">
+      <div class="cart-row" id="cartDiscount" hidden><span>Rabat członka (5%)</span><span id="cartDiscountValue">−€0.00</span></div>
+      <div class="cart-row total"><span>Razem</span><strong id="cartTotal">€0.00</strong></div>
+      <button type="button" id="checkoutBtn" class="btn btn-cyan btn-block">Przejdź do płatności</button>
     </div>
   </div>
 </div>
 
-<!-- Payment QR Modal -->
-<div id="payModal" class="cart-modal" style="display:none">
-  <div class="cart-content pay-content">
-    <div class="cart-header">
-      <h3 data-i18n="payModalTitle">Zapłać przelewem</h3>
-      <button id="closePay" class="cart-close">×</button>
-    </div>
-    <div class="pay-body">
-      <div id="payQr" class="pay-qr"></div>
-      <div class="pay-details">
-        <p class="pay-row"><span data-i18n="payAmountLbl">Kwota:</span><strong id="payAmount"></strong></p>
-        <p class="pay-row"><span data-i18n="payOrderLbl">Zamówienie:</span><strong id="payTitle"></strong></p>
-        <p class="pay-note" id="payNote" data-i18n="payNoteTxt">Zeskanuj kod telefonem — otworzy się Telegram <strong>@BetaTester91</strong> z gotową wiadomością o zamówieniu. Tam ustalimy szczegóły płatności.</p>
+<!-- Płatność -->
+<div id="payModal" class="wix-modal" hidden>
+  <div class="wix-modal-card pay-card" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+    <button type="button" id="closePay" class="wix-modal-close" aria-label="Zamknij płatność">×</button>
+    <h3>Płatność</h3>
+    <p class="pay-order" id="payTitle">Zamówienie</p>
+    <div class="pay-grid">
+      <div id="payQr" class="pay-qr" aria-label="Kod QR do zamówienia"></div>
+      <div class="pay-info">
+        <div class="pay-amount" id="payAmount">€0.00</div>
+        <p id="payNote">Zeskanuj kod QR lub otwórz Telegram, aby dokończyć zamówienie i ustalić szczegóły dostawy.</p>
+        <a id="payTelegramLink" class="btn btn-outline" href="https://t.me/BetaTester91" target="_blank" rel="noopener noreferrer">Otwórz Telegram</a>
       </div>
     </div>
-    <div class="cart-footer">
-      <button id="payDoneBtn" class="checkout-btn" data-i18n="payClose">Zamknij</button>
-    </div>
+    <button type="button" id="payDoneBtn" class="btn btn-cyan btn-block">Zamknij</button>
   </div>
 </div>
 
-<!-- Auth Modal -->
-<div id="authModal" class="cart-modal" style="display:none">
-  <div class="cart-content auth-content">
-    <div class="cart-header">
-      <h3 id="authTitle">Logowanie</h3>
-      <button id="closeAuth" class="cart-close">×</button>
+<!-- Logowanie / rejestracja e-mail -->
+<div id="authModal" class="wix-modal" hidden>
+  <div class="wix-modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button type="button" id="closeAuth" class="wix-modal-close" aria-label="Zamknij">×</button>
+    <h3 id="authTitle">Zaloguj się</h3>
+    <div class="auth-tabs" role="tablist" aria-label="Logowanie lub rejestracja">
+      <button type="button" id="tabLogin" class="auth-tab active" role="tab" aria-selected="true">Logowanie</button>
+      <button type="button" id="tabRegister" class="auth-tab" role="tab" aria-selected="false">Rejestracja</button>
     </div>
-    <div class="auth-tabs">
-      <button type="button" id="tabLogin" class="auth-tab active" data-i18n="authLoginTab">Logowanie</button>
-      <button type="button" id="tabRegister" class="auth-tab" data-i18n="authRegisterTab">Rejestracja</button>
-    </div>
-    <form id="authForm" class="auth-form">
-      <input id="authName" type="text" placeholder="Imię i nazw
+    <form id="authForm" class="auth-form" novalidate>
+      <div class="form-field" id="authNameField" hidden>
+        <label for="authName">Imię i nazwisko</label>
+        <input id="authName" name="name" type="text" autocomplete="name" placeholder="Jan Kowalski">
+      </div>
+      <div class="form-field">
+        <label for="authEmail">E-mail</label>
+        <input id="authEmail" name="email" type="email" autocomplete="email" placeholder="twoj@email.pl" required>
+      </div>
+      <div class="form-field">
+        <label for="authPassword">Hasło</label>
+        <input id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="Twoje hasło" required>
+      </div>
+      <p id="authError" class="form-msg error" role="alert" hidden></p>
+      <p id="authInfo" class="form-msg info" role="status" hidden></p>
+      <button type="submit" id="authSubmit" class="btn btn-cyan btn-block">Zaloguj się</button>
+      <p id="authNote" class="auth-note" hidden>Rejestracja konta odbywa się przez e-mail. Po utworzeniu konta wyślemy wiadomość z linkiem potwierdzającym — kliknij go, aby aktywować konto.</p>
+    </form>
+    <p class="auth-switch"><span id="authSwitchText">Nie masz jeszcze konta?</span> <button type="button" id="authSwitch" class="link-btn">Zarejestruj się</button></p>
+  </div>
+</div>
+
+<!-- Konto -->
+<div id="accountModal" class="wix-modal" hidden>
+  <div class="wix-modal-card" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <button type="button" id="accountClose" class="wix-modal-close" aria-label="Zamknij konto">×</button>
+    <h3 id="accountTitle">Moje konto</h3>
+    <div id="accountBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="wix-data.js"></script>
+<script src="supabase-config.js"></script>
+<script src="wix-shop.js"></script>
+<script src="auth.js"></script>
+<script src="wix-ui.js"></script>
+</body>
+</html>
