@@ -104,7 +104,7 @@ footer a{margin:0 8px}
 
 <section>
   <h2>📱 Aplikacje Android (APK)</h2>
-  <p class="note">Pobierz plik APK i zainstaluj na telefonie (zezwól na instalację z nieznanych źródeł). Kod QR otworzysz aparatem telefonu — przeniesie Cię prosto do pobierania.</p>
+  <p class="note">Pobierz plik APK i zainstaluj na telefonie (zezwól na instalację z nieznanych źródeł). Kod QR otworzysz aparatem telefonu — przeniesie Cię prosto do pobierania. Live Translator, Business Assistant, Firmware Unlock i JobCenter same sprawdzają aktualizacje przy starcie.</p>
   <div class="grid" id="apkGrid"></div>
 </section>
 
@@ -133,10 +133,10 @@ footer a{margin:0 8px}
 const BASE=location.origin+location.pathname.replace(/[^/]*$/,'');
 
 const APKS=[
- {file:"Recytronix-Live-Translator-AI.apk",name:"Live Translator AI",desc:"Live Translator AI 1.4.0 — tłumaczenie głosu na żywo w wybranej parze języków (30 języków online, offline ML Kit dla popularnych), pokój tłumaczeniowy z linkiem lub kodem do 8 osób (każdy mówi w swoim języku, tłumaczenia na żywo u wszystkich), tryb twarzą w twarz i ręczny, dwujęzyczne napisy, streszczenie rozmowy AI (wymaga klucza API), eksport transkryptu, tłumaczenie tekstu i zdjęć (OCR łacina), historia rozmów, praca w tle, auto-aktualizacja OTA.",size:"57 MB",icon:"🌐"},
- {file:"Recytronix-Business-Assistant-AI-new.apk",name:"Business Assistant AI",desc:"Asystent biznesowy AI — maile, organizacja, ceny, dokumenty.",size:"13 MB",icon:"💼"},
- {file:"Recytronix-Geilenkirchen-Assistant-AI.apk",name:"Geilenkirchen Assistant AI",desc:"Asystent lokalny Geilenkirchen — praca, urząd, organizacja życia.",size:"11 MB",icon:"📍"},
- {file:"Recyktronix-Firmware-Unlock-AI.apk",name:"Firmware Unlock AI",desc:"Narzędzie do odblokowywania firmware urządzeń.",size:"12 MB",icon:"🔓"},
+ {file:"Recytronix-Live-Translator-AI.apk",name:"Live Translator AI",desc:"Live Translator AI 1.4.0 — tłumaczenie głosu na żywo w wybranej parze języków (30 języków online, offline ML Kit dla popularnych), pokój tłumaczeniowy z linkiem lub kodem do 8 osób, tryb twarzą w twarz i ręczny, OCR, historia rozmów, auto-aktualizacja.",size:"57 MB",icon:"🌐",ver:"1.4.0"},
+ {file:"Recytronix-Business-Assistant-AI-new.apk",name:"Business Assistant AI",desc:"Business Assistant AI 1.3.1 — maile, organizacja, ceny, dokumenty, terminy, baza wiedzy firmy i auto-aktualizacja.",size:"13 MB",icon:"💼",ver:"1.3.1"},
+ {file:"Recyktronix-Firmware-Unlock-AI.apk",name:"Firmware Unlock AI",desc:"Firmware Unlock AI 1.0.3 — diagnostyka i odblokowywanie firmware urządzeń, auto-aktualizacja.",size:"12 MB",icon:"🔓",ver:"1.0.3"},
+ {file:"Recytronix-JobCenter-AI.apk",name:"JobCenter",desc:"JobCenter 0.5.6 — asystent Geilenkirchen: praca, urząd, organizacja życia, auto-aktualizacja.",size:"11 MB",icon:"📍",ver:"0.5.6"},
  {file:"",name:"SHADOW AI",desc:"SHADOW AI 1.4.3 — czat głosowy i tekstowy, 8 filarów (AGORA, AREOPAG, MOUSEION, OIKOS, KENTRON, HADES, ARGOS, ARCHEION), persony z głosami, decyzje, automatyzacje, sejf, tłumacz, ARGOS OSINT + jawny nasłuch otoczenia, auto-aktualizacja OTA. Backend 24/7.",size:"~60 MB",icon:"👤",url:"https://recyktronix.duckdns.org/api/apk/download"}
 ];
 
@@ -145,7 +145,7 @@ APKS.forEach(a=>{
   const url=a.url||BASE+'apks/'+encodeURIComponent(a.file);
   const el=document.createElement("div");el.className="card";
   el.innerHTML=`<div class="icon">${a.icon}</div><h3>${a.name}</h3><p>${a.desc}</p>
-    <div class="meta">APK • ${a.size}</div>
+    <div class="meta">APK ${a.ver?("v"+a.ver+" • "):""}${a.size}</div>
     <div class="btns">
       <a class="btn primary" href="${url}" download>⬇ Pobierz APK</a>
       <button class="btn qr" data-qr="${url}" data-title="${a.name} — pobierz APK">⌗ Kod QR</button>

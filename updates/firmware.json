@@ -1,0 +1,10 @@
+{
+  "app": "firmware",
+  "versionCode": 20261130,
+  "versionName": "1.0.3",
+  "minSdk": 26,
+  "apkUrl": "https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recyktronix-Firmware-Unlock-AI.apk",
+  "sha256": "c5a353a55366759d4edeb754be51e9841ec39647f0dc98348818c51d5c44272e",
+  "notes": "Firmware Unlock 1.0.3: poprawka przyciskow w Narzedziach, karty UART, auto-aktualizacja.",
+  "mandatory": false
+}

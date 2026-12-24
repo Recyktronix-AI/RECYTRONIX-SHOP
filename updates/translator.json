@@ -1,0 +1,10 @@
+{
+  "app": "translator",
+  "versionCode": 20261218,
+  "versionName": "1.4.0",
+  "minSdk": 26,
+  "apkUrl": "https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-Live-Translator-AI.apk",
+  "sha256": "bba805614b6d272cfd8d2f56aa96e18c976c05962be1c6f5d2bd5e70dccee64e",
+  "notes": "Live Translator 1.4.0: pokoj tlumaczeniowy, 30 jezykow, OCR, historia, auto-aktualizacja.",
+  "mandatory": false
+}

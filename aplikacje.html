@@ -33,31 +33,27 @@ h1 b{background:linear-gradient(90deg,#fbbf24,#f59e0b);-webkit-background-clip:t
 <h1>RECYTRONIX <b>APLIKACJE</b></h1>
 <p class="sub">Zeskanuj kod QR telefonem — pobierze się instalator APK (Android). Aplikacje same się aktualizują.<br>
 Oficjalna strona aplikacji: <a href="https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apki.html" style="color:#fbbf24">recyktronix-ai.github.io/RECYTRONIX-SHOP/apki.html</a></p>
-<div class="grid"><div class="card">
-  <img src="Business_Assistant_AI_v1.3.0.png" alt="QR Business Assistant AI">
-  <h3>Business Assistant AI</h3>
-  <span class="ver">v1.3.0 · APK 13 MB</span>
-  <p>Asystent biznesowy AI — maile, organizacja, ceny, dokumenty, Shadow tools</p>
-  <a href="https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-Business-Assistant-AI-new.apk">Pobierz APK</a>
-</div><div class="card">
-  <img src="Geilenkirchen_Assistant_AI_v0.5.6.png" alt="QR Geilenkirchen Assistant AI">
-  <h3>Geilenkirchen Assistant AI</h3>
-  <span class="ver">v0.5.6 · APK 11 MB</span>
-  <p>Asystent lokalny Geilenkirchen — praca, urząd, organizacja życia</p>
-  <a href="https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-Geilenkirchen-Assistant-AI.apk">Pobierz APK</a>
-</div><div class="card">
-  <img src="Firmware_Unlock_AI_v1.0.3.png" alt="QR Firmware Unlock AI">
-  <h3>Firmware Unlock AI</h3>
-  <span class="ver">v1.0.3 · APK 12 MB</span>
-  <p>Narzędzie do odblokowywania i diagnostyki firmware urządzeń</p>
-  <a href="https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recyktronix-Firmware-Unlock-AI.apk">Pobierz APK</a>
-</div><div class="card">
-  <img src="Live_Translator_AI_v1.2.2.png" alt="QR Live Translator AI">
-  <h3>Live Translator AI</h3>
-  <span class="ver">v1.2.2 · APK 70 MB</span>
-  <p>Tłumacz głosowy i tekstowy na żywo — mówisz, słyszysz tłumaczenie</p>
-  <a href="https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-Live-Translator-AI.apk">Pobierz APK</a>
-</div></div>
+<div class="grid" id="apkCards"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const APKS=[
+ {name:"Live Translator AI",ver:"v1.4.0 · APK 57 MB",desc:"Tłumacz głosowy na żywo, pokój rozmów, OCR i auto-aktualizacja",url:"https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-Live-Translator-AI.apk"},
+ {name:"Business Assistant AI",ver:"v1.3.1 · APK 13 MB",desc:"Asystent biznesowy AI — maile, organizacja, ceny, dokumenty, terminy",url:"https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-Business-Assistant-AI-new.apk"},
+ {name:"Firmware Unlock AI",ver:"v1.0.3 · APK 12 MB",desc:"Narzędzie do odblokowywania i diagnostyki firmware urządzeń",url:"https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recyktronix-Firmware-Unlock-AI.apk"},
+ {name:"JobCenter",ver:"v0.5.6 · APK 11 MB",desc:"Asystent Geilenkirchen — praca, urząd, organizacja życia",url:"https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-JobCenter-AI.apk"}
+];
+const grid=document.getElementById("apkCards");
+APKS.forEach(a=>{
+  const card=document.createElement("div");
+  card.className="card";
+  const qr=document.createElement("div");
+  qr.style.cssText="width:190px;height:190px;margin:0 auto;background:#fff;padding:10px;border-radius:16px";
+  card.appendChild(qr);
+  card.insertAdjacentHTML("beforeend",`<h3>${a.name}</h3><span class="ver">${a.ver}</span><p>${a.desc}</p><a href="${a.url}">Pobierz APK</a>`);
+  grid.appendChild(card);
+  if(typeof QRCode!=="undefined") new QRCode(qr,{text:a.url,width:170,height:170,colorDark:"#05070d",colorLight:"#ffffff"});
+});
+</script>
 <h2 style="font-family:'Space Grotesk';font-size:20px;margin:40px 0 4px;color:#8b9bb4;letter-spacing:1px">PARTNERZY</h2>
 <div class="banners"><a class="banner" href="https://bongacash.com/model-ref?c=843349" target="_blank" rel="sponsored noopener">BongaCash — zarabiaj na modelach<small>REKLAMA · 18+</small></a><a class="banner" href="https://bongacams4.com/track?c=842421" target="_blank" rel="sponsored noopener">BongaCams — obejrzyj na żywo<small>REKLAMA · 18+</small></a><a class="banner" href="https://bongacash.com/ref?c=842424" target="_blank" rel="sponsored noopener">BongaCash — program partnerski<small>REKLAMA · 18+</small></a><a class="banner" href="https://bongacash.com/model-ref?c=842425" target="_blank" rel="sponsored noopener">BongaCash — poleć znajomych<small>REKLAMA · 18+</small></a></div>
 <p class="foot">Android może zapytać o „instalację z nieznanych źródeł" — zezwól dla przeglądarki.<br>© RECYTRONIX</p>

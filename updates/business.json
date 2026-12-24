@@ -1,0 +1,10 @@
+{
+  "app": "business",
+  "versionCode": 20261205,
+  "versionName": "1.3.1",
+  "minSdk": 26,
+  "apkUrl": "https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-Business-Assistant-AI-new.apk",
+  "sha256": "2c27929a2696640f1a004b594edc6028e6ef8a3aa5b0fcbe8d6b09c5d6529157",
+  "notes": "Business Assistant 1.3.1: terminy, baza wiedzy firmy, przypomnienia o leadach, auto-aktualizacja.",
+  "mandatory": false
+}

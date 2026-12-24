@@ -1,0 +1,10 @@
+{
+  "app": "geilenkirchen",
+  "versionCode": 20261130,
+  "versionName": "0.5.6",
+  "minSdk": 26,
+  "apkUrl": "https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-JobCenter-AI.apk",
+  "sha256": "e74017f5050e58b0fa93a0bc598606f157aa21edd96260bd5dc7abac1260557c",
+  "notes": "JobCenter 0.5.6: asystent Geilenkirchen, praca, urzad, organizacja, auto-aktualizacja.",
+  "mandatory": false
+}
