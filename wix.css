@@ -1319,3 +1319,37 @@ h1, h2, h3, h4, h5, p { margin: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* ============================================================
+   LICZNIK ODWIEDZIN
+   ============================================================ */
+.visit-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  font: 500 13px/1.4 var(--inter);
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.02em;
+}
+.visit-counter strong {
+  color: var(--cyan);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.visit-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+  animation: visitPulse 2s ease-in-out infinite;
+}
+@keyframes visitPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visit-dot { animation: none; }
+}
