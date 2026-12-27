@@ -134,19 +134,21 @@ footer a{margin:0 8px}
 const BASE=location.origin+location.pathname.replace(/[^/]*$/,'');
 
 const APKS=[
- {file:"Recytronix-Live-Translator-AI.apk",name:"Live Translator AI",desc:"Live Translator AI 1.4.0 — tłumaczenie głosu na żywo w wybranej parze języków (30 języków online, offline ML Kit dla popularnych), pokój tłumaczeniowy z linkiem lub kodem do 8 osób, tryb twarzą w twarz i ręczny, OCR, historia rozmów, auto-aktualizacja.",size:"57 MB",icon:"🌐",ver:"1.4.0"},
- {file:"Recytronix-Business-Assistant-AI-new.apk",name:"Business Assistant AI",desc:"Business Assistant AI 1.3.1 — maile, organizacja, ceny, dokumenty, terminy, baza wiedzy firmy i auto-aktualizacja.",size:"13 MB",icon:"💼",ver:"1.3.1"},
- {file:"Recyktronix-Firmware-Unlock-AI.apk",name:"Firmware Unlock AI",desc:"Firmware Unlock AI 1.0.3 — diagnostyka i odblokowywanie firmware urządzeń, auto-aktualizacja.",size:"12 MB",icon:"🔓",ver:"1.0.3"},
- {file:"Recytronix-JobCenter-AI.apk",name:"JobCenter",desc:"JobCenter 0.5.6 — asystent Geilenkirchen: praca, urząd, organizacja życia, auto-aktualizacja.",size:"11 MB",icon:"📍",ver:"0.5.6"},
- {file:"",name:"SHADOW AI",desc:"SHADOW AI 1.4.3 — czat głosowy i tekstowy, 8 filarów (AGORA, AREOPAG, MOUSEION, OIKOS, KENTRON, HADES, ARGOS, ARCHEION), persony z głosami, decyzje, automatyzacje, sejf, tłumacz, ARGOS OSINT + jawny nasłuch otoczenia, auto-aktualizacja OTA. Backend 24/7.",size:"~60 MB",icon:"👤",url:"https://recyktronix.duckdns.org/api/apk/download"},
- {file:"Recyktronix-ShadowAI-Laptop-1.5.2.apk",name:"Shadow AI Laptop",desc:"Shadow AI Laptop 1.5.2 (bezpłatna) — czat z SHADOW i funkcja podglądu laptopa z aplikacji: podgląd pulpitu lub kamery laptopa i sterowanie z telefonu (agent Nox: zrzut ekranu, klik, wpisywanie, przewijanie).",size:"17 MB",icon:"🖥",ver:"1.5.2"},
- {file:"pakiet_1.5.2_free.zip",name:"Shadow AI Laptop — pakiet źródłowy",desc:"Pakiet 1.5.2 (darmowy): aplikacja Android (źródła) + agent na laptopie (serwer panelu z przyciskiem „Włącz podgląd”, agent Nox, darmowy poziom Gemini).",size:"150 KB",icon:"📦",ver:"1.5.2",cta:"⬇ Pobierz pakiet ZIP"}
+ {id:"translator",file:"Recytronix-Live-Translator-AI.apk",name:"Live Translator AI",desc:"Live Translator AI 1.4.0 — tłumaczenie głosu na żywo w wybranej parze języków (30 języków online, offline ML Kit dla popularnych), pokój tłumaczeniowy z linkiem lub kodem do 8 osób, tryb twarzą w twarz i ręczny, OCR, historia rozmów, auto-aktualizacja.",size:"57 MB",icon:"🌐",ver:"1.4.0"},
+ {id:"business",file:"Recytronix-Business-Assistant-AI-new.apk",name:"Business Assistant AI",desc:"Business Assistant AI 1.3.1 — maile, organizacja, ceny, dokumenty, terminy, baza wiedzy firmy i auto-aktualizacja.",size:"13 MB",icon:"💼",ver:"1.3.1"},
+ {id:"firmware",file:"Recyktronix-Firmware-Unlock-AI.apk",name:"Firmware Unlock AI",desc:"Firmware Unlock AI 1.0.3 — diagnostyka i odblokowywanie firmware urządzeń, auto-aktualizacja.",size:"12 MB",icon:"🔓",ver:"1.0.3"},
+ {id:"jobcenter",file:"Recytronix-JobCenter-AI.apk",name:"JobCenter",desc:"JobCenter 0.5.6 — asystent Geilenkirchen: praca, urząd, organizacja życia, auto-aktualizacja.",size:"11 MB",icon:"📍",ver:"0.5.6"},
+ {id:"shadow-ai",file:"",name:"SHADOW AI",desc:"SHADOW AI 1.5.4 — czat głosowy i tekstowy, 8 filarów (AGORA, AREOPAG, MOUSEION, OIKOS, KENTRON, HADES, ARGOS, ARCHEION), persony z głosami, decyzje, automatyzacje, sejf, tłumacz, ARGOS OSINT + jawny nasłuch otoczenia, auto-aktualizacja OTA. Backend 24/7.",size:"~60 MB",icon:"👤",url:"https://recyktronix.duckdns.org/api/apk/download",ver:"1.5.4"},
+ {id:"shadow-laptop",file:"Recyktronix-ShadowAI-Laptop-1.5.2.apk",name:"Shadow AI Laptop",desc:"Shadow AI Laptop 1.5.2 (bezpłatna) — czat z SHADOW i funkcja podglądu laptopa z aplikacji: podgląd pulpitu lub kamery laptopa i sterowanie z telefonu (agent Nox: zrzut ekranu, klik, wpisywanie, przewijanie).",size:"17 MB",icon:"🖥",ver:"1.5.2"},
+ {id:"laptop-source",file:"pakiet_1.5.2_free.zip",name:"Shadow AI Laptop — pakiet źródłowy",desc:"Pakiet 1.5.2 (darmowy): aplikacja Android (źródła) + agent na laptopie (serwer panelu z przyciskiem „Włącz podgląd”, agent Nox, darmowy poziom Gemini).",size:"150 KB",icon:"📦",ver:"1.5.2",cta:"⬇ Pobierz pakiet ZIP"}
 ];
 
 const apkGrid=document.getElementById("apkGrid");
 APKS.forEach(a=>{
   const url=a.url||BASE+'apks/'+encodeURIComponent(a.file);
   const el=document.createElement("div");el.className="card";
+  el.dataset.appId=a.id;
+  el.dataset.ver=a.ver||"";
   el.innerHTML=`<div class="icon">${a.icon}</div><h3>${a.name}</h3><p>${a.desc}</p>
     <div class="meta">APK ${a.ver?("v"+a.ver+" • "):""}${a.size}</div>
     <div class="btns">
@@ -194,60 +196,155 @@ document.addEventListener("DOMContentLoaded", () => {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
   }
 
-  // 1. Sprawdzenie na żywo dostępności i rozmiaru każdego APK
+  // 1. Auto-aktualizacja listy: manifest z backendu (GitHub Releases + OTA SHADOW + dodatki)
+  const RELEASES_URL = SHADOW_API + "/api/apk/releases";
+  const RELEASES_REFRESH_MS = 60000;
+  let releaseById = new Map();
+  let releasesFetchedAt = 0;
+  let releasesBusy = false;
+  let releasesFailed = false;
+
+  function resolveReleaseUrl(u) {
+    if (!u) return "";
+    if (/^https?:\/\//i.test(u)) return u;
+    return SHADOW_API + (u.charAt(0) === "/" ? u : "/" + u);
+  }
+  function fmtSize(n) {
+    n = Number(n) || 0;
+    if (n >= 1048576) return Math.round(n / 1048576) + " MB";
+    if (n > 0) return Math.max(1, Math.round(n / 1024)) + " KB";
+    return "";
+  }
+  function setBadge(metaEl, text, cls) {
+    let b = metaEl.querySelector(".apk-live-badge");
+    if (!b) { b = document.createElement("span"); b.className = "apk-live-badge"; metaEl.appendChild(b); }
+    b.className = "apk-live-badge" + (cls ? " " + cls : "");
+    b.textContent = text;
+  }
+  function ensureStatusEl() {
+    let el = document.getElementById("apkLiveStatus");
+    if (!el) {
+      const anchor = document.querySelector("main section .note");
+      if (!anchor) return null;
+      el = document.createElement("p");
+      el.id = "apkLiveStatus";
+      el.style.cssText = "margin:10px 0 0;font-size:13px;color:#94a3b8";
+      anchor.insertAdjacentElement("afterend", el);
+    }
+    return el;
+  }
+  function applyReleaseToCard(card) {
+    const id = card.dataset.appId;
+    const rel = releaseById.get(id);
+    if (!rel || !rel.version) return false;
+    const metaEl = card.querySelector(".meta");
+    const dlLink = card.querySelector("a[href]");
+    const qrBtn = card.querySelector("button.qr");
+    const descEl = card.querySelector("p");
+    if (!metaEl || !dlLink) return false;
+    const url = resolveReleaseUrl(rel.url) || dlLink.href;
+    const size = rel.size || fmtSize(rel.size_bytes);
+    const isApk = (rel.kind || "apk") === "apk";
+    const prevVer = card.dataset.ver || "";
+    if (rel.version !== prevVer) {
+      if (descEl && prevVer) {
+        if (!descEl.dataset.tpl) descEl.dataset.tpl = descEl.textContent;
+        descEl.textContent = descEl.dataset.tpl.split(prevVer).join(rel.version);
+      }
+      card.dataset.ver = rel.version;
+    }
+    dlLink.href = url;
+    if (dlLink.getAttribute("href") !== url) dlLink.setAttribute("href", url);
+    if (qrBtn) qrBtn.dataset.qr = url;
+    const code = rel.version_code ? ` (build ${rel.version_code})` : "";
+    const extra = id === "shadow-ai" ? " • Serwer 24/7" : "";
+    metaEl.textContent = isApk ? `APK v${rel.version}${code} • ${size}${extra} ` : `${size || "Plik"} • `;
+    setBadge(metaEl, "🟢 AKTUALNE", "");
+    card.dataset.releaseApplied = "1";
+    card.dataset.liveChecked = "1";
+    return true;
+  }
+  function applyReleasesToCards() {
+    if (!releaseById.size) return 0;
+    let n = 0;
+    apkGrid.querySelectorAll(".card:not(.apk-add-card):not(.apk-custom-card)").forEach(card => {
+      if (applyReleaseToCard(card)) n++;
+    });
+    return n;
+  }
+  async function refreshReleases(manual) {
+    if (releasesBusy) return;
+    releasesBusy = true;
+    const statusEl = ensureStatusEl();
+    try {
+      const r = await fetch(RELEASES_URL + (manual ? "?t=" + Date.now() : ""), { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const data = await r.json();
+      if (!data || !data.ok || !Array.isArray(data.releases)) throw new Error("bad manifest");
+      releaseById = new Map(data.releases.map(x => [x.id, x]));
+      releasesFetchedAt = Date.now();
+      releasesFailed = false;
+      const n = applyReleasesToCards();
+      if (statusEl) {
+        const when = new Date(data.updated_at || Date.now());
+        const hhmm = isNaN(when) ? "" : when.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" });
+        statusEl.textContent = `🟢 Auto-aktualizacja włączona — najnowsze wersje z serwera${hhmm ? " (sprawdzono " + hhmm + ")" : ""} · ${n} apek`;
+      }
+    } catch (e) {
+      if (!releasesFailed) {
+        releasesFailed = true;
+        if (statusEl) statusEl.textContent = "⚠ Nie udało się pobrać najnowszych wersji — pokazuję wersje z ostatniej publikacji.";
+        verifyCardsLive();
+      }
+    } finally {
+      releasesBusy = false;
+    }
+  }
+  // Fallback: sprawdzenie HEAD plików i /api/apk/version, gdy manifest jest niedostępny
   function verifyCardsLive() {
-    apkGrid.querySelectorAll(".card:not(.apk-add-card)").forEach(card => {
+    apkGrid.querySelectorAll(".card:not(.apk-add-card):not(.apk-custom-card)").forEach(card => {
       if (card.dataset.liveChecked) return;
       card.dataset.liveChecked = "1";
       const titleEl = card.querySelector("h3");
       const metaEl = card.querySelector(".meta");
       const dlLink = card.querySelector("a[href]");
       if (!titleEl || !metaEl || !dlLink) return;
-
-      const isShadow = /SHADOW/i.test(titleEl.textContent || "");
-      const badge = document.createElement("span");
-      badge.className = "apk-live-badge";
-      badge.textContent = "Sprawdzam...";
-      metaEl.appendChild(badge);
-
+      const isShadow = card.dataset.appId === "shadow-ai" || /SHADOW/i.test(titleEl.textContent || "");
+      setBadge(metaEl, "Sprawdzam...", "");
       if (isShadow) {
         fetch(SHADOW_API + "/api/apk/version", { cache: "no-store" })
           .then(r => (r.ok ? r.json() : null))
           .then(data => {
             if (data) {
               const ver = data.version_name || data.version || data.versionName || "live";
-              const build = data.version_code ? ` (build ${data.version_code})` : ""; metaEl.textContent = `APK v${ver}${build} • ~60 MB • Serwer 24/7 `;
-              badge.textContent = "🟢 ONLINE";
-              metaEl.appendChild(badge);
+              const build = data.version_code ? ` (build ${data.version_code})` : "";
+              metaEl.textContent = `APK v${ver}${build} • ~60 MB • Serwer 24/7 `;
+              if (card.dataset.ver) {
+                const descEl = card.querySelector("p");
+                if (descEl) {
+                  if (!descEl.dataset.tpl) descEl.dataset.tpl = descEl.textContent;
+                  descEl.textContent = descEl.dataset.tpl.split(card.dataset.ver).join(ver);
+                }
+                card.dataset.ver = ver;
+              }
+              setBadge(metaEl, "🟢 ONLINE", "");
             } else {
-              badge.className = "apk-live-badge off";
-              badge.textContent = "⚠ Sprawdź serwer";
+              setBadge(metaEl, "⚠ Sprawdź serwer", "off");
             }
           })
-          .catch(() => {
-            badge.className = "apk-live-badge off";
-            badge.textContent = "⚠ Brak odpowiedzi";
-          });
+          .catch(() => setBadge(metaEl, "⚠ Brak odpowiedzi", "off"));
       } else {
         fetch(dlLink.href, { method: "HEAD" })
           .then(r => {
             if (r.ok) {
               const len = Number(r.headers.get("Content-Length") || 0);
-              if (len > 0) {
-                const mb = (len / (1024 * 1024)).toFixed(1);
-                metaEl.textContent = `APK • ${mb} MB `;
-              }
-              badge.textContent = "🟢 LIVE";
-              metaEl.appendChild(badge);
+              if (len > 0) metaEl.textContent = `APK • ${(len / (1024 * 1024)).toFixed(1)} MB `;
+              setBadge(metaEl, "🟢 LIVE", "");
             } else {
-              badge.className = "apk-live-badge off";
-              badge.textContent = `⚠ HTTP ${r.status}`;
+              setBadge(metaEl, `⚠ HTTP ${r.status}`, "off");
             }
           })
-          .catch(() => {
-            badge.className = "apk-live-badge off";
-            badge.textContent = "⚠ Offline";
-          });
+          .catch(() => setBadge(metaEl, "⚠ Offline", "off"));
       }
     });
   }
@@ -291,7 +388,7 @@ document.addEventListener("DOMContentLoaded", () => {
     addTile.addEventListener("click", () => addModal.classList.add("open"));
     apkGrid.appendChild(addTile);
 
-    verifyCardsLive();
+    refreshReleases();
   }
 
   // Modal dodawania aplikacji
@@ -439,6 +536,11 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCustomCards();
   refreshAppSelect();
   renderComments();
+  // auto-odswiezanie wersji co 60 s oraz po powrocie do karty
+  setInterval(() => { if (!document.hidden) refreshReleases(); }, RELEASES_REFRESH_MS);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && Date.now() - releasesFetchedAt > 30000) refreshReleases();
+  });
 });
 </script>
 <script src="recy-visitors.js" defer></script>

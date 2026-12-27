@@ -72,7 +72,7 @@
     <article class="ai-banner ai-banner-1">
       <h3>Shadow AI</h3>
       <p>Testuj Shadow AI i poznaj możliwości naszych botów. Przejdź do serwera testowego, aby rozpocząć.</p>
-      <a class="pill pill-outline" href="shadow-ai-app.html">Otwórz Shadow AI</a>
+      <a class="pill pill-outline" href="https://shadow.recyktronix.duckdns.org/" target="_blank" rel="noopener">Otwórz Shadow AI</a>
     </article>
     <article class="ai-banner ai-banner-2">
       <h3>Boty Recyktronix</h3>
@@ -83,6 +83,8 @@
       </div>
     </article>
   </section>
+
+  <p id="aiLiveVersions" style="margin:16px 0 0;font-size:13px;line-height:1.7;color:#9aa7bd">🔄 Sprawdzam najnowsze wersje aplikacji…</p>
 
   <h4 class="ai-access-title">Dostęp do botów AI</h4>
   <section class="ai-qr-grid" aria-label="Kody QR dostępu do botów AI">
@@ -218,5 +220,63 @@
 <script src="auth.js"></script>
 <script src="wix-ui.js"></script>
 <script src="recy-visitors.js" defer></script>
+
+<script>
+(function () {
+  var API = "https://recyktronix.duckdns.org/api/apk/releases";
+  var FALLBACK = [
+    { id: "shadow-ai", name: "SHADOW AI", version: "1.5.4" },
+    { id: "translator", name: "Live Translator AI", version: "1.4.0" },
+    { id: "business", name: "Business Assistant AI", version: "1.3.1" },
+    { id: "firmware", name: "Firmware Unlock AI", version: "1.0.3" },
+    { id: "jobcenter", name: "JobCenter", version: "0.5.6" },
+    { id: "shadow-laptop", name: "Shadow AI Laptop", version: "1.5.2" }
+  ];
+  var el = document.getElementById("aiLiveVersions");
+  if (!el) return;
+  var last = "";
+  function render(list, live) {
+    var sig = JSON.stringify([live, list.map(function (x) { return [x.id, x.version]; })]);
+    if (sig === last) return;
+    last = sig;
+    el.textContent = "";
+    var label = document.createElement("span");
+    label.textContent = live ? "🟢 Najnowsze wersje (auto-aktualizacja): " : "Najnowsze znane wersje: ";
+    el.appendChild(label);
+    list.forEach(function (a, i) {
+      if (i) el.appendChild(document.createTextNode(" · "));
+      var b = document.createElement("strong");
+      b.textContent = a.name + " " + a.version;
+      el.appendChild(b);
+    });
+    el.appendChild(document.createTextNode(" — "));
+    var link = document.createElement("a");
+    link.href = "apki.html";
+    link.style.color = "#fbbf24";
+    link.textContent = "pobierz";
+    el.appendChild(link);
+  }
+  function refresh() {
+    fetch(API, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok || !Array.isArray(d.releases)) throw new Error("bad manifest");
+        var map = {};
+        d.releases.forEach(function (x) { if (x && x.id && x.version) map[x.id] = x; });
+        var ids = FALLBACK.map(function (f) { return f.id; });
+        var list = FALLBACK.map(function (f) { return map[f.id] || f; });
+        d.releases.forEach(function (x) {
+          if (x && x.id && x.version && x.kind === "apk" && ids.indexOf(x.id) < 0) list.push({ id: x.id, name: x.name || x.id, version: x.version });
+        });
+        render(list, true);
+      })
+      .catch(function () { render(FALLBACK, false); });
+  }
+  render(FALLBACK, false);
+  refresh();
+  setInterval(function () { if (!document.hidden) refresh(); }, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
+})();
+</script>
 </body>
 </html>

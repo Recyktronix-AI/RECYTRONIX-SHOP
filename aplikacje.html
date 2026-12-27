@@ -38,23 +38,57 @@ Oficjalna strona aplikacji: <a href="https://recyktronix-ai.github.io/RECYTRONIX
 <div class="grid" id="apkCards"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const APKS=[
- {name:"Live Translator AI",ver:"v1.4.0 · APK 57 MB",desc:"Tłumacz głosowy na żywo, pokój rozmów, OCR i auto-aktualizacja",url:"https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-Live-Translator-AI.apk"},
- {name:"Business Assistant AI",ver:"v1.3.1 · APK 13 MB",desc:"Asystent biznesowy AI — maile, organizacja, ceny, dokumenty, terminy",url:"https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-Business-Assistant-AI-new.apk"},
- {name:"Firmware Unlock AI",ver:"v1.0.3 · APK 12 MB",desc:"Narzędzie do odblokowywania i diagnostyki firmware urządzeń",url:"https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recyktronix-Firmware-Unlock-AI.apk"},
- {name:"JobCenter",ver:"v0.5.6 · APK 11 MB",desc:"Asystent Geilenkirchen — praca, urząd, organizacja życia",url:"https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-JobCenter-AI.apk"}
+const FALLBACK_APKS=[
+ {id:"translator",name:"Live Translator AI",version:"1.4.0",size:"56 MB",desc:"Tłumacz głosowy na żywo, pokój rozmów, OCR i auto-aktualizacja",url:"https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-Live-Translator-AI.apk"},
+ {id:"business",name:"Business Assistant AI",version:"1.3.1",size:"13 MB",desc:"Asystent biznesowy AI — maile, organizacja, ceny, dokumenty, terminy",url:"https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-Business-Assistant-AI-new.apk"},
+ {id:"firmware",name:"Firmware Unlock AI",version:"1.0.3",size:"12 MB",desc:"Narzędzie do odblokowywania i diagnostyki firmware urządzeń",url:"https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recyktronix-Firmware-Unlock-AI.apk"},
+ {id:"jobcenter",name:"JobCenter",version:"0.5.6",size:"11 MB",desc:"Asystent Geilenkirchen — praca, urząd, organizacja życia",url:"https://recyktronix-ai.github.io/RECYTRONIX-SHOP/apks/Recytronix-JobCenter-AI.apk"}
 ];
+const RELEASES_URL="https://recyktronix.duckdns.org/api/apk/releases";
 const grid=document.getElementById("apkCards");
-APKS.forEach(a=>{
-  const card=document.createElement("div");
-  card.className="card";
-  const qr=document.createElement("div");
-  qr.style.cssText="width:190px;height:190px;margin:0 auto;background:#fff;padding:10px;border-radius:16px";
-  card.appendChild(qr);
-  card.insertAdjacentHTML("beforeend",`<h3>${a.name}</h3><span class="ver">${a.ver}</span><p>${a.desc}</p><a href="${a.url}">Pobierz APK</a>`);
-  grid.appendChild(card);
-  if(typeof QRCode!=="undefined") new QRCode(qr,{text:a.url,width:170,height:170,colorDark:"#05070d",colorLight:"#ffffff"});
-});
+let lastRendered="";
+
+function resolveUrl(u){
+  if(!u) return "";
+  if(/^https?:\/\//i.test(u)) return u;
+  return "https://recyktronix.duckdns.org"+(u.charAt(0)==="/"?u:"/"+u);
+}
+function renderApps(apps){
+  const sig=JSON.stringify(apps);
+  if(sig===lastRendered) return;
+  lastRendered=sig;
+  grid.innerHTML="";
+  apps.forEach(a=>{
+    const card=document.createElement("div");
+    card.className="card";
+    card.dataset.appId=a.id||"";
+    const qr=document.createElement("div");
+    qr.style.cssText="width:190px;height:190px;margin:0 auto;background:#fff;padding:10px;border-radius:16px";
+    card.appendChild(qr);
+    const h3=document.createElement("h3"); h3.textContent=a.name;
+    const ver=document.createElement("span"); ver.className="ver";
+    ver.textContent="v"+(a.version||"")+" · APK "+(a.size||"");
+    const p=document.createElement("p"); p.textContent=a.desc||"";
+    const link=document.createElement("a"); link.href=resolveUrl(a.url); link.textContent="Pobierz APK";
+    card.append(h3, ver, p, link);
+    grid.appendChild(card);
+    if(typeof QRCode!=="undefined") new QRCode(qr,{text:link.href,width:170,height:170,colorDark:"#05070d",colorLight:"#ffffff"});
+  });
+}
+async function refreshApps(){
+  try{
+    const r=await fetch(RELEASES_URL,{cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const data=await r.json();
+    if(!data||!data.ok||!Array.isArray(data.releases)) throw new Error("bad manifest");
+    const apps=data.releases.filter(x=>x&&x.kind==="apk");
+    if(apps.length) renderApps(apps);
+  }catch(e){ /* zostaw ostatnia liste / fallback */ }
+}
+renderApps(FALLBACK_APKS);
+refreshApps();
+setInterval(()=>{ if(!document.hidden) refreshApps(); },60000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) refreshApps(); });
 </script>
 <h2 style="font-family:'Space Grotesk';font-size:20px;margin:40px 0 4px;color:#8b9bb4;letter-spacing:1px">PARTNERZY</h2>
 <div class="banners"><a class="banner" href="https://bongacash.com/model-ref?c=843349" target="_blank" rel="sponsored noopener">BongaCash — zarabiaj na modelach<small>REKLAMA · 18+</small></a><a class="banner" href="https://bongacams4.com/track?c=842421" target="_blank" rel="sponsored noopener">BongaCams — obejrzyj na żywo<small>REKLAMA · 18+</small></a><a class="banner" href="https://bongacash.com/ref?c=842424" target="_blank" rel="sponsored noopener">BongaCash — program partnerski<small>REKLAMA · 18+</small></a><a class="banner" href="https://bongacash.com/model-ref?c=842425" target="_blank" rel="sponsored noopener">BongaCash — poleć znajomych<small>REKLAMA · 18+</small></a></div>
