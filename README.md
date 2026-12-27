@@ -40,3 +40,9 @@ To jest frontend, nie kompletny sklep produkcyjny:
 
 ## Przed uruchomieniem sprzedaży
 Podłącz backend i bazę danych, panel administracyjny, obsługę zamówień, płatności, dostaw, podatków, zwrotów, regulaminu i polityki prywatności. Skonfiguruj HTTPS i ochronę danych klientów.
+
+## Licznik odwiedzin
+- `recy-visitors.js` - wlasny licznik odwiedzin (backend SHADOW: `https://recyktronix.duckdns.org`).
+- Zlicza unikalnych odwiedzajacych (ID w `localStorage`, klucz `recy_visitor_id_v1`), odslony, wejscia dzisiejsze i online (5 min).
+- Wejscie liczone raz na sesje przegladarki (`sessionStorage`), statystyki odswiezane co 60 s.
+- Skrypt sam wstrzykuje style i widget w stopke (`footer`); wystarczy `<script src="recy-visitors.js" defer></script>` przed `</body>`.
